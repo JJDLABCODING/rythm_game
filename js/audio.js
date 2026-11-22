@@ -224,7 +224,7 @@
     }
 
     dur(steps) {
-      return (steps || 1) * (RT.song ? RT.song.beat / 4 : 0.16);
+      return (steps || 1) * 0.16;
     }
 
     /* ---------- 공통 부품 ---------- */

@@ -1,9 +1,8 @@
 /*
- * 곡 목록. 음원 곡(js/songs/*.js, tools/analyze_song.py 가 만든 것)과 합성곡(js/song.js)을
- * 게임이 똑같이 다룰 수 있는 모양으로 묶는다.
+ * 곡 목록. 음원 곡(js/songs/*.js, tools/analyze_song.py 가 만든 것)을 게임이 다루는 모양으로 묶는다.
  *
  * 곡 하나가 갖는 것: id, title, subtitle, length, bpm, beat, firstBeat, difficulty,
- *   buildEvents() — 합성 악기 연주 이벤트(음원 곡은 없음)
+ *   buildEvents() — 합성 악기 연주 이벤트(음원 곡은 없어 빈 목록)
  *   buildChart(난이도) — [{time, lane}]
  *   beatPhase(time) — 박 안에서의 위치 0~1 (화면의 박자 번쩍임용)
  *   sectionAt(time) — {label}
@@ -21,6 +20,7 @@
       id: d.id,
       kind: 'audio',
       title: d.title,
+      en: d.en || '',
       subtitle: d.subtitle,
       audio: d.audio,
       audioDelay: d.audioDelay || 0,
@@ -52,10 +52,6 @@
   }
 
   const list = (RT.songData || []).map(fileSong);
-  if (RT.song) {
-    RT.song.noteCounts = Object.fromEntries(['하', '중', '상'].map((k) => [k, RT.song.buildChart(k).length]));
-    list.push(RT.song);
-  }
   RT.songs = list;
   RT.getSong = (id) => list.find((s) => s.id === id) || list[0];
 })(typeof window !== 'undefined' ? window : globalThis);

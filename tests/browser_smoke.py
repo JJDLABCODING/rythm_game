@@ -1,12 +1,11 @@
 """브라우저 실행 검사 (선택): python3 tests/browser_smoke.py [스크린샷 폴더]
 
 Playwright(파이썬)와 Chrome이 있어야 한다. 이 저장소를 임시 로컬 웹 서버(127.0.0.1, 빈 포트)로 열어
-0) 타격음 시험실에서 녹음 타격음을 모두 불러오고 고른 묶음이 저장되는지,
-1) 합성곡 1인·하: 실제 키 입력 이벤트를 노트 시각에 보내 판정이 되는지,
+0) 타격음 시험실에서 녹음 타격음을 모두 불러오고 고른 묶음이 저장되는지, '고른 곡 같이 틀기'로 음원이 재생되는지,
+1) 첫 곡 1인·하: 실제 키 입력 이벤트를 노트 시각에 보내 판정이 되는지,
 2) Esc 일시정지·계속하기,
-3) 합성곡 2인·상 자동 연주(?auto=1)로 곡 끝까지 진행 후 결과 화면,
-4) 합성곡 전체를 오프라인으로 합성해 소리 크기(클리핑·무음)를 확인하고,
-5) 원곡(음원) 곡마다 음원을 불러와 재생하며 자동 연주로 노트가 판정되는지 확인한다.
+3) 가장 짧은 곡 2인·상 자동 연주(?auto=1)로 곡 끝까지 진행 후 결과 화면,
+4) 곡마다 음원을 불러와 재생하며 자동 연주로 노트가 판정되는지 확인한다.
 """
 import functools
 import http.server
@@ -18,7 +17,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SYNTH = 'label:has(input[name="song"][value="moonlight-market"])'
+SONG_LABEL = 'label:has(input[name="song"][value="{}"])'
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
 # 페이지 안에서 노트 시각에 맞춰 키 이벤트를 보내는 스크립트
@@ -45,36 +44,6 @@ PRESS_NOTES = """
   requestAnimationFrame(tick);
 })
 """
-
-RENDER_SONG = """
-async () => {
-  const sr = 22050;
-  const len = RT.song.length + 1;
-  const off = new OfflineAudioContext(2, Math.ceil(sr * len), sr);
-  const eng = Object.create(Object.getPrototypeOf(RT.audio));
-  eng.ksCache = new Map();
-  eng.ctx = off;
-  eng.build();
-  eng.run = off.createGain(); eng.run.connect(eng.master);
-  eng.runVerb = off.createGain(); eng.runVerb.connect(eng.reverb);
-  for (const e of RT.song.buildEvents()) eng.play(e, e.time + 0.2);
-  const buf = await off.startRendering();
-  const d = buf.getChannelData(0);
-  let peak = 0, nan = 0;
-  const win = Math.floor(sr * RT.song.beat * 16); // 4마디
-  const rms = [];
-  let acc = 0, n = 0;
-  for (let i = 0; i < d.length; i++) {
-    const v = d[i];
-    if (!isFinite(v)) { nan++; continue; }
-    peak = Math.max(peak, Math.abs(v));
-    acc += v * v; n++;
-    if (n === win) { rms.push(+Math.sqrt(acc / n).toFixed(3)); acc = 0; n = 0; }
-  }
-  return { peak: +peak.toFixed(3), nan, rmsPer4Bars: rms };
-}
-"""
-
 
 def shot(page, name):
     if OUT:
@@ -119,17 +88,27 @@ def main():
         if kit[0] != ['kick_sdb']:
             problems.append(f'타격음 묶음이 저장되지 않음: {kit}')
         shot(page, '01b-sound-lab')
+        page.click('.lab-music')
+        page.wait_for_function('() => RT.audio.source && RT.audio.source.buffer', timeout=20000)
+        print('시험실 음악:', page.evaluate('() => +RT.audio.source.buffer.duration.toFixed(1)'), '초 음원 재생')
+        page.click('.lab-music')
         page.click('[data-preset="mix"]')
         page.keyboard.press('Escape')
 
+        songs = page.evaluate('() => RT.songs.map(s => ({id: s.id, length: s.length}))')
+        print('곡 목록:', songs)
+        first_id = songs[0]['id']
+        short_id = min(songs, key=lambda s: s['length'])['id']
+
         # 1) 1인·하 키 입력 판정
         page.goto(URL)
-        page.click(SYNTH)
+        page.click(SONG_LABEL.format(first_id))
         page.click('label:has(input[name="players"][value="1"])')
         page.click('label:has(input[value="하"])')
         page.click('#start')
         page.wait_for_timeout(1200)
         shot(page, '02-countdown')
+        page.wait_for_function('() => RT.currentGame && RT.currentGame.state === "playing"', timeout=30000)
         state = page.evaluate('() => [RT.currentGame.state, RT.audio.ctx.state]')
         print('시작 상태:', state)
         if state != ['playing', 'running']:
@@ -164,11 +143,12 @@ def main():
 
         # 3) 2인·상 자동 연주로 끝까지
         page.goto(URL + '?auto=1')
-        page.click(SYNTH)
+        page.click(SONG_LABEL.format(short_id))
         page.click('label:has(input[name="players"][value="2"])')
         page.click('label:has(input[value="상"])')
         page.click('#start')
-        page.wait_for_timeout(40000)
+        page.wait_for_function('() => RT.currentGame && RT.currentGame.state === "playing"', timeout=30000)
+        page.wait_for_timeout(30000)
         shot(page, '05-play-2p-chorus')
         end = time.time() + 70
         while time.time() < end and page.evaluate('() => RT.currentGame.state') != 'finished':
@@ -182,15 +162,7 @@ def main():
             if pl['counts']['miss'] > 0:
                 problems.append(f'자동 연주인데 놓친 노트가 있음: {pl}')
 
-        # 4) 곡 전체 합성
-        mix = page.evaluate(RENDER_SONG)
-        print('합성 결과: 최대', mix['peak'], 'NaN', mix['nan'], '4마디별 RMS', mix['rmsPer4Bars'])
-        if mix['nan'] or mix['peak'] >= 1.0:
-            problems.append(f'소리 이상(클리핑 또는 NaN): {mix["peak"]}, {mix["nan"]}')
-        if min(mix['rmsPer4Bars'][:8]) < 0.01:
-            problems.append('곡 중간에 거의 무음인 구간이 있음')
-
-        # 5) 원곡(음원) 곡: 음원을 불러와 재생하고 자동 연주로 판정되는지
+        # 4) 원곡(음원) 곡: 음원을 불러와 재생하고 자동 연주로 판정되는지
         ids = page.evaluate('() => RT.songs.filter(s => s.kind === "audio").map(s => s.id)')
         for n, sid in enumerate(ids):
             page.goto(URL + '?auto=1')
@@ -199,7 +171,11 @@ def main():
             page.click('label:has(input[value="중"])')
             page.click('#start')
             page.wait_for_function('() => RT.currentGame && RT.currentGame.state === "playing"', timeout=30000)
-            page.wait_for_timeout(14000)
+            # 전주가 조용한 곡은 첫 노트가 늦게 나온다: 노트 5개가 판정될 때까지(최대 40초) 기다린다
+            try:
+                page.wait_for_function('() => RT.audio.songTime(performance.now()) >= 8 && RT.currentGame.players.every(p => p.judgedCount >= 5)', timeout=40000)
+            except Exception:
+                pass
             info = page.evaluate("""() => { const g = RT.currentGame, a = RT.audio;
               const t = a.songTime(performance.now());
               return { title: g.song.title, playing: !!(a.source && a.source.buffer), bufSec: a.source ? +a.source.buffer.duration.toFixed(2) : 0,

@@ -1,6 +1,6 @@
 """음원 파일(WAV)을 분석해 박자(BPM·첫 박)와 난이도별 채보를 만들고, 웹용 mp3로 변환한다.
 
-    python3 tools/analyze_song.py <입력.wav> <곡 id> --title "제목" --subtitle "부제" [--segments "0=100,96.6=110"]
+    python3 tools/analyze_song.py <입력.wav> <곡 id> --title "제목" --subtitle "부제" [--en "ENGLISH TITLE"] [--segments "0=100,96.6=110"]
 
   --start/--end: 파일의 일부만 한 곡으로 쓴다(초). 여러 곡이 이어 붙은 파일을 나눌 때 쓴다.
                  자른 곳은 0.01초 동안 소리를 줄여 '틱' 소리를 막는다.
@@ -112,6 +112,7 @@ def main():
     ap.add_argument('song_id')
     ap.add_argument('--title', required=True)
     ap.add_argument('--subtitle', default='')
+    ap.add_argument('--en', default='', help='시작 화면 영문 제목')
     ap.add_argument('--segments', default=None, help='템포 구간: "시작초=BPM,시작초=BPM"')
     ap.add_argument('--kbps', type=int, default=160)
     ap.add_argument('--start', type=float, default=0.0, help='이 시각(초)부터 자른다')
@@ -305,6 +306,7 @@ def main():
         'id': args.song_id,
         'title': args.title,
         'subtitle': args.subtitle,
+        'en': args.en,
         'audio': f'audio/{args.song_id}.mp3',
         # LAME 인코더가 mp3 앞에 넣는 지연(1105샘플). 재생할 때 이만큼 건너뛰어야 노트와 맞는다.
         # (Chrome 에서 원본 WAV 와 비교해 23.0ms 로 확인)

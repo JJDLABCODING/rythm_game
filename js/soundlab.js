@@ -93,7 +93,7 @@
             <div class="lab-kinds" role="radiogroup" aria-label="판정 (정확할수록 크게)">
               ${KINDS.map((k) => `<button type="button" role="radio" class="kind kind-${k.id}" data-kind="${k.id}" aria-checked="${k.id === this.kind}"><b>${k.name}</b><small>${k.desc} · ${k.key}</small></button>`).join('')}
             </div>
-            <button type="button" class="ghost lab-music" aria-pressed="${this.music}">${this.music ? '■ 음악 끄기' : '♬ 달빛 장터 같이 틀기'}</button>
+            <button type="button" class="ghost lab-music" aria-pressed="${this.music}">${this.music ? '■ 음악 끄기' : '♬ 고른 곡 같이 틀기'}</button>
           </div>
 
           <div class="lab-presets" aria-label="추천 묶음">
@@ -158,19 +158,29 @@
       this.el.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.kind === kind)));
     }
 
+    // 시작 화면에서 고른 곡(원곡 음원)을 틀어 놓고 함께 쳐 본다
     setMusic(on) {
       this.music = on;
       const audio = RT.audio;
+      const token = (this.musicToken = (this.musicToken || 0) + 1);
       if (on) {
         audio.ensure();
-        audio.start(RT.song.buildEvents(), 0.15);
+        const picked = document.querySelector('input[name="song"]:checked');
+        const song = RT.getSong(picked ? picked.value : '');
+        audio.loadBuffer(song.audio)
+          .then((buffer) => {
+            if (this.music && token === this.musicToken) audio.start([], 0.15, { buffer, skip: song.audioDelay });
+          })
+          .catch(() => {
+            if (token === this.musicToken) this.setMusic(false); // file:// 등 음원을 못 읽을 때
+          });
       } else if (audio.run) {
         audio.stop();
       }
       const b = this.el.querySelector('.lab-music');
       if (b) {
         b.setAttribute('aria-pressed', String(on));
-        b.textContent = on ? '■ 음악 끄기' : '♬ 달빛 장터 같이 틀기';
+        b.textContent = on ? '■ 음악 끄기' : '♬ 고른 곡 같이 틀기';
       }
     }
 

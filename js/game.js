@@ -180,7 +180,7 @@
       this.playerCount = players;
       this.difficulty = difficulty;
       this.onHome = onHome;
-      this.song = song || RT.song;
+      this.song = song || RT.songs[0];
       this.buffer = buffer || null;
       this.cfg = RT.DIFFICULTY[difficulty];
       this.el = document.getElementById('game');

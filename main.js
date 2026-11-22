@@ -21,7 +21,7 @@ function renderSongs() {
   const current = RT.getSong(saved).id;
   document.getElementById('song-options').innerHTML = RT.songs
     .map((song) => {
-      const tag = song.kind === 'audio' ? '원곡' : '합성곡';
+      const tag = '원곡';
       return `<label class="choice"><input type="radio" name="song" value="${escapeHtml(song.id)}"${song.id === current ? ' checked' : ''}>
         <span class="choice-body"><span class="song-tag">${tag}</span><strong>${escapeHtml(song.title)}</strong>
         <small>${Math.round(song.bpm)} BPM · ${fmtTime(song.length)}</small><span class="check" aria-hidden="true">✓</span></span></label>`;
@@ -54,11 +54,11 @@ function updateSelection() {
   title.querySelector('.w1').textContent = words[0];
   title.querySelector('.w2').textContent = words.slice(1).join(' ') || '';
   title.classList.toggle('long', words.slice(1).join(' ').length > 3 || words[0].length > 3);
-  document.getElementById('title-en').textContent = song.kind === 'audio' ? 'JOSEON HIP-HOP' : 'MOONLIGHT MARKET';
-  document.getElementById('title-kind').textContent = song.kind === 'audio' ? '· 원곡' : '· 조선팝';
+  document.getElementById('title-en').textContent = song.en || 'RHYTHM TOWN';
+  document.getElementById('title-kind').textContent = `· ${song.subtitle || '원곡'}`;
   document.getElementById('info-bpm').textContent = `${Math.round(song.bpm)} BPM`;
   document.getElementById('info-len').textContent = fmtTime(song.length);
-  document.getElementById('info-kind').textContent = song.kind === 'audio' ? '원곡' : '합성곡';
+  document.getElementById('info-kind').textContent = '원곡';
   document.title = `리듬타운 · ${song.title}`;
 
   document.getElementById('summary').textContent = `${song.title} · ${players}인 · 난이도 ${difficulty}`;
@@ -114,7 +114,7 @@ async function startGame() {
     console.error(err);
     const local = location.protocol === 'file:';
     showError(local
-      ? '파일로 직접 열면 원곡 음원을 불러올 수 없습니다. 웹 서버로 열거나 합성곡 「달빛 장터」를 골라 주세요.'
+      ? '파일로 직접 열면 원곡 음원을 불러올 수 없습니다. 웹 서버로 열어 주세요.'
       : `음원을 불러오지 못했습니다: ${err.message}`);
   } finally {
     starting = false;
