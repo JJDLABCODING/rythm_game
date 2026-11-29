@@ -346,3 +346,204 @@ body.in-lab > .stage, body.in-lab > .footnote { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 참고 이미지: 궁중 청화와 담채 산수 로비 ---------- */
+body:not(.playing) {
+  color: #213252;
+  background: linear-gradient(180deg, #fff4e2 0%, #f8dfd0 53%, #c9d9dd 100%) fixed;
+}
+body:not(.playing) .scene {
+  background: linear-gradient(180deg, #fff4e5 0%, #f7ddce 38%, #c8dce0 72%, #233b67 100%);
+}
+body:not(.playing) .scene::after {
+  content: ''; position: absolute; inset: 18px; border: 1px solid #d4b66d; outline: 1px solid #d4b66d66; outline-offset: 5px;
+  box-shadow: inset 0 0 0 5px #fff8e355; pointer-events: none;
+}
+body:not(.playing) .stars { display: none; }
+body:not(.playing) .sun {
+  width: min(62vw, 760px); bottom: 26vh; translate: -50% 45%; opacity: .78;
+  background: radial-gradient(circle, #fff6dc 0%, #f4c6a7 44%, #f1b5a466 68%, transparent 72%);
+  -webkit-mask: none; mask: none; filter: blur(2px);
+}
+.mountains { position: absolute; inset: 5% 0 13vh; width: 100%; height: 82%; }
+.range-far { fill: url(#mountain-blue); opacity: .86; }
+.range-near { fill: url(#mountain-peach); opacity: .9; }
+.range-mist { fill: #f7e8d8cc; }
+.mountain-lines { stroke: #fff4dfaa; stroke-width: 2; }
+body:not(.playing) .skyline { bottom: 11vh; height: 25vh; min-height: 150px; z-index: 1; }
+body:not(.playing) .skyline use { fill: #1c2e56; stroke-width: 2; }
+body:not(.playing) .skyline .far use { stroke: #c8b374; opacity: .62; filter: none; }
+body:not(.playing) .skyline .near use { stroke: #e3cf93; filter: drop-shadow(0 0 3px #e7ce8d); }
+body:not(.playing) .floor { height: 13vh; background: linear-gradient(#657da0, #1b2d54); }
+body:not(.playing) .floor::before { height: 1px; background: #e1cb8d; box-shadow: 0 0 14px #e1cb8d88; }
+body:not(.playing) .grid { background-image: linear-gradient(90deg, #e1cb8d66 1px, transparent 1px), linear-gradient(0deg, #e1cb8d66 1px, transparent 1px); opacity: .18; filter: none; }
+body:not(.playing) .lanterns { opacity: .55; }
+body:not(.playing) .lantern::after { border-color: #c9a75f; background: #d5b46c22; box-shadow: 0 0 12px #c9a75f55; }
+body:not(.playing) .lantern i { color: #fff3d2; text-shadow: 0 1px 5px #17264b; }
+body:not(.playing) .brand-mark { color: #f8eac5; border-color: #d7bd77; box-shadow: inset 0 0 0 3px #263963; background: #20345d; text-shadow: none; }
+body:not(.playing) .brand-name { font-family: 'Song Myung', 'Noto Serif KR', serif; color: #1c315a; text-shadow: 0 1px #fff8e8; }
+body:not(.playing) .brand-sub { color: #53617a; }
+body:not(.playing) .kicker { color: #a45d50; text-shadow: none; }
+body:not(.playing) .neon-title { font-family: 'Song Myung', 'Noto Serif KR', serif; letter-spacing: 2px; }
+body:not(.playing) .neon-title span { color: #1d3159; -webkit-text-stroke: 0; text-shadow: 2px 3px 0 #f4d3aa, 0 8px 22px #21325230; }
+body:not(.playing) .neon-title .w1, body:not(.playing) .neon-title .w2 { animation: none; filter: none; }
+body:not(.playing) .en-title { color: #9b7850; text-shadow: none; }
+body:not(.playing) .en-title b { color: #a95f52; text-shadow: none; }
+body:not(.playing) .lead { color: #33415d; text-shadow: 0 1px 8px #fff8eb; }
+body:not(.playing) .instruments li { border-color: #d6c28d; color: #294064; background: #fff5e3b8; box-shadow: none; text-shadow: none; }
+body:not(.playing) .instruments li:nth-child(n) { --c: #b28858; }
+body:not(.playing) .instruments li:nth-child(2n) { --c: #718ba6; }
+body:not(.playing) .track-info { color: #344461; background: #fff4e3d9; border: 1px solid #c9b77e; }
+body:not(.playing) .eq i { background: #ba8b55; box-shadow: none; }
+body:not(.playing) .eq i:nth-child(2n) { background: #718ba6; }
+body:not(.playing) .board {
+  border: 1px solid #c4a65f; border-radius: 4px; outline: 1px solid #c4a65f88; outline-offset: 5px;
+  background: linear-gradient(145deg, #fff8e9f5, #f8eddbf2); color: #24375c; backdrop-filter: blur(8px);
+  box-shadow: 0 16px 42px #20355b30, inset 0 0 0 5px #fff9ed, inset 0 0 0 6px #d7bd7799;
+}
+body:not(.playing) .board-band { display: block; position: absolute; inset: 12px; border-top: 1px solid #d2b66e; border-bottom: 1px solid #d2b66e; pointer-events: none; opacity: .55; }
+body:not(.playing) .board h2 { font-family: 'Song Myung', 'Noto Serif KR', serif; color: #22365c; text-shadow: none; }
+body:not(.playing) .board-tag { color: #a57b3d; text-shadow: none; }
+body:not(.playing) legend { color: #26395c; font-family: 'Song Myung', 'Noto Serif KR', serif; font-size: 16px; }
+body:not(.playing) .num { border-radius: 2px; border-color: #c1a05a; color: #806039; text-shadow: none; box-shadow: none; }
+body:not(.playing) .songs .choice:nth-child(n) { --c: #b79155; }
+body:not(.playing) .songs .choice:nth-child(2n) { --c: #718ba6; }
+body:not(.playing) .players .choice:nth-child(2) { --c: #bd8075; }
+body:not(.playing) .lv-1 { --c: #738f7a; } body:not(.playing) .lv-2 { --c: #bb9359; } body:not(.playing) .lv-3 { --c: #b96f68; }
+body:not(.playing) .choice-body { border-radius: 3px; background: #fffaf0c9; border-color: color-mix(in srgb, var(--c) 55%, #fff); }
+body:not(.playing) .choice strong, body:not(.playing) .start-text, body:not(.playing) .ghost { font-family: 'Song Myung', 'Noto Serif KR', serif; }
+body:not(.playing) .choice strong { color: #27385a; }
+body:not(.playing) .choice small, body:not(.playing) .level-description, body:not(.playing) .key-guide { color: #69728a; }
+body:not(.playing) .choice-icon { color: #a67c48; text-shadow: none; }
+body:not(.playing) .choice:hover .choice-body { transform: translateY(-3px); background: #fffdf7; border-color: #b99656; box-shadow: 0 7px 18px #24375c24; }
+body:not(.playing) .choice input:checked + .choice-body { background: #f5e8ce; border-color: #b58d4c; box-shadow: inset 0 0 0 1px #fff9e9, 0 3px 10px #24375c18; }
+body:not(.playing) .choice input:checked + .choice-body strong { text-shadow: none; }
+body:not(.playing) .choice input:checked + .choice-body .check { color: #fff9ed; background: #566e91; border-color: #fff9ed; box-shadow: none; }
+body:not(.playing) .song-tag { color: #785a37; border-color: #cbb375; text-shadow: none; box-shadow: none; }
+body:not(.playing) .summary-row { border-color: #d8c99f; }
+body:not(.playing) .summary-label, body:not(.playing) .summary-row strong { color: #4d5c77; text-shadow: none; }
+body:not(.playing) kbd { border-color: #9e895b; background: #fffaf0; color: #24375c; box-shadow: none; text-shadow: none; }
+body:not(.playing) .start {
+  border: 2px solid #d8bf78; border-radius: 3px; color: #fff5dc; background: #243960;
+  box-shadow: inset 0 0 0 3px #ffffff18, 0 7px 16px #20355b33; text-shadow: none; animation: none;
+}
+body:not(.playing) .start-text { font-size: 28px; letter-spacing: 1px; }
+body:not(.playing) .start-icon { border-color: #e4cf91; box-shadow: none; }
+body:not(.playing) .start:hover { color: #20345b; background: #e6cf91; box-shadow: 0 8px 20px #20355b36; }
+body:not(.playing) .start:hover .start-icon { border-color: #20345b; }
+body:not(.playing) .ghost { border: 1px solid #8698ae; border-radius: 3px; color: #344866; background: #fff8eb; }
+body:not(.playing) .ghost:hover { color: #fff7e4; border-color: #b28c4f; background: #7188a4; box-shadow: 0 5px 14px #2336572b; text-shadow: none; }
+body:not(.playing) .footnote { color: #fff4df; text-shadow: 0 1px 5px #17264b; }
+
+@media (max-width: 860px) {
+  .mountains { bottom: 18vh; height: 75%; opacity: .9; }
+  body:not(.playing) .scene::after { inset: 12px; }
+  body:not(.playing) .board { margin-bottom: 12px; }
+}
+
+/* ---------- 시네마틱 인트로와 타이틀 메뉴 ---------- */
+.scene[hidden], .topbar[hidden], .stage[hidden], .footnote[hidden],
+.cinematic-intro[hidden], .opening-menu[hidden], .record-dialog[hidden], .white-fade[hidden] { display: none !important; }
+.cinematic-intro, .opening-menu { position: fixed; inset: 0; overflow: hidden; }
+.cinematic-intro { z-index: 50; color: #fff6e4; background: #211a26; }
+.intro-art, .opening-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-art { transform: scale(1); will-change: transform, opacity; }
+.intro-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #21162226 10%, transparent 48%, #17101bbd 100%); }
+.intro-prompt { position: absolute; left: 50%; bottom: clamp(32px, 7vh, 88px); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; width: min(92vw, 580px); text-align: center; text-shadow: 0 2px 14px #130d16; }
+.intro-kicker { color: #f4d9a7; font: 600 11px 'Noto Sans KR', sans-serif; letter-spacing: .32em; }
+.intro-prompt p { margin: 0 0 3px; font: 500 clamp(20px, 2.5vw, 30px) 'Song Myung', 'Noto Serif KR', serif; letter-spacing: .14em; }
+#begin-intro { display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px; border: 1px solid #f3e5c5a6; border-radius: 999px; color: #fff9e9; background: #261c2780; backdrop-filter: blur(8px); font: 500 13px 'Noto Sans KR', sans-serif; letter-spacing: .04em; transition: background .2s, transform .2s; }
+#begin-intro:hover { transform: translateY(-2px); background: #f2dfbd33; }
+#begin-intro kbd { min-width: 58px; height: 26px; border: 1px solid #e7cf9b; border-radius: 5px; color: #fff4db; background: #fff1d41a; font: 600 10px 'Noto Sans KR', sans-serif; letter-spacing: .12em; box-shadow: none; text-shadow: none; }
+.cinematic-intro.departing .intro-art { animation: courtyard-approach 1.38s cubic-bezier(.62, 0, .84, .3) forwards; transform-origin: 50% 51%; }
+.cinematic-intro.departing .intro-shade, .cinematic-intro.departing .intro-prompt { animation: intro-soften 1.05s ease forwards; }
+@keyframes courtyard-approach { to { transform: scale(2.05); opacity: .28; filter: blur(5px); } }
+@keyframes intro-soften { to { opacity: 0; } }
+.white-fade { position: fixed; inset: 0; z-index: 80; pointer-events: none; background: #fffdf5; opacity: 0; }
+.white-fade.washing { animation: wash-white 1.22s ease-in forwards; }
+.white-fade.clearing { animation: clear-white .9s ease-out forwards; }
+@keyframes wash-white { to { opacity: 1; } }
+@keyframes clear-white { from { opacity: 1; } to { opacity: 0; } }
+
+.opening-menu { z-index: 45; color: #65374d; background: #e9a9bc; isolation: isolate; }
+.opening-menu[hidden] { display: none !important; }
+.opening-art { z-index: -2; }
+.opening-vignette { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #754b5b18, transparent 38%, #fff1e225 76%, #fff5ebaa); }
+.opening-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: clamp(22px, 4vh, 52px) 20px 18px; text-align: center; }
+.opening-overline { margin: 0; color: #9e576a; font: 600 12px 'Noto Sans KR', sans-serif; letter-spacing: .28em; text-shadow: 0 1px #fff8e9; }
+.opening-logo { display: block; height: min(48vh, 560px); width: auto; max-width: 76vw; object-fit: contain; margin: 0; filter: drop-shadow(0 5px 9px #18274a27); }
+.opening-subtitle { margin: -1.7vh 0 2.8vh; color: #71485e; font: 500 clamp(13px, 1.4vw, 17px) 'Song Myung', 'Noto Serif KR', serif; letter-spacing: .18em; text-shadow: 0 1px 5px #fff; }
+.opening-links { display: flex; align-items: center; justify-content: center; gap: 0; min-height: 62px; padding: 0 12px; border: 1px solid #fff3da; border-radius: 999px; background: #a94e707a; box-shadow: 0 8px 24px #7a3a522a, inset 0 1px #fff8e855; backdrop-filter: blur(9px); }
+.opening-link { min-width: clamp(132px, 15vw, 190px); padding: 13px 18px; border: 0; color: #fff8e8; background: transparent; font: 500 16px 'Song Myung', 'Noto Serif KR', serif; letter-spacing: .08em; transition: color .2s, transform .2s; }
+.opening-link:hover { transform: translateY(-2px); color: #ffe0a1; }
+.opening-link span { margin-right: 7px; color: #f2d59b; font-size: 13px; }
+.opening-links i { height: 26px; border-left: 1px solid #fff0d38a; }
+.opening-play { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-width: clamp(210px, 24vw, 300px); margin-top: clamp(28px, 5vh, 58px); padding: 15px 18px 15px 27px; border: 1px solid #fff4d9; border-radius: 8px; color: #fff8e7; background: linear-gradient(145deg, #ed91aa, #cb587b); box-shadow: 0 8px 0 #994158, 0 15px 28px #7d3d5935, inset 0 0 0 4px #ffffff1b; font: 600 22px 'Song Myung', 'Noto Serif KR', serif; letter-spacing: .22em; transition: transform .18s, box-shadow .18s, filter .18s; }
+.opening-play b { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #fff2d2a6; border-radius: 50%; font: 400 20px 'Noto Sans KR', sans-serif; letter-spacing: 0; transition: transform .18s; }
+.opening-play:hover { transform: translateY(-3px); filter: saturate(1.08) brightness(1.04); box-shadow: 0 11px 0 #994158, 0 21px 32px #7d3d5944, inset 0 0 0 4px #ffffff22; }
+.opening-play:hover b { transform: translateX(3px); }
+.opening-play:active { transform: translateY(4px); box-shadow: 0 3px 0 #994158, 0 8px 16px #7d3d5935; }
+.opening-play:disabled { opacity: .7; cursor: wait; }
+.opening-footnote { margin: auto 0 0; color: #744b64b5; font: 600 9px 'Noto Sans KR', sans-serif; letter-spacing: .22em; }
+.opening-footnote span { margin: 0 8px; color: #bd7a74; }
+.opening-menu.revealed .opening-content { animation: title-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes title-rise { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.record-dialog { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #17264ac9; backdrop-filter: blur(9px); }
+.record-panel { position: relative; width: min(520px, 100%); max-height: min(78vh, 720px); overflow: auto; padding: 34px clamp(20px, 5vw, 42px) 28px; border: 1px solid #ddc58d; outline: 1px solid #fff4d8; outline-offset: 5px; color: #27395c; background: linear-gradient(150deg, #fff9ec, #e9e5d8); box-shadow: 0 20px 70px #101a35a1; }
+.record-overline { color: #a37849; font: 600 10px 'Noto Sans KR', sans-serif; letter-spacing: .28em; }
+.record-panel h2 { margin: 7px 0 22px; font: 500 36px 'Song Myung', 'Noto Serif KR', serif; }
+.record-close { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border: 1px solid #c7b98e; border-radius: 50%; color: #405277; background: transparent; font: 300 25px/1 'Noto Sans KR', sans-serif; }
+.record-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.record-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #d8ceb2; }
+.record-rank { color: #ad7a4a; font: 500 20px 'Song Myung', serif; }
+.record-song { display: grid; flex: 1; gap: 3px; color: #293c61; font: 500 15px 'Song Myung', serif; }
+.record-song small { color: #777e8b; font: 11px 'Noto Sans KR', sans-serif; }
+.record-list li > strong { color: #9a5960; font: 700 15px 'Noto Sans KR', sans-serif; font-variant-numeric: tabular-nums; }
+.record-empty { color: #72798a; font: 14px 'Noto Sans KR', sans-serif; }
+.record-panel > p { margin: 18px 0 0; color: #7b8090; font: 11px 'Noto Sans KR', sans-serif; text-align: center; }
+
+/* HTML을 열면 직접 그린 색동 구름이 양옆으로 걷히며 인트로를 드러낸다. */
+.cloud-curtain { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; background: #f5c3ce; }
+.cloud-curtain[hidden] { display: none !important; }
+.cloud-curtain svg { display: block; width: 100%; height: 100%; }
+.curtain-mass { fill: url(#cloud-curtain-paper); stroke: #fffaf4; stroke-width: 18; stroke-linejoin: round; }
+.curtain-color { stroke: #fffaf4; stroke-width: 15; stroke-linejoin: round; }
+.curtain-color.pink { fill: #e78eaa; }
+.curtain-color.gold { fill: #edb65e; }
+.curtain-color.teal { fill: #66b5ac; }
+.curtain-color.rose { fill: #ce708d; }
+.curtain-swirl { fill: none; stroke: #fff8ec; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; opacity: .94; }
+.curtain-outline { fill: none; stroke: #db8fa3; stroke-width: 10; stroke-linecap: round; opacity: .8; }
+.cloud-curtain.is-sweeping .curtain-left { animation: clouds-sweep-left 1.55s cubic-bezier(.68, 0, .24, 1) forwards; }
+.cloud-curtain.is-sweeping .curtain-right { animation: clouds-sweep-right 1.55s cubic-bezier(.68, 0, .24, 1) forwards; }
+@keyframes clouds-sweep-left { to { transform: translateX(-112vw); } }
+@keyframes clouds-sweep-right { to { transform: translateX(112vw); } }
+
+.settings-back { padding: 5px 11px; border: 1px solid #b49a61; border-radius: 3px; color: #44516a; background: #fff7e9; font: 13px 'Song Myung', 'Noto Serif KR', serif; }
+.settings-back:hover { background: #ead8b4; }
+.opening-menu button:focus-visible, .record-dialog button:focus-visible, #begin-intro:focus-visible, .settings-back:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .intro-art { object-position: 50% 50%; }
+  .opening-content { padding-top: 5vh; }
+  .opening-logo { height: 43vh; }
+  .opening-subtitle { margin-top: -1vh; margin-bottom: 3vh; }
+  .opening-links { min-height: 56px; }
+  .opening-link { min-width: 126px; padding: 10px 13px; font-size: 14px; }
+  .opening-play { margin-top: 4vh; }
+  .opening-footnote { font-size: 8px; }
+  .curtain-mass, .curtain-color { stroke-width: 10; }
+  .curtain-swirl { stroke-width: 13; }
+}
+@media (max-height: 650px) and (min-width: 701px) {
+  .opening-content { padding-top: 12px; }
+  .opening-logo { height: 43vh; }
+  .opening-subtitle { margin: -1vh 0 1vh; }
+  .opening-play { margin-top: 2vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-intro.departing .intro-art, .cinematic-intro.departing .intro-shade,
+  .cinematic-intro.departing .intro-prompt, .white-fade.washing, .white-fade.clearing,
+  .opening-menu.revealed .opening-content { animation-duration: .01ms !important; }
+  .cloud-curtain { display: none !important; }
+}

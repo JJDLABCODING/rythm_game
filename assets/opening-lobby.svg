@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d597ad"/><stop offset=".52" stop-color="#f2bdc4"/><stop offset="1" stop-color="#fff0df"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#fffef5"/><stop offset=".68" stop-color="#fff9df"/><stop offset=".86" stop-color="#f5e3b8"/><stop offset="1" stop-color="#f2dba533"/></radialGradient>
+    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#f5f4e8" stop-opacity=".95"/></linearGradient>
+    <pattern id="roof-tiles" width="42" height="22" patternUnits="userSpaceOnUse"><path d="M0 22Q21-3 42 22M21 0v22" fill="none" stroke="#805a6e" stroke-width="3" opacity=".65"/></pattern>
+    <filter id="moon-glow"><feGaussianBlur stdDeviation="36"/></filter>
+  </defs>
+  <style>
+    @keyframes cloud-drift { 0%,100% { transform:translateX(0) } 50% { transform:translateX(18px) } }
+    .cloud { transform-box:fill-box; animation:cloud-drift 12s ease-in-out infinite }
+    .cloud-right { animation-delay:-6s }
+    .cloud-low { animation-duration:16s; animation-direction:alternate }
+    @media (prefers-reduced-motion:reduce) { .cloud { animation:none } }
+  </style>
+  <rect width="2560" height="1440" fill="url(#sky)"/>
+  <circle cx="1280" cy="412" r="435" fill="#fff9df" opacity=".42" filter="url(#moon-glow)"/>
+  <circle cx="1280" cy="390" r="370" fill="url(#moon)" stroke="#fff9e7" stroke-width="8" opacity=".98"/>
+  <circle cx="1280" cy="390" r="398" fill="none" stroke="#fff7dc" stroke-width="5" stroke-dasharray="2 18" opacity=".74"/>
+  <g fill="#f0c897" opacity=".22"><path d="M1030 280q90-80 180 0t180 0q-115 150-360 0"/><path d="M1170 525q90-70 220 0t-220 0"/></g>
+
+  <!-- painted cloud banks -->
+  <g class="cloud cloud-left" fill="#fff8ef" stroke="#f0d6d0" stroke-width="8" opacity=".92"><path d="M-90 540q70-120 205-50 58-130 172-76 98-118 185-14 132-10 120 100 120 30 55 127-90 70-182 14-77 97-181 35-91 83-179 8-114 50-160-32-126 8-102-112z"/><path d="M15 610q94-45 150 0-70 56-150 0m162-94q92-54 155-4-71 62-155 4m188 129q92-51 151-1-74 60-151 1" fill="none" stroke="#e5a5ad" stroke-width="10"/></g>
+  <g class="cloud cloud-right" fill="#fff8ef" stroke="#f0d6d0" stroke-width="8" opacity=".94"><path d="M2660 485q-70-120-205-50-58-130-172-76-98-118-185-14-132-10-120 100-120 30-55 127 90 70 182 14 77 97 181 35 91 83 179 8 114 50 160-32 126 8 102-112z"/><path d="M2545 555q-94-45-150 0 70 56 150 0m-162-94q-92-54-155-4 71 62 155 4m-188 129q-92-51-151-1 74 60 151 1" fill="none" stroke="#e5a5ad" stroke-width="10"/></g>
+  <g class="cloud cloud-low" fill="#fffaf3" stroke="#efd8d2" stroke-width="7" opacity=".86"><path d="M-80 880q58-83 150-35 45-92 130-48 70-82 134-7 96-3 87 72 89 21 41 91-66 49-136 10-56 69-132 25-67 59-131 6-84 36-119-23-93 6-75-81z"/><path d="M2700 880q-58-83-150-35-45-92-130-48-70-82-134-7-96-3-87 72-89 21-41 91 66 49 136 10 56 69 132 25 67 59 131 6 84 36 119-23 93 6 75-81z"/></g>
+
+  <!-- far hills and palace silhouettes -->
+  <path d="M0 880q190-150 370 5t390-12 360-6 365 15 420-18 655 25v430H0z" fill="#d99ba8" opacity=".68"/>
+  <path d="M0 1000q200-155 390 8t395-10 380-10 385 16 420-18 590 25v429H0z" fill="#f0c9c7" opacity=".86"/>
+  <rect y="1220" width="2560" height="220" fill="url(#mist)"/>
+  <g fill="#9e7184" opacity=".74">
+    <path d="M160 1050q180-140 360 0l-30 40H190zM200 1085h300v190H200zM140 1088h420v26H140z"/>
+    <path d="M600 1000q170-128 340 0l-28 38H628zM650 1035h240v205H650zM580 1037h380v24H580z"/>
+    <path d="M1030 968q250-205 500 0l-45 46h-410zM1090 1008h380v240h-380zM990 1012h580v28H990z"/>
+    <path d="M1630 1000q170-128 340 0l-28 38h-284zM1680 1035h240v205h-240zM1610 1037h380v24h-380z"/>
+    <path d="M2040 1050q180-140 360 0l-30 40h-300zM2100 1085h300v190h-300zM2040 1088h420v26h-420z"/>
+  </g>
+  <g fill="url(#roof-tiles)" opacity=".6"><path d="M140 1075q200-160 400 0v36H140zM560 1024q190-145 380 0v34H560zM970 990q280-230 560 0v42H970zM1590 1024q190-145 380 0v34h-380zM2020 1075q200-160 400 0v36h-400z"/></g>
+  <path d="M0 1300q290-110 570 0t550 0 570 0 870 0v140H0z" fill="#edf0e8" opacity=".72"/>
+  <path d="M0 1360q320-65 640 0t640 0 640 0 640 0" fill="none" stroke="#fff0d1" stroke-width="8" opacity=".8"/>
+  <g fill="#d97c86" opacity=".9"><path d="M130 1180q20-32 37 0-17 22-37 0m170-55q17-29 34 0-17 23-34 0m192 117q17-28 34 0-17 22-34 0m1770-127q19-30 36 0-17 24-36 0m-180 105q17-28 34 0-17 22-34 0"/></g>
+</svg>

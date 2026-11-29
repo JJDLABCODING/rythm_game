@@ -411,6 +411,14 @@
     finish() {
       this.state = 'finished';
       RT.audio.stop();
+      if (RT.recordScore) {
+        this.players.forEach((pl) => RT.recordScore({
+          song: this.song.title,
+          difficulty: this.difficulty,
+          player: this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER',
+          score: pl.score,
+        }));
+      }
       const cards = this.players.map((pl) => {
         const acc = pl.accuracy;
         const rank = rankOf(acc);

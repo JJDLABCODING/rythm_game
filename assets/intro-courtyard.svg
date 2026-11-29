@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="evening" x2="0" y2="1"><stop stop-color="#aaa1aa"/><stop offset=".55" stop-color="#dfc4af"/><stop offset="1" stop-color="#f4d8b7"/></linearGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#321b28"/><stop offset=".48" stop-color="#633b37"/><stop offset="1" stop-color="#241722"/></linearGradient>
+    <linearGradient id="innerWood" x2="0" y2="1"><stop stop-color="#60382f"/><stop offset="1" stop-color="#a56d4c"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f5e8ca"/><stop offset="1" stop-color="#d9c4a9"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#867969"/><stop offset=".35" stop-color="#c3a27e"/><stop offset="1" stop-color="#4e3431"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#fffbe2"/><stop offset=".7" stop-color="#ffdfa0"/><stop offset="1" stop-color="#dc945b"/></radialGradient>
+    <pattern id="lattice" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0V26M13 0V26M26 0V26M0 0H26M0 13H26M0 26H26" fill="none" stroke="#805b46" stroke-width="2" opacity=".72"/></pattern>
+    <pattern id="paper-fleck" width="92" height="92" patternUnits="userSpaceOnUse"><circle cx="12" cy="20" r="1.4" fill="#8b6852" opacity=".16"/><circle cx="67" cy="61" r="1" fill="#fff6de" opacity=".5"/><path d="M23 77h18" stroke="#a88d71" opacity=".11"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <style>
+    @keyframes silk-breeze { 0%,100% { transform:rotate(-1.2deg) skewX(-.4deg) } 50% { transform:rotate(2.1deg) skewX(1.1deg) } }
+    .sway { transform-box:fill-box; transform-origin:50% 0; animation:silk-breeze 4.1s ease-in-out infinite; animation-delay:var(--delay,0s) }
+    @media (prefers-reduced-motion:reduce) { .sway { animation:none } }
+  </style>
+  <rect width="2560" height="1440" fill="url(#evening)"/>
+  <path d="M0 615 250 472 420 552 650 392 850 586 1080 430 1320 583 1580 370 1780 568 2020 400 2240 585 2420 455 2560 535V1030H0Z" fill="#a3a0a0" opacity=".5"/>
+  <path d="M0 716 230 604 460 690 720 510 930 708 1180 560 1410 706 1640 532 1880 714 2150 548 2370 704 2560 612V1080H0Z" fill="#c3b5a6" opacity=".68"/>
+  <path d="M0 870q330-100 650 5t650 0 650-5 610 20v310H0Z" fill="#d3c7b5" opacity=".78"/>
+  <g fill="none" stroke="#86796f" stroke-width="5" opacity=".32">
+    <path d="M0 680q220-130 440 0m-130-15q100-105 205-18M2130 660q190-126 430 0m-280-18q98-96 195-16"/>
+    <path d="M0 790q310-82 580 15m1430-20q280-90 550 12"/>
+  </g>
+  <rect y="1030" width="2560" height="410" fill="url(#floor)"/>
+  <path d="M0 1080H2560M0 1160H2560M0 1265H2560M0 1380H2560" stroke="#ead0a1" stroke-width="5" opacity=".28"/>
+  <path d="M0 1040 900 1440M400 1040l520 400m340-400 0 400m460-400-520 400m860-400-850 400m1290-400-900 400" stroke="#ead0a1" stroke-width="3" opacity=".2"/>
+
+  <!-- distant warm courtyard -->
+  <rect x="454" y="346" width="1652" height="712" fill="#70483d"/>
+  <rect x="500" y="390" width="1560" height="635" fill="url(#paper)"/>
+  <rect x="500" y="390" width="1560" height="635" fill="url(#paper-fleck)"/>
+  <rect x="520" y="420" width="1520" height="565" fill="#f2dfbd"/>
+  <g opacity=".55" fill="#819071"><path d="M525 470q90-110 145 0-75-22-145 0m-10 45q116-92 184 12-91-32-184-12M1900 472q80-106 132-4-72-24-132 4m-40 60q111-96 176 6-91-32-176-6"/></g>
+  <circle cx="1280" cy="731" r="277" fill="#f9dfaa" opacity=".45" filter="url(#glow)"/>
+  <circle cx="1280" cy="710" r="238" fill="url(#moon)" stroke="#9e6648" stroke-width="17"/>
+  <circle cx="1280" cy="710" r="218" fill="none" stroke="#f9e8bd" stroke-width="5" opacity=".9"/>
+  <path d="M1080 715q115-104 213-27t187-15M1080 780q114-70 205-15t179-7" fill="none" stroke="#d58e5d" stroke-width="14" opacity=".36"/>
+  <g fill="#5d564b" opacity=".8"><path d="M1235 906v-92h30v92m-54 0h78v16h-78z"/><path d="M1162 918q118-30 236 0v17h-236z"/></g>
+
+  <!-- lit hanji doors and timber lattice -->
+  <g fill="url(#lattice)" stroke="#754c3c" stroke-width="13">
+    <rect x="555" y="466" width="485" height="460"/><rect x="1520" y="466" width="485" height="460"/>
+    <rect x="1050" y="458" width="148" height="485"/><rect x="1362" y="458" width="148" height="485"/>
+  </g>
+  <g fill="none" stroke="#b87d51" stroke-width="11"><path d="M1060 940V455m440 485V455M520 952h1520"/><path d="M560 916h455m510 0h455"/></g>
+  <g fill="#4b2930"><path d="M472 320h62v766h-62zm1554 0h62v766h-62z"/><path d="M452 308h1660v46H452z"/></g>
+
+  <!-- hanging silk banners: their top edge stays anchored while the cloth sways -->
+  <path d="M780 382H1780" stroke="#55302f" stroke-width="14"/>
+  <g fill="#e9d6b9" stroke="#946044" stroke-width="5">
+    <path d="M790 360v39m200-39v39m200-39v39m200-39v39m200-39v39"/>
+  </g>
+  <g class="banner" style="--delay:-1.2s" transform="translate(810 390)"><g class="sway"><path d="M0 0h100v220l-50 34L0 220z" fill="#e8ddca" stroke="#8e6045" stroke-width="6"/><path d="M17 20h66v174l-33 24-33-24z" fill="none" stroke="#c5a16e" stroke-width="4"/><circle cx="50" cy="85" r="18" fill="none" stroke="#c48f58" stroke-width="5"/><path d="M50 112v49m-20-25h40" stroke="#c48f58" stroke-width="5"/></g></g>
+  <g class="banner" style="--delay:-.35s" transform="translate(1000 390)"><g class="sway"><path d="M0 0h94v194l-47 34L0 194z" fill="#d6e1dd" stroke="#806047" stroke-width="6"/><path d="M17 18h60v150l-30 22-30-22z" fill="none" stroke="#b8a278" stroke-width="4"/><path d="M25 74q22-34 44 0-22 26-44 0m0 52q22-33 44 0-22 26-44 0" fill="none" stroke="#82918a" stroke-width="5"/></g></g>
+  <g class="banner" style="--delay:-2.1s" transform="translate(1180 390)"><g class="sway"><path d="M0 0h104v236l-52 34L0 236z" fill="#f2e3c7" stroke="#97644a" stroke-width="6"/><path d="M18 18h68v190l-34 23-34-23z" fill="none" stroke="#ca9a60" stroke-width="4"/><circle cx="52" cy="94" r="24" fill="none" stroke="#cf9b5f" stroke-width="5"/><path d="M52 128v60" stroke="#cf9b5f" stroke-width="5"/></g></g>
+  <g class="banner" style="--delay:-.8s" transform="translate(1370 390)"><g class="sway"><path d="M0 0h94v205l-47 30L0 205z" fill="#dbe4df" stroke="#806047" stroke-width="6"/><path d="M17 18h60v160l-30 19-30-19z" fill="none" stroke="#b8a278" stroke-width="4"/><path d="M28 78h38m-38 38h38m-38 38h38" stroke="#8c9181" stroke-width="5"/></g></g>
+  <g class="banner" style="--delay:-1.7s" transform="translate(1550 390)"><g class="sway"><path d="M0 0h100v220l-50 34L0 220z" fill="#eedfc8" stroke="#8e6045" stroke-width="6"/><path d="M17 20h66v174l-33 24-33-24z" fill="none" stroke="#c5a16e" stroke-width="4"/><path d="M50 62v96m-25-48h50" stroke="#c48f58" stroke-width="5"/><circle cx="50" cy="48" r="13" fill="none" stroke="#c48f58" stroke-width="4"/></g></g>
+  <g class="banner" style="--delay:-.1s" transform="translate(1740 390)"><g class="sway"><path d="M0 0h94v194l-47 34L0 194z" fill="#d6e1dd" stroke="#806047" stroke-width="6"/><path d="M17 18h60v150l-30 22-30-22z" fill="none" stroke="#b8a278" stroke-width="4"/><path d="M28 84q19-28 38 0-19 26-38 0m0 49q19-28 38 0-19 26-38 0" fill="none" stroke="#82918a" stroke-width="5"/></g></g>
+
+  <!-- broad wooden gate, foreground posts and lintel -->
+  <path d="M0 0h2560v184H0z" fill="#38212e"/>
+  <path d="M0 168h2560v53H0z" fill="url(#wood)" stroke="#291722" stroke-width="14"/>
+  <path d="M0 220h405v880H0zm2155 0h405v880h-405z" fill="url(#wood)"/>
+  <path d="M0 220h35v880H0zm388 0h42v880h-42zm1742 0h42v880h-42zm363 0h35v880h-35z" fill="#180f1b"/>
+  <path d="M0 220h430M2130 220h430M0 1095h430M2130 1095h430" stroke="#a47757" stroke-width="12" opacity=".65"/>
+  <g fill="none" stroke="#d2b47d" stroke-width="7" opacity=".55"><path d="M75 295h260v610H75zM2225 295h260v610h-260z"/><path d="M95 318h220v560H95zm2160 0h220v560h-220z"/></g>
+  <path d="M430 165h1700v105H430z" fill="#472a34" stroke="#251722" stroke-width="13"/>
+  <path d="M430 270h72v820h-72zm1628 0h72v820h-72z" fill="url(#wood)"/>
+  <path d="M480 268h1600" stroke="#b48058" stroke-width="10" opacity=".65"/>
+
+  <!-- paper lanterns and drifting petals -->
+  <g><path d="M220 900v70m0 0-54 24v116l54 25 54-25V994z" fill="#f8e6b8" stroke="#613b36" stroke-width="11"/><path d="M181 1010h78m-78 53h78" stroke="#d2aa6c" stroke-width="7"/><path d="M2340 900v70m0 0-54 24v116l54 25 54-25V994z" fill="#f8e6b8" stroke="#613b36" stroke-width="11"/><path d="M2301 1010h78m-78 53h78" stroke="#d2aa6c" stroke-width="7"/></g>
+  <g fill="#f5c998" opacity=".8"><path d="M650 1120q20-20 30 0-15 15-30 0m540 160q18-18 28 0-14 14-28 0m430-180q18-18 27 0-13 14-27 0m250 240q17-17 26 0-13 13-26 0"/></g>
+</svg>
