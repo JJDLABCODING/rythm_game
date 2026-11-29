@@ -33,38 +33,29 @@ HOP = 512
 WIN = 2048
 
 
-def soften_lane_runs(notes, limit=2):
-    """세 번째 같은 레인 연속 입력은 인접 레인으로 옮기되 계단 흐름을 우선한다."""
+def enforce_repeat_cooldown(notes, cooldown=10.0):
+    """상 채보의 같은 레인 연속 2타는 10초 쿨다운을 두고, 대체 타는 호랑이불장단 계단 패턴을 따른다."""
     groups = []
     for time, lane in notes:
         if not groups or groups[-1][0] != time:
             groups.append([time, []])
         groups[-1][1].append(lane)
 
-    history = []
-    for _, lanes in groups:
+    tiger_stair = (0, 1, 3, 2)
+    previous_lane = None
+    last_repeat_time = -float('inf')
+    for time, lanes in groups:
         if len(lanes) != 1:
-            continue  # 동시치기는 단타 연속 수에는 포함하지 않는다
+            continue  # 동시치기는 한 번에 누르는 묶음이라 연타로 세지 않는다
         lane = lanes[0]
-        same_run = 1
-        for previous in reversed(history):
-            if previous != lane:
-                break
-            same_run += 1
-        if same_run > limit:
-            last = history[-1]
-            direction = last - history[-2] if len(history) > 1 else 0
-            preferred = last + direction if direction else (lane + 1 if lane < 3 else lane - 1)
-            if not 0 <= preferred <= 3:
-                preferred = last - direction
-            choices = [candidate for candidate in range(4) if candidate != last]
-            lane = min(choices, key=lambda candidate: (abs(candidate - preferred) * 3 + abs(candidate - lanes[0]), candidate))
-            lanes[0] = lane
-        history.append(lane)
-        if len(history) > limit:
-            history.pop(0)
+        if lane == previous_lane:
+            if time - last_repeat_time < cooldown:
+                lane = tiger_stair[(tiger_stair.index(previous_lane) + 1) % len(tiger_stair)]
+                lanes[0] = lane
+            else:
+                last_repeat_time = time
+        previous_lane = lane
     return notes
-
 
 def read_wav(path):
     with wave.open(str(path), 'rb') as w:
@@ -312,7 +303,7 @@ def main():
                 other = 3 - lane if 3 - lane != lane else (lane + 2) % 4
                 notes.append([round(float(t_steps[i]), 4), other])
         if name == '상':
-            soften_lane_runs(notes, limit=2)
+            enforce_repeat_cooldown(notes, cooldown=10.0)
         charts[name] = notes
         print(f'{name}: 노트 {len(notes)}개, 초당 {len(notes) / play_len:.2f}개, 레인 {[sum(1 for n in notes if n[1] == l) for l in range(4)]}')
 
