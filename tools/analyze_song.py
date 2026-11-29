@@ -303,7 +303,8 @@ def main():
                 other = 3 - lane if 3 - lane != lane else (lane + 2) % 4
                 notes.append([round(float(t_steps[i]), 4), other])
         if name == '상':
-            enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=duration / 2)
+            stairs_after = 6.7 if args.song_id == 'horangi-bul-jangdan' else duration / 2
+            enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=stairs_after)
         charts[name] = notes
         print(f'{name}: 노트 {len(notes)}개, 초당 {len(notes) / play_len:.2f}개, 레인 {[sum(1 for n in notes if n[1] == l) for l in range(4)]}')
 
