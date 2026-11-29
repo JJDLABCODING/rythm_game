@@ -33,8 +33,8 @@ HOP = 512
 WIN = 2048
 
 
-def enforce_repeat_cooldown(notes, cooldown=10.0):
-    """상 채보의 같은 레인 연속 2타는 10초 쿨다운을 두고, 대체 타는 호랑이불장단 계단 패턴을 따른다."""
+def enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=float('inf')):
+    """상 채보 앞부분은 연타 간 10초를 두고, 후반부 연타는 호랑이불장단 계단으로 바꾼다."""
     groups = []
     for time, lane in notes:
         if not groups or groups[-1][0] != time:
@@ -49,7 +49,7 @@ def enforce_repeat_cooldown(notes, cooldown=10.0):
             continue  # 동시치기는 한 번에 누르는 묶음이라 연타로 세지 않는다
         lane = lanes[0]
         if lane == previous_lane:
-            if time - last_repeat_time < cooldown:
+            if time >= stairs_after or time - last_repeat_time < cooldown:
                 lane = tiger_stair[(tiger_stair.index(previous_lane) + 1) % len(tiger_stair)]
                 lanes[0] = lane
             else:
@@ -303,7 +303,7 @@ def main():
                 other = 3 - lane if 3 - lane != lane else (lane + 2) % 4
                 notes.append([round(float(t_steps[i]), 4), other])
         if name == '상':
-            enforce_repeat_cooldown(notes, cooldown=10.0)
+            enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=duration / 2)
         charts[name] = notes
         print(f'{name}: 노트 {len(notes)}개, 초당 {len(notes) / play_len:.2f}개, 레인 {[sum(1 for n in notes if n[1] == l) for l in range(4)]}')
 
