@@ -57,6 +57,33 @@ def enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=float('inf')):
         previous_lane = lane
     return notes
 
+def avoid_adjacent_lane_repeats(notes, after=0.0):
+    """지정 시점 뒤에서는 바로 다음 노트 묶음에 같은 레인을 반복하지 않는다."""
+    groups = []
+    for time, lane in notes:
+        if not groups or groups[-1][0] != time:
+            groups.append([time, []])
+        groups[-1][1].append(lane)
+
+    stair = (0, 1, 3, 2)
+    previous = set()
+    for time, lanes in groups:
+        current = set(lanes)
+        if time >= after:
+            for lane in lanes[:]:
+                if lane not in previous:
+                    continue
+                blocked = previous | (current - {lane})
+                ordered = [stair[(stair.index(lane) + step) % len(stair)] for step in range(1, len(stair) + 1)]
+                replacement = next((candidate for candidate in ordered if candidate not in blocked), None)
+                if replacement is not None:
+                    lanes[lanes.index(lane)] = replacement
+                    current.remove(lane)
+                    current.add(replacement)
+        previous = current
+    return notes
+
+
 def read_wav(path):
     with wave.open(str(path), 'rb') as w:
         sr = w.getframerate()
@@ -305,6 +332,8 @@ def main():
         if name == '상':
             stairs_after = 6.7 if args.song_id == 'horangi-bul-jangdan' else duration / 2
             enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=stairs_after)
+        if args.song_id == 'horangi-bul-jangdan':
+            avoid_adjacent_lane_repeats(notes, after=6.7)
         charts[name] = notes
         print(f'{name}: 노트 {len(notes)}개, 초당 {len(notes) / play_len:.2f}개, 레인 {[sum(1 for n in notes if n[1] == l) for l in range(4)]}')
 
