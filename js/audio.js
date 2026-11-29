@@ -32,14 +32,24 @@
     // 곡을 고르면 미리 내려받아 둔다(소리 풀기는 AudioContext 가 생긴 뒤에).
     prefetch(url) {
       if (!this.files.has(url)) {
-        const p = fetch(url).then((r) => {
-          if (!r.ok) throw new Error(`음원을 받지 못했습니다 (${r.status})`);
-          return r.arrayBuffer();
-        });
+        const embedded = root.RT && root.RT.embeddedAudio && root.RT.embeddedAudio[url.split('/').pop()];
+        const p = root.location && root.location.protocol === 'file:' && embedded
+          ? Promise.resolve(this.decodeBase64(embedded))
+          : fetch(url).then((r) => {
+            if (!r.ok) throw new Error(`음원을 받지 못했습니다 (${r.status})`);
+            return r.arrayBuffer();
+          });
         p.catch(() => this.files.delete(url));
         this.files.set(url, p);
       }
       return this.files.get(url);
+    }
+
+    decodeBase64(encoded) {
+      const binary = root.atob(encoded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes.buffer;
     }
 
     async loadBuffer(url) {

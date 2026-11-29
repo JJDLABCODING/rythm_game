@@ -90,21 +90,21 @@ function showError(message) {
   el.textContent = message;
 }
 
-const introScene = document.getElementById('cinematic-intro');
-const whiteFade = document.getElementById('white-fade');
-const openingMenu = document.getElementById('opening-menu');
 const setupScreen = document.getElementById('setup-screen');
 const siteScene = document.querySelector('.scene');
 const siteTopbar = document.getElementById('site-topbar');
 const siteFootnote = document.getElementById('site-footnote');
-const recordDialog = document.getElementById('record-dialog');
-const recordList = document.getElementById('record-list');
-const openingPlay = document.getElementById('play-now');
-const openingPlayLabel = openingPlay.querySelector('span');
 const cloudCurtain = document.getElementById('cloud-curtain');
-let openingState = 'intro';
 let starting = false;
 let cloudCurtainTimer = 0;
+
+function showSetupScreen() {
+  setupScreen.hidden = false;
+  siteScene.hidden = false;
+  siteTopbar.hidden = false;
+  siteFootnote.hidden = false;
+  document.body.classList.remove('playing');
+}
 
 function sweepCloudsOnLaunch() {
   window.clearTimeout(cloudCurtainTimer);
@@ -118,90 +118,6 @@ function sweepCloudsOnLaunch() {
   }, 1600);
 }
 
-function showOpeningMenu() {
-  openingState = 'menu';
-  introScene.hidden = true;
-  whiteFade.hidden = true;
-  openingMenu.hidden = false;
-  openingMenu.classList.add('revealed');
-  recordDialog.hidden = true;
-  siteScene.hidden = true;
-  siteTopbar.hidden = true;
-  setupScreen.hidden = true;
-  siteFootnote.hidden = true;
-  document.body.classList.remove('settings-open');
-}
-
-function beginIntro() {
-  if (openingState !== 'intro') return;
-  openingState = 'transition';
-  introScene.classList.add('departing');
-  whiteFade.hidden = false;
-  whiteFade.classList.remove('clearing');
-  whiteFade.classList.add('washing');
-  window.setTimeout(() => {
-    introScene.hidden = true;
-    openingMenu.hidden = false;
-    openingMenu.classList.add('revealed');
-    whiteFade.classList.remove('washing');
-    whiteFade.classList.add('clearing');
-  }, 2100);
-  window.setTimeout(() => {
-    whiteFade.hidden = true;
-    whiteFade.classList.remove('clearing');
-    openingState = 'menu';
-    openingPlay.focus({ preventScroll: true });
-  }, 3050);
-}
-
-function openSettings() {
-  openingState = 'settings';
-  openingMenu.hidden = true;
-  siteScene.hidden = false;
-  siteTopbar.hidden = false;
-  setupScreen.hidden = false;
-  siteFootnote.hidden = false;
-  recordDialog.hidden = true;
-  document.body.classList.add('settings-open');
-  document.getElementById('settings-back').focus({ preventScroll: true });
-}
-
-function renderRecords() {
-  let records = [];
-  try { records = JSON.parse(localStorage.getItem(RECORD_KEY) || '[]'); } catch (_) { /* 저장소 없음 */ }
-  if (!records.length) {
-    recordList.innerHTML = '<li class="record-empty">첫 연주를 마치면 이곳에 기록이 남습니다.</li>';
-    return;
-  }
-  recordList.innerHTML = records.map((record, index) => `
-    <li><span class="record-rank">${String(index + 1).padStart(2, '0')}</span>
-      <span class="record-song"><b>${escapeHtml(record.song)}</b><small>${escapeHtml(record.player)} · 난이도 ${escapeHtml(record.difficulty)}</small></span>
-      <strong>${Number(record.score).toLocaleString('ko-KR')}</strong></li>`).join('');
-}
-
-window.addEventListener('keydown', (event) => {
-  if (openingState === 'intro' && event.code === 'Space') {
-    event.preventDefault();
-    if (!event.repeat) beginIntro();
-  } else if (event.code === 'Escape' && !recordDialog.hidden) {
-    recordDialog.hidden = true;
-    openingPlay.focus({ preventScroll: true });
-  }
-});
-document.getElementById('begin-intro').addEventListener('click', beginIntro);
-document.getElementById('open-settings').addEventListener('click', openSettings);
-document.getElementById('settings-back').addEventListener('click', showOpeningMenu);
-document.getElementById('open-records').addEventListener('click', () => {
-  renderRecords();
-  recordDialog.hidden = false;
-  document.getElementById('close-records').focus({ preventScroll: true });
-});
-document.getElementById('close-records').addEventListener('click', () => {
-  recordDialog.hidden = true;
-  openingPlay.focus({ preventScroll: true });
-});
-openingPlay.addEventListener('click', startGame);
-
 async function startGame() {
   if (starting) return;
   const { songId, players, difficulty } = getSelection();
@@ -209,7 +125,6 @@ async function startGame() {
   const button = document.getElementById('start');
   const label = button.querySelector('.start-text');
   starting = true;
-  openingPlay.disabled = true;
   const old = document.querySelector('.load-error');
   if (old) old.remove();
   try {
@@ -218,7 +133,6 @@ async function startGame() {
     if (song.audio) {
       button.classList.add('loading');
       label.textContent = '음원 불러오는 중…';
-      openingPlayLabel.textContent = '음원 준비 중…';
       buffer = await RT.audio.loadBuffer(song.audio);
     }
     if (RT.currentGame) RT.currentGame.destroy();
@@ -229,11 +143,10 @@ async function startGame() {
       buffer,
       onHome: () => {
         RT.currentGame = null;
-        showOpeningMenu();
-        openingPlay.focus({ preventScroll: true });
+        showSetupScreen();
+        document.getElementById('start').focus({ preventScroll: true });
       },
     });
-    openingMenu.hidden = true;
     setupScreen.hidden = true;
     siteScene.hidden = true;
     siteTopbar.hidden = true;
@@ -241,16 +154,11 @@ async function startGame() {
     RT.currentGame.start();
   } catch (err) {
     console.error(err);
-    const local = location.protocol === 'file:';
-    showError(local
-      ? '파일로 직접 열면 원곡 음원을 불러올 수 없습니다. 웹 서버로 열어 주세요.'
-      : `음원을 불러오지 못했습니다: ${err.message}`);
+    showError(`음원을 불러오지 못했습니다: ${err.message}`);
   } finally {
     starting = false;
     button.classList.remove('loading');
     label.textContent = '이 설정으로 플레이';
-    openingPlay.disabled = false;
-    openingPlayLabel.textContent = '플레이!';
   }
 }
 

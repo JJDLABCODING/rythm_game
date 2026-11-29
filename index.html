@@ -15,6 +15,9 @@
   <script src="js/songs/beom-naeryeonda.js" defer></script>
   <script src="js/songs.js" defer></script>
   <script src="js/hits.js" defer></script>
+  <script src="js/embedded-byeolbit-jangdan.js" defer></script>
+  <script src="js/embedded-horangi-bul-jangdan.js" defer></script>
+  <script src="js/embedded-beom-naeryeonda.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/game.js" defer></script>
   <script src="js/soundlab.js" defer></script>
@@ -22,7 +25,7 @@
 </head>
 <body>
   <!-- 배경: 네온 해, 네온 선 한옥 지붕, 흘러오는 격자 바닥, 네온 홍등 -->
-  <div class="scene" aria-hidden="true" hidden>
+  <div class="scene" aria-hidden="true">
     <div class="stars"></div>
     <div class="sun"></div>
     <svg class="mountains" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
@@ -58,51 +61,12 @@
     </div>
   </div>
 
-  <section class="cinematic-intro" id="cinematic-intro" aria-label="리듬타운 오프닝 장면">
-    <img class="intro-art" src="assets/intro-courtyard.svg" alt="달빛이 비치는 한옥 마당과 바람에 흔들리는 비단 현수막">
-    <div class="intro-shade" aria-hidden="true"></div>
-    <div class="intro-prompt">
-      <span class="intro-kicker">RHYTHM TOWN · 조선의 밤</span>
-      <p>달빛이 문을 두드립니다</p>
-      <button id="begin-intro" type="button"><kbd>SPACE</kbd><span>궁의 문을 열다</span></button>
-    </div>
-  </section>
-
-  <div class="white-fade" id="white-fade" aria-hidden="true" hidden></div>
-
-  <main class="opening-menu" id="opening-menu" hidden aria-label="리듬타운 메인 메뉴">
-    <img class="opening-art" src="assets/opening-lobby.svg" alt="푸른 달빛과 구름, 산 너머 한옥 지붕이 보이는 풍경">
-    <div class="opening-vignette" aria-hidden="true"></div>
-    <div class="opening-content">
-      <p class="opening-overline">달빛 아래, 리듬을 깨우다</p>
-      <img class="opening-logo" src="assets/rythmtown_typo-mark.png" alt="리듬타운">
-      <p class="opening-subtitle">전통의 울림 위에 오늘의 박자를</p>
-      <nav class="opening-links" aria-label="메뉴">
-        <button class="opening-link" id="open-settings" type="button"><span aria-hidden="true">⌘</span> 설정</button>
-        <i aria-hidden="true"></i>
-        <button class="opening-link" id="open-records" type="button"><span aria-hidden="true">◈</span> 리더보드</button>
-      </nav>
-      <button class="opening-play" id="play-now" type="button"><span>플레이!</span><b aria-hidden="true">→</b></button>
-      <p class="opening-footnote">SPACE BAR <span>·</span> ENTER THE MOONLIT COURTYARD</p>
-    </div>
-  </main>
-
-  <section class="record-dialog" id="record-dialog" hidden aria-labelledby="record-title">
-    <div class="record-panel" role="dialog" aria-modal="true">
-      <button class="record-close" id="close-records" type="button" aria-label="닫기">×</button>
-      <span class="record-overline">MOONLIGHT RECORDS</span>
-      <h2 id="record-title">리더보드</h2>
-      <ol class="record-list" id="record-list"></ol>
-      <p>기록은 이 기기에 저장됩니다.</p>
-    </div>
-  </section>
-
-  <header class="topbar" id="site-topbar" hidden>
+  <header class="topbar" id="site-topbar">
     <a class="brand" href="./index.html"><span class="brand-mark">樂</span><span class="brand-name">리듬타운</span></a>
     <span class="brand-sub">RHYTHM TOWN · 국악 리듬 게임</span>
   </header>
 
-  <main class="stage" id="setup-screen" hidden>
+  <main class="stage" id="setup-screen">
     <section class="hero" aria-labelledby="title">
       <p class="kicker">오늘 밤, 한옥 장터에서 한 판 놀아 보세</p>
       <h1 id="title" class="neon-title"><span class="w1">별빛장단</span><span class="w2"></span></h1>
@@ -122,7 +86,6 @@
       <div class="board-head">
         <h2 id="setup-title">무대 준비</h2>
         <span class="board-tag">LET'S PLAY</span>
-        <button class="settings-back" id="settings-back" type="button">← 메인</button>
       </div>
 
       <fieldset>
@@ -159,7 +122,7 @@
     </section>
   </main>
 
-  <footer class="footnote" id="site-footnote" hidden><span>전통을 새롭게, 리듬을 자유롭게.</span><span>RHYTHM TOWN © 2026</span></footer>
+  <footer class="footnote" id="site-footnote"><span>전통을 새롭게, 리듬을 자유롭게.</span><span>RHYTHM TOWN © 2026</span></footer>
 
   <section id="sound-lab" class="lab" hidden aria-labelledby="lab-title"></section>
 
