@@ -1,0 +1,5 @@
+{
+  "_설명": "이미지/ 의 붓글씨 제목(투명 PNG)을 잘라 img/title/<이름>.png 로. song 이 있으면 그 곡의 시작 화면 제목으로 쓴다.",
+  "KakaoTalk_20261129_150358477.png": { "name": "rhythmtown", "label": "리듬타운 (게임 제목)" },
+  "KakaoTalk_20261129_150402828.png": { "name": "beom-naeryeonda", "label": "범 내려온다", "song": "beom-naeryeonda" }
+}

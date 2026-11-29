@@ -1,0 +1,5210 @@
+solid OpenSCAD_Model
+  facet normal 0.923742 0.383015 0
+    outer loop
+      vertex 108.554 109.176 1.4
+      vertex 108.384 109.586 0
+      vertex 108.384 109.586 1.4
+    endloop
+  endfacet
+  facet normal 0.923742 0.383015 0
+    outer loop
+      vertex 108.384 109.586 0
+      vertex 108.554 109.176 1.4
+      vertex 108.554 109.176 0
+    endloop
+  endfacet
+  facet normal -0.923742 -0.383015 0
+    outer loop
+      vertex 111.668 110.466 0
+      vertex 111.498 110.876 1.4
+      vertex 111.498 110.876 0
+    endloop
+  endfacet
+  facet normal -0.923742 -0.383015 0
+    outer loop
+      vertex 111.498 110.876 1.4
+      vertex 111.668 110.466 0
+      vertex 111.668 110.466 1.4
+    endloop
+  endfacet
+  facet normal -0.991424 -0.130688 0
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 111.668 110.466 1.4
+      vertex 111.668 110.466 0
+    endloop
+  endfacet
+  facet normal -0.991424 -0.130688 0
+    outer loop
+      vertex 111.668 110.466 1.4
+      vertex 111.726 110.026 0
+      vertex 111.726 110.026 1.4
+    endloop
+  endfacet
+  facet normal -0.793461 -0.608621 0
+    outer loop
+      vertex 111.498 110.876 0
+      vertex 111.228 111.228 1.4
+      vertex 111.228 111.228 0
+    endloop
+  endfacet
+  facet normal -0.793461 -0.608621 0
+    outer loop
+      vertex 111.228 111.228 1.4
+      vertex 111.498 110.876 0
+      vertex 111.498 110.876 1.4
+    endloop
+  endfacet
+  facet normal -0.608621 -0.793461 0
+    outer loop
+      vertex 110.876 111.498 0
+      vertex 111.228 111.228 1.4
+      vertex 110.876 111.498 1.4
+    endloop
+  endfacet
+  facet normal -0.608621 -0.793461 -0
+    outer loop
+      vertex 111.228 111.228 1.4
+      vertex 110.876 111.498 0
+      vertex 111.228 111.228 0
+    endloop
+  endfacet
+  facet normal -0.130688 -0.991424 0
+    outer loop
+      vertex 110.026 111.726 0
+      vertex 110.466 111.668 1.4
+      vertex 110.026 111.726 1.4
+    endloop
+  endfacet
+  facet normal -0.130688 -0.991424 -0
+    outer loop
+      vertex 110.466 111.668 1.4
+      vertex 110.026 111.726 0
+      vertex 110.466 111.668 0
+    endloop
+  endfacet
+  facet normal 0.991424 -0.130688 0
+    outer loop
+      vertex 108.326 110.026 1.4
+      vertex 108.384 110.466 0
+      vertex 108.384 110.466 1.4
+    endloop
+  endfacet
+  facet normal 0.991424 -0.130688 0
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 108.326 110.026 1.4
+      vertex 108.326 110.026 0
+    endloop
+  endfacet
+  facet normal 0.383015 0.923742 -0
+    outer loop
+      vertex 109.586 108.384 0
+      vertex 109.176 108.554 1.4
+      vertex 109.586 108.384 1.4
+    endloop
+  endfacet
+  facet normal 0.383015 0.923742 0
+    outer loop
+      vertex 109.176 108.554 1.4
+      vertex 109.586 108.384 0
+      vertex 109.176 108.554 0
+    endloop
+  endfacet
+  facet normal -0.383015 0.923742 0
+    outer loop
+      vertex 110.876 108.554 0
+      vertex 110.466 108.384 1.4
+      vertex 110.876 108.554 1.4
+    endloop
+  endfacet
+  facet normal -0.383015 0.923742 0
+    outer loop
+      vertex 110.466 108.384 1.4
+      vertex 110.876 108.554 0
+      vertex 110.466 108.384 0
+    endloop
+  endfacet
+  facet normal 0.793461 -0.608621 0
+    outer loop
+      vertex 108.554 110.876 1.4
+      vertex 108.824 111.228 0
+      vertex 108.824 111.228 1.4
+    endloop
+  endfacet
+  facet normal 0.793461 -0.608621 0
+    outer loop
+      vertex 108.824 111.228 0
+      vertex 108.554 110.876 1.4
+      vertex 108.554 110.876 0
+    endloop
+  endfacet
+  facet normal 0.608621 -0.793461 0
+    outer loop
+      vertex 108.824 111.228 0
+      vertex 109.176 111.498 1.4
+      vertex 108.824 111.228 1.4
+    endloop
+  endfacet
+  facet normal 0.608621 -0.793461 0
+    outer loop
+      vertex 109.176 111.498 1.4
+      vertex 108.824 111.228 0
+      vertex 109.176 111.498 0
+    endloop
+  endfacet
+  facet normal -0.383015 -0.923742 0
+    outer loop
+      vertex 110.466 111.668 0
+      vertex 110.876 111.498 1.4
+      vertex 110.466 111.668 1.4
+    endloop
+  endfacet
+  facet normal -0.383015 -0.923742 -0
+    outer loop
+      vertex 110.876 111.498 1.4
+      vertex 110.466 111.668 0
+      vertex 110.876 111.498 0
+    endloop
+  endfacet
+  facet normal -0.991424 0.130688 0
+    outer loop
+      vertex 111.668 109.586 0
+      vertex 111.726 110.026 1.4
+      vertex 111.726 110.026 0
+    endloop
+  endfacet
+  facet normal -0.991424 0.130688 0
+    outer loop
+      vertex 111.726 110.026 1.4
+      vertex 111.668 109.586 0
+      vertex 111.668 109.586 1.4
+    endloop
+  endfacet
+  facet normal 0.793461 0.608621 0
+    outer loop
+      vertex 108.824 108.824 1.4
+      vertex 108.554 109.176 0
+      vertex 108.554 109.176 1.4
+    endloop
+  endfacet
+  facet normal 0.793461 0.608621 0
+    outer loop
+      vertex 108.554 109.176 0
+      vertex 108.824 108.824 1.4
+      vertex 108.824 108.824 0
+    endloop
+  endfacet
+  facet normal 0.130688 -0.991424 0
+    outer loop
+      vertex 109.586 111.668 0
+      vertex 110.026 111.726 1.4
+      vertex 109.586 111.668 1.4
+    endloop
+  endfacet
+  facet normal 0.130688 -0.991424 0
+    outer loop
+      vertex 110.026 111.726 1.4
+      vertex 109.586 111.668 0
+      vertex 110.026 111.726 0
+    endloop
+  endfacet
+  facet normal 0.383015 -0.923742 0
+    outer loop
+      vertex 109.176 111.498 0
+      vertex 109.586 111.668 1.4
+      vertex 109.176 111.498 1.4
+    endloop
+  endfacet
+  facet normal 0.383015 -0.923742 0
+    outer loop
+      vertex 109.586 111.668 1.4
+      vertex 109.176 111.498 0
+      vertex 109.586 111.668 0
+    endloop
+  endfacet
+  facet normal -0.793461 0.608621 0
+    outer loop
+      vertex 111.228 108.824 0
+      vertex 111.498 109.176 1.4
+      vertex 111.498 109.176 0
+    endloop
+  endfacet
+  facet normal -0.793461 0.608621 0
+    outer loop
+      vertex 111.498 109.176 1.4
+      vertex 111.228 108.824 0
+      vertex 111.228 108.824 1.4
+    endloop
+  endfacet
+  facet normal 0.923742 -0.383015 0
+    outer loop
+      vertex 108.384 110.466 1.4
+      vertex 108.554 110.876 0
+      vertex 108.554 110.876 1.4
+    endloop
+  endfacet
+  facet normal 0.923742 -0.383015 0
+    outer loop
+      vertex 108.554 110.876 0
+      vertex 108.384 110.466 1.4
+      vertex 108.384 110.466 0
+    endloop
+  endfacet
+  facet normal -0.130688 0.991424 0
+    outer loop
+      vertex 110.466 108.384 0
+      vertex 110.026 108.326 1.4
+      vertex 110.466 108.384 1.4
+    endloop
+  endfacet
+  facet normal -0.130688 0.991424 0
+    outer loop
+      vertex 110.026 108.326 1.4
+      vertex 110.466 108.384 0
+      vertex 110.026 108.326 0
+    endloop
+  endfacet
+  facet normal 0.608621 0.793461 -0
+    outer loop
+      vertex 109.176 108.554 0
+      vertex 108.824 108.824 1.4
+      vertex 109.176 108.554 1.4
+    endloop
+  endfacet
+  facet normal 0.608621 0.793461 0
+    outer loop
+      vertex 108.824 108.824 1.4
+      vertex 109.176 108.554 0
+      vertex 108.824 108.824 0
+    endloop
+  endfacet
+  facet normal 0.991424 0.130688 0
+    outer loop
+      vertex 108.384 109.586 1.4
+      vertex 108.326 110.026 0
+      vertex 108.326 110.026 1.4
+    endloop
+  endfacet
+  facet normal 0.991424 0.130688 0
+    outer loop
+      vertex 108.326 110.026 0
+      vertex 108.384 109.586 1.4
+      vertex 108.384 109.586 0
+    endloop
+  endfacet
+  facet normal -0.608621 0.793461 0
+    outer loop
+      vertex 111.228 108.824 0
+      vertex 110.876 108.554 1.4
+      vertex 111.228 108.824 1.4
+    endloop
+  endfacet
+  facet normal -0.608621 0.793461 0
+    outer loop
+      vertex 110.876 108.554 1.4
+      vertex 111.228 108.824 0
+      vertex 110.876 108.554 0
+    endloop
+  endfacet
+  facet normal -0.923742 0.383015 0
+    outer loop
+      vertex 111.498 109.176 0
+      vertex 111.668 109.586 1.4
+      vertex 111.668 109.586 0
+    endloop
+  endfacet
+  facet normal -0.923742 0.383015 0
+    outer loop
+      vertex 111.668 109.586 1.4
+      vertex 111.498 109.176 0
+      vertex 111.498 109.176 1.4
+    endloop
+  endfacet
+  facet normal 0.130688 0.991424 -0
+    outer loop
+      vertex 110.026 108.326 0
+      vertex 109.586 108.384 1.4
+      vertex 110.026 108.326 1.4
+    endloop
+  endfacet
+  facet normal 0.130688 0.991424 0
+    outer loop
+      vertex 109.586 108.384 1.4
+      vertex 110.026 108.326 0
+      vertex 109.586 108.384 0
+    endloop
+  endfacet
+  facet normal -0.433636 0.565141 0.701837
+    outer loop
+      vertex 111.671 107.177 3
+      vertex 112.35 107.698 3
+      vertex 110.876 108.554 1.4
+    endloop
+  endfacet
+  facet normal 0.70604 0.0930689 0.70203
+    outer loop
+      vertex 106.847 109.177 3
+      vertex 108.384 109.586 1.4
+      vertex 108.326 110.026 1.4
+    endloop
+  endfacet
+  facet normal 0.673454 0.224485 0.70432
+    outer loop
+      vertex 108.384 109.586 1.4
+      vertex 106.847 109.177 3
+      vertex 106.848 109.174 3
+    endloop
+  endfacet
+  facet normal 0.657778 0.272737 0.702098
+    outer loop
+      vertex 107.175 108.383 3
+      vertex 108.554 109.176 1.4
+      vertex 108.384 109.586 1.4
+    endloop
+  endfacet
+  facet normal 0.510124 0.510124 0.692493
+    outer loop
+      vertex 108.554 109.176 1.4
+      vertex 107.175 108.383 3
+      vertex 107.177 108.381 3
+    endloop
+  endfacet
+  facet normal -0.706235 -0.0931664 0.701821
+    outer loop
+      vertex 113.316 110.026 3
+      vertex 113.204 110.875 3
+      vertex 111.726 110.026 1.4
+    endloop
+  endfacet
+  facet normal -0.721387 0 0.692532
+    outer loop
+      vertex 111.668 110.466 1.4
+      vertex 113.204 110.875 3
+      vertex 113.204 110.877 3
+    endloop
+  endfacet
+  facet normal -0.706258 -0.0930977 0.701806
+    outer loop
+      vertex 113.204 110.875 3
+      vertex 111.668 110.466 1.4
+      vertex 111.726 110.026 1.4
+    endloop
+  endfacet
+  facet normal -0.272135 0.658284 0.701858
+    outer loop
+      vertex 110.877 106.848 3
+      vertex 111.668 107.175 3
+      vertex 110.466 108.384 1.4
+    endloop
+  endfacet
+  facet normal -0.0931664 -0.706235 0.701821
+    outer loop
+      vertex 110.875 113.204 3
+      vertex 110.026 113.316 3
+      vertex 110.026 111.726 1.4
+    endloop
+  endfacet
+  facet normal -0.325355 0.650709 0.686092
+    outer loop
+      vertex 111.228 108.824 1.4
+      vertex 112.35 107.698 3
+      vertex 112.352 107.699 3
+    endloop
+  endfacet
+  facet normal -0.433558 0.565231 0.701813
+    outer loop
+      vertex 112.35 107.698 3
+      vertex 111.228 108.824 1.4
+      vertex 110.876 108.554 1.4
+    endloop
+  endfacet
+  facet normal 0.0930689 0.70604 0.70203
+    outer loop
+      vertex 109.586 108.384 1.4
+      vertex 109.177 106.847 3
+      vertex 110.026 108.326 1.4
+    endloop
+  endfacet
+  facet normal 0.224485 0.673454 0.70432
+    outer loop
+      vertex 109.177 106.847 3
+      vertex 109.586 108.384 1.4
+      vertex 109.174 106.848 3
+    endloop
+  endfacet
+  facet normal 0.0923417 0.706289 0.701875
+    outer loop
+      vertex 110.026 106.736 3
+      vertex 110.026 108.326 1.4
+      vertex 109.177 106.847 3
+    endloop
+  endfacet
+  facet normal 0.565141 0.433636 0.701837
+    outer loop
+      vertex 107.698 107.702 3
+      vertex 108.554 109.176 1.4
+      vertex 107.177 108.381 3
+    endloop
+  endfacet
+  facet normal 0.272103 0.658206 0.701944
+    outer loop
+      vertex 109.174 106.848 3
+      vertex 109.586 108.384 1.4
+      vertex 108.383 107.175 3
+    endloop
+  endfacet
+  facet normal -0.706258 0.0930977 0.701806
+    outer loop
+      vertex 111.668 109.586 1.4
+      vertex 113.204 109.177 3
+      vertex 111.726 110.026 1.4
+    endloop
+  endfacet
+  facet normal -0.721387 0 0.692532
+    outer loop
+      vertex 113.204 109.177 3
+      vertex 111.668 109.586 1.4
+      vertex 113.204 109.174 3
+    endloop
+  endfacet
+  facet normal -0.657968 0.272816 0.70189
+    outer loop
+      vertex 111.498 109.176 1.4
+      vertex 112.876 108.383 3
+      vertex 111.668 109.586 1.4
+    endloop
+  endfacet
+  facet normal -0.634998 0.317499 0.704253
+    outer loop
+      vertex 112.876 108.383 3
+      vertex 111.498 109.176 1.4
+      vertex 112.875 108.381 3
+    endloop
+  endfacet
+  facet normal 0 -0.721387 0.692532
+    outer loop
+      vertex 109.586 111.668 1.4
+      vertex 109.177 113.204 3
+      vertex 109.174 113.204 3
+    endloop
+  endfacet
+  facet normal 0.0930977 -0.706258 0.701806
+    outer loop
+      vertex 109.177 113.204 3
+      vertex 109.586 111.668 1.4
+      vertex 110.026 111.726 1.4
+    endloop
+  endfacet
+  facet normal 0.658284 -0.272135 0.701858
+    outer loop
+      vertex 108.384 110.466 1.4
+      vertex 107.175 111.668 3
+      vertex 106.848 110.877 3
+    endloop
+  endfacet
+  facet normal 0.650709 -0.325355 0.686092
+    outer loop
+      vertex 107.698 112.35 3
+      vertex 108.824 111.228 1.4
+      vertex 107.699 112.352 3
+    endloop
+  endfacet
+  facet normal 0.565231 -0.433558 0.701813
+    outer loop
+      vertex 108.824 111.228 1.4
+      vertex 107.698 112.35 3
+      vertex 108.554 110.876 1.4
+    endloop
+  endfacet
+  facet normal -0.565231 0.433558 0.701813
+    outer loop
+      vertex 111.228 108.824 1.4
+      vertex 112.354 107.702 3
+      vertex 111.498 109.176 1.4
+    endloop
+  endfacet
+  facet normal -0.595885 0.397257 0.697931
+    outer loop
+      vertex 112.354 107.702 3
+      vertex 111.228 108.824 1.4
+      vertex 112.352 107.699 3
+    endloop
+  endfacet
+  facet normal 0.658206 0.272103 0.701944
+    outer loop
+      vertex 107.175 108.383 3
+      vertex 108.384 109.586 1.4
+      vertex 106.848 109.174 3
+    endloop
+  endfacet
+  facet normal 0.590795 -0.393863 0.704154
+    outer loop
+      vertex 107.175 111.668 3
+      vertex 108.554 110.876 1.4
+      vertex 107.177 111.671 3
+    endloop
+  endfacet
+  facet normal 0.657857 -0.27277 0.702012
+    outer loop
+      vertex 108.554 110.876 1.4
+      vertex 107.175 111.668 3
+      vertex 108.384 110.466 1.4
+    endloop
+  endfacet
+  facet normal -0.0923417 0.706289 0.701875
+    outer loop
+      vertex 110.875 106.847 3
+      vertex 110.026 108.326 1.4
+      vertex 110.026 106.736 3
+    endloop
+  endfacet
+  facet normal -0.657958 0.272832 0.701894
+    outer loop
+      vertex 112.876 108.383 3
+      vertex 113.204 109.174 3
+      vertex 111.668 109.586 1.4
+    endloop
+  endfacet
+  facet normal -0.706235 0.0931664 0.701821
+    outer loop
+      vertex 113.204 109.177 3
+      vertex 113.316 110.026 3
+      vertex 111.726 110.026 1.4
+    endloop
+  endfacet
+  facet normal 0.272737 0.657778 0.702098
+    outer loop
+      vertex 109.176 108.554 1.4
+      vertex 108.383 107.175 3
+      vertex 109.586 108.384 1.4
+    endloop
+  endfacet
+  facet normal 0.510124 0.510124 0.692493
+    outer loop
+      vertex 108.383 107.175 3
+      vertex 109.176 108.554 1.4
+      vertex 108.381 107.177 3
+    endloop
+  endfacet
+  facet normal 0.433636 0.565141 0.701837
+    outer loop
+      vertex 108.381 107.177 3
+      vertex 109.176 108.554 1.4
+      vertex 107.702 107.698 3
+    endloop
+  endfacet
+  facet normal 0.565231 0.433558 0.701813
+    outer loop
+      vertex 107.698 107.702 3
+      vertex 108.824 108.824 1.4
+      vertex 108.554 109.176 1.4
+    endloop
+  endfacet
+  facet normal 0.708878 0.236293 0.664573
+    outer loop
+      vertex 108.824 108.824 1.4
+      vertex 107.698 107.702 3
+      vertex 107.699 107.699 3
+    endloop
+  endfacet
+  facet normal 0.565141 -0.433636 0.701837
+    outer loop
+      vertex 108.554 110.876 1.4
+      vertex 107.698 112.35 3
+      vertex 107.177 111.671 3
+    endloop
+  endfacet
+  facet normal -0.565141 0.433636 0.701837
+    outer loop
+      vertex 112.354 107.702 3
+      vertex 112.875 108.381 3
+      vertex 111.498 109.176 1.4
+    endloop
+  endfacet
+  facet normal 0.706289 0.0923417 0.701875
+    outer loop
+      vertex 106.847 109.177 3
+      vertex 108.326 110.026 1.4
+      vertex 106.736 110.026 3
+    endloop
+  endfacet
+  facet normal 0.272832 -0.657958 0.701894
+    outer loop
+      vertex 109.586 111.668 1.4
+      vertex 109.174 113.204 3
+      vertex 108.383 112.876 3
+    endloop
+  endfacet
+  facet normal -0.393863 0.590795 0.704154
+    outer loop
+      vertex 110.876 108.554 1.4
+      vertex 111.668 107.175 3
+      vertex 111.671 107.177 3
+    endloop
+  endfacet
+  facet normal -0.27277 0.657857 0.702012
+    outer loop
+      vertex 111.668 107.175 3
+      vertex 110.876 108.554 1.4
+      vertex 110.466 108.384 1.4
+    endloop
+  endfacet
+  facet normal 0.433636 -0.565141 0.701837
+    outer loop
+      vertex 109.176 111.498 1.4
+      vertex 108.381 112.875 3
+      vertex 107.702 112.354 3
+    endloop
+  endfacet
+  facet normal -0.320441 0.640881 0.697559
+    outer loop
+      vertex 110.466 108.384 1.4
+      vertex 110.875 106.847 3
+      vertex 110.877 106.848 3
+    endloop
+  endfacet
+  facet normal -0.0930689 0.70604 0.70203
+    outer loop
+      vertex 110.875 106.847 3
+      vertex 110.466 108.384 1.4
+      vertex 110.026 108.326 1.4
+    endloop
+  endfacet
+  facet normal -0.501631 -0.501631 0.704792
+    outer loop
+      vertex 111.228 111.228 1.4
+      vertex 112.354 112.35 3
+      vertex 112.352 112.352 3
+    endloop
+  endfacet
+  facet normal -0.565231 -0.433558 0.701813
+    outer loop
+      vertex 112.354 112.35 3
+      vertex 111.228 111.228 1.4
+      vertex 111.498 110.876 1.4
+    endloop
+  endfacet
+  facet normal 0.706289 -0.0923417 0.701875
+    outer loop
+      vertex 108.326 110.026 1.4
+      vertex 106.847 110.875 3
+      vertex 106.736 110.026 3
+    endloop
+  endfacet
+  facet normal 0.433558 0.565231 0.701813
+    outer loop
+      vertex 108.824 108.824 1.4
+      vertex 107.702 107.698 3
+      vertex 109.176 108.554 1.4
+    endloop
+  endfacet
+  facet normal 0.236293 0.708878 0.664573
+    outer loop
+      vertex 107.702 107.698 3
+      vertex 108.824 108.824 1.4
+      vertex 107.699 107.699 3
+    endloop
+  endfacet
+  facet normal -0.226579 -0.679738 0.697581
+    outer loop
+      vertex 111.668 112.876 3
+      vertex 110.876 111.498 1.4
+      vertex 111.671 112.875 3
+    endloop
+  endfacet
+  facet normal -0.272849 -0.658047 0.701803
+    outer loop
+      vertex 110.876 111.498 1.4
+      vertex 111.668 112.876 3
+      vertex 110.466 111.668 1.4
+    endloop
+  endfacet
+  facet normal -0.433636 -0.565141 0.701837
+    outer loop
+      vertex 112.35 112.354 3
+      vertex 111.671 112.875 3
+      vertex 110.876 111.498 1.4
+    endloop
+  endfacet
+  facet normal 0.640881 -0.320441 0.697559
+    outer loop
+      vertex 106.847 110.875 3
+      vertex 108.384 110.466 1.4
+      vertex 106.848 110.877 3
+    endloop
+  endfacet
+  facet normal 0.70604 -0.0930689 0.70203
+    outer loop
+      vertex 108.384 110.466 1.4
+      vertex 106.847 110.875 3
+      vertex 108.326 110.026 1.4
+    endloop
+  endfacet
+  facet normal -0.272865 -0.658036 0.701807
+    outer loop
+      vertex 111.668 112.876 3
+      vertex 110.877 113.204 3
+      vertex 110.466 111.668 1.4
+    endloop
+  endfacet
+  facet normal 0.433558 -0.565231 0.701813
+    outer loop
+      vertex 107.702 112.354 3
+      vertex 108.824 111.228 1.4
+      vertex 109.176 111.498 1.4
+    endloop
+  endfacet
+  facet normal 0.397257 -0.595885 0.697931
+    outer loop
+      vertex 108.824 111.228 1.4
+      vertex 107.702 112.354 3
+      vertex 107.699 112.352 3
+    endloop
+  endfacet
+  facet normal 0.272816 -0.657968 0.70189
+    outer loop
+      vertex 108.383 112.876 3
+      vertex 109.176 111.498 1.4
+      vertex 109.586 111.668 1.4
+    endloop
+  endfacet
+  facet normal 0.317499 -0.634998 0.704253
+    outer loop
+      vertex 109.176 111.498 1.4
+      vertex 108.383 112.876 3
+      vertex 108.381 112.875 3
+    endloop
+  endfacet
+  facet normal -0.501631 -0.501631 0.704792
+    outer loop
+      vertex 112.35 112.354 3
+      vertex 111.228 111.228 1.4
+      vertex 112.352 112.352 3
+    endloop
+  endfacet
+  facet normal -0.433558 -0.565231 0.701813
+    outer loop
+      vertex 111.228 111.228 1.4
+      vertex 112.35 112.354 3
+      vertex 110.876 111.498 1.4
+    endloop
+  endfacet
+  facet normal -0.658036 -0.272865 0.701807
+    outer loop
+      vertex 113.204 110.877 3
+      vertex 112.876 111.668 3
+      vertex 111.668 110.466 1.4
+    endloop
+  endfacet
+  facet normal -0.0930977 -0.706258 0.701806
+    outer loop
+      vertex 110.466 111.668 1.4
+      vertex 110.875 113.204 3
+      vertex 110.026 111.726 1.4
+    endloop
+  endfacet
+  facet normal 0 -0.721387 0.692532
+    outer loop
+      vertex 110.875 113.204 3
+      vertex 110.466 111.668 1.4
+      vertex 110.877 113.204 3
+    endloop
+  endfacet
+  facet normal 0.0931664 -0.706235 0.701821
+    outer loop
+      vertex 110.026 111.726 1.4
+      vertex 110.026 113.316 3
+      vertex 109.177 113.204 3
+    endloop
+  endfacet
+  facet normal -0.565141 -0.433636 0.701837
+    outer loop
+      vertex 112.875 111.671 3
+      vertex 112.354 112.35 3
+      vertex 111.498 110.876 1.4
+    endloop
+  endfacet
+  facet normal -0.679738 -0.226579 0.697581
+    outer loop
+      vertex 111.498 110.876 1.4
+      vertex 112.876 111.668 3
+      vertex 112.875 111.671 3
+    endloop
+  endfacet
+  facet normal -0.658047 -0.272849 0.701803
+    outer loop
+      vertex 112.876 111.668 3
+      vertex 111.498 110.876 1.4
+      vertex 111.668 110.466 1.4
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 143.827 7.06574 0
+      vertex 154.414 7.58586 0
+      vertex 154.6 0 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 154.414 7.58586 0
+      vertex 143.827 7.06574 0
+      vertex 153.856 15.1534 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 153.856 15.1534 0
+      vertex 143.307 14.1145 0
+      vertex 152.927 22.6845 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 142.441 21.1292 0
+      vertex 152.927 22.6845 0
+      vertex 143.307 14.1145 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 141.233 28.093 0
+      vertex 151.629 30.1609 0
+      vertex 142.441 21.1292 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 151.629 30.1609 0
+      vertex 141.233 28.093 0
+      vertex 149.967 37.5647 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 143.827 7.06574 0
+      vertex 154.6 0 0
+      vertex 144 0 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 153.856 15.1534 0
+      vertex 143.827 7.06574 0
+      vertex 143.307 14.1145 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 152.927 22.6845 0
+      vertex 142.441 21.1292 0
+      vertex 151.629 30.1609 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 139.684 34.9891 0
+      vertex 149.967 37.5647 0
+      vertex 141.233 28.093 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 149.967 37.5647 0
+      vertex 139.684 34.9891 0
+      vertex 147.943 44.878 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 137.799 41.801 0
+      vertex 147.943 44.878 0
+      vertex 139.684 34.9891 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 147.943 44.878 0
+      vertex 137.799 41.801 0
+      vertex 145.563 52.0832 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 135.582 48.5121 0
+      vertex 145.563 52.0832 0
+      vertex 137.799 41.801 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 145.563 52.0832 0
+      vertex 135.582 48.5121 0
+      vertex 142.832 59.1629 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 133.039 55.1064 0
+      vertex 142.832 59.1629 0
+      vertex 135.582 48.5121 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 142.832 59.1629 0
+      vertex 133.039 55.1064 0
+      vertex 139.757 66.1 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 130.174 61.5679 0
+      vertex 139.757 66.1 0
+      vertex 133.039 55.1064 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 139.757 66.1 0
+      vertex 130.174 61.5679 0
+      vertex 136.345 72.8779 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 126.997 67.8811 0
+      vertex 136.345 72.8779 0
+      vertex 130.174 61.5679 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 136.345 72.8779 0
+      vertex 126.997 67.8811 0
+      vertex 132.605 79.4803 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 123.513 74.0308 0
+      vertex 132.605 79.4803 0
+      vertex 126.997 67.8811 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 132.605 79.4803 0
+      vertex 123.513 74.0308 0
+      vertex 128.545 85.8911 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 119.732 80.0021 0
+      vertex 128.545 85.8911 0
+      vertex 123.513 74.0308 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 128.545 85.8911 0
+      vertex 119.732 80.0021 0
+      vertex 124.176 92.0951 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 115.662 85.7807 0
+      vertex 124.176 92.0951 0
+      vertex 119.732 80.0021 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 124.176 92.0951 0
+      vertex 115.662 85.7807 0
+      vertex 119.507 98.0772 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.314 91.3526 0
+      vertex 119.507 98.0772 0
+      vertex 115.662 85.7807 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 119.507 98.0772 0
+      vertex 111.314 91.3526 0
+      vertex 114.551 103.823 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 114.268 114.268 0
+      vertex 111.228 111.228 0
+      vertex 114.055 114.472 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 114.055 114.472 0
+      vertex 111.228 111.228 0
+      vertex 113.832 114.664 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 113.832 114.664 0
+      vertex 111.228 111.228 0
+      vertex 113.6 114.845 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.876 111.498 0
+      vertex 113.6 114.845 0
+      vertex 111.228 111.228 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 113.6 114.845 0
+      vertex 110.876 111.498 0
+      vertex 113.359 115.015 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 106.697 96.7045 0
+      vertex 114.551 103.823 0
+      vertex 111.314 91.3526 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 113.359 115.015 0
+      vertex 110.876 111.498 0
+      vertex 113.11 115.172 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 113.11 115.172 0
+      vertex 110.876 111.498 0
+      vertex 112.854 115.317 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 111.668 109.586 0
+      vertex 111.726 110.026 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 111.498 109.176 0
+      vertex 111.668 109.586 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 114.551 103.823 0
+      vertex 106.697 96.7045 0
+      vertex 113.381 105.052 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 111.228 108.824 0
+      vertex 111.498 109.176 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 110.876 108.554 0
+      vertex 111.228 108.824 0
+    endloop
+  endfacet
+  facet normal 0 -0 -1
+    outer loop
+      vertex 109.586 108.384 0
+      vertex 113.381 105.052 0
+      vertex 106.697 96.7045 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 110.466 108.384 0
+      vertex 110.876 108.554 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 110.026 108.326 0
+      vertex 110.466 108.384 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 109.586 108.384 0
+      vertex 110.026 108.326 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 101.823 101.823 0
+      vertex 109.586 108.384 0
+      vertex 106.697 96.7045 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 109.586 108.384 0
+      vertex 101.823 101.823 0
+      vertex 109.176 108.554 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 109.176 108.554 0
+      vertex 101.823 101.823 0
+      vertex 108.824 108.824 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 109.586 111.668 0
+      vertex 108.004 115.675 0
+      vertex 108.284 115.767 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 107.73 115.569 0
+      vertex 108.004 115.675 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 107.46 115.45 0
+      vertex 107.73 115.569 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 105.052 113.381 0
+      vertex 108.326 110.026 0
+      vertex 108.384 109.586 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 107.197 115.317 0
+      vertex 107.46 115.45 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 108.824 108.824 0
+      vertex 101.823 101.823 0
+      vertex 108.554 109.176 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 108.554 109.176 0
+      vertex 101.823 101.823 0
+      vertex 108.384 109.586 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 105.052 113.381 0
+      vertex 105.207 113.6 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 106.941 115.172 0
+      vertex 107.197 115.317 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 106.692 115.015 0
+      vertex 106.941 115.172 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 106.452 114.845 0
+      vertex 106.692 115.015 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 106.219 114.664 0
+      vertex 106.452 114.845 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 105.996 114.472 0
+      vertex 106.219 114.664 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 105.783 114.268 0
+      vertex 105.996 114.472 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 105.58 114.055 0
+      vertex 105.783 114.268 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 105.388 113.832 0
+      vertex 105.58 114.055 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.384 110.466 0
+      vertex 105.207 113.6 0
+      vertex 105.388 113.832 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 96.7045 106.697 0
+      vertex 108.384 109.586 0
+      vertex 101.823 101.823 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 108.384 109.586 0
+      vertex 96.7045 106.697 0
+      vertex 105.052 113.381 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 105.052 113.381 0
+      vertex 96.7045 106.697 0
+      vertex 103.823 114.551 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 103.823 114.551 0
+      vertex 96.7045 106.697 0
+      vertex 98.0772 119.507 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 91.3526 111.314 0
+      vertex 98.0772 119.507 0
+      vertex 96.7045 106.697 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 98.0772 119.507 0
+      vertex 91.3526 111.314 0
+      vertex 92.0951 124.176 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 85.7807 115.662 0
+      vertex 92.0951 124.176 0
+      vertex 91.3526 111.314 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 92.0951 124.176 0
+      vertex 85.7807 115.662 0
+      vertex 85.8911 128.545 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 80.0021 119.732 0
+      vertex 85.8911 128.545 0
+      vertex 85.7807 115.662 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 80.0021 119.732 0
+      vertex 79.4803 132.605 0
+      vertex 85.8911 128.545 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 74.0308 123.513 0
+      vertex 79.4803 132.605 0
+      vertex 80.0021 119.732 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 74.0308 123.513 0
+      vertex 72.8779 136.345 0
+      vertex 79.4803 132.605 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 67.8811 126.997 0
+      vertex 72.8779 136.345 0
+      vertex 74.0308 123.513 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 67.8811 126.997 0
+      vertex 66.1 139.757 0
+      vertex 72.8779 136.345 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 61.5679 130.174 0
+      vertex 66.1 139.757 0
+      vertex 67.8811 126.997 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 61.5679 130.174 0
+      vertex 59.1629 142.832 0
+      vertex 66.1 139.757 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 55.1064 133.039 0
+      vertex 59.1629 142.832 0
+      vertex 61.5679 130.174 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 55.1064 133.039 0
+      vertex 52.0832 145.563 0
+      vertex 59.1629 142.832 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 48.5121 135.582 0
+      vertex 52.0832 145.563 0
+      vertex 55.1064 133.039 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 48.5121 135.582 0
+      vertex 44.878 147.943 0
+      vertex 52.0832 145.563 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 41.801 137.799 0
+      vertex 44.878 147.943 0
+      vertex 48.5121 135.582 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 41.801 137.799 0
+      vertex 37.5647 149.967 0
+      vertex 44.878 147.943 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 34.9891 139.684 0
+      vertex 37.5647 149.967 0
+      vertex 41.801 137.799 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 34.9891 139.684 0
+      vertex 30.1609 151.629 0
+      vertex 37.5647 149.967 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 28.093 141.233 0
+      vertex 30.1609 151.629 0
+      vertex 34.9891 139.684 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 28.093 141.233 0
+      vertex 22.6845 152.927 0
+      vertex 30.1609 151.629 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 21.1292 142.441 0
+      vertex 22.6845 152.927 0
+      vertex 28.093 141.233 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 21.1292 142.441 0
+      vertex 15.1534 153.856 0
+      vertex 22.6845 152.927 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 14.1145 143.307 0
+      vertex 15.1534 153.856 0
+      vertex 21.1292 142.441 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 14.1145 143.307 0
+      vertex 7.58586 154.414 0
+      vertex 15.1534 153.856 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 7.06574 143.827 0
+      vertex 7.58586 154.414 0
+      vertex 14.1145 143.307 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 144 0
+      vertex 7.58586 154.414 0
+      vertex 7.06574 143.827 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 7.58586 154.414 0
+      vertex 0 144 0
+      vertex 0 154.6 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 116.026 110.026 0
+      vertex 116.019 109.731 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 116.019 109.731 0
+      vertex 115.997 109.438 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 116.026 110.026 0
+      vertex 111.726 110.026 0
+      vertex 116.019 110.32 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.997 109.438 0
+      vertex 115.961 109.145 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 116.019 110.32 0
+      vertex 111.726 110.026 0
+      vertex 115.997 110.614 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.961 109.145 0
+      vertex 115.911 108.855 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.997 110.614 0
+      vertex 111.726 110.026 0
+      vertex 115.961 110.906 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.911 108.855 0
+      vertex 115.846 108.568 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.668 110.466 0
+      vertex 115.961 110.906 0
+      vertex 111.726 110.026 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.846 108.568 0
+      vertex 115.767 108.284 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.961 110.906 0
+      vertex 111.668 110.466 0
+      vertex 115.911 111.196 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.767 108.284 0
+      vertex 115.675 108.004 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.911 111.196 0
+      vertex 111.668 110.466 0
+      vertex 115.846 111.484 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.675 108.004 0
+      vertex 115.569 107.73 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.846 111.484 0
+      vertex 111.668 110.466 0
+      vertex 115.767 111.768 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.569 107.73 0
+      vertex 115.45 107.46 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.767 111.768 0
+      vertex 111.668 110.466 0
+      vertex 115.675 112.047 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.45 107.46 0
+      vertex 115.317 107.197 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.675 112.047 0
+      vertex 111.668 110.466 0
+      vertex 115.569 112.322 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.317 107.197 0
+      vertex 115.172 106.941 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.498 110.876 0
+      vertex 115.569 112.322 0
+      vertex 111.668 110.466 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.172 106.941 0
+      vertex 115.015 106.692 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.569 112.322 0
+      vertex 111.498 110.876 0
+      vertex 115.45 112.591 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 115.015 106.692 0
+      vertex 114.845 106.452 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.45 112.591 0
+      vertex 111.498 110.876 0
+      vertex 115.317 112.854 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 114.845 106.452 0
+      vertex 114.664 106.219 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.317 112.854 0
+      vertex 111.498 110.876 0
+      vertex 115.172 113.11 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 114.664 106.219 0
+      vertex 114.472 105.996 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.172 113.11 0
+      vertex 111.498 110.876 0
+      vertex 115.015 113.359 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 114.472 105.996 0
+      vertex 114.268 105.783 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 115.015 113.359 0
+      vertex 111.498 110.876 0
+      vertex 114.845 113.6 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 114.268 105.783 0
+      vertex 114.055 105.58 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.228 111.228 0
+      vertex 114.845 113.6 0
+      vertex 111.498 110.876 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 114.055 105.58 0
+      vertex 113.832 105.388 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 114.845 113.6 0
+      vertex 111.228 111.228 0
+      vertex 114.664 113.832 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 113.832 105.388 0
+      vertex 113.6 105.207 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 114.664 113.832 0
+      vertex 111.228 111.228 0
+      vertex 114.472 114.055 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 111.726 110.026 0
+      vertex 113.6 105.207 0
+      vertex 113.381 105.052 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 114.472 114.055 0
+      vertex 111.228 111.228 0
+      vertex 114.268 114.268 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 112.854 115.317 0
+      vertex 110.876 111.498 0
+      vertex 112.591 115.45 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 112.591 115.45 0
+      vertex 110.876 111.498 0
+      vertex 112.322 115.569 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.466 111.668 0
+      vertex 112.322 115.569 0
+      vertex 110.876 111.498 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 112.322 115.569 0
+      vertex 110.466 111.668 0
+      vertex 112.047 115.675 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 112.047 115.675 0
+      vertex 110.466 111.668 0
+      vertex 111.768 115.767 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 111.768 115.767 0
+      vertex 110.466 111.668 0
+      vertex 111.484 115.846 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 111.484 115.846 0
+      vertex 110.466 111.668 0
+      vertex 111.196 115.911 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 111.196 115.911 0
+      vertex 110.466 111.668 0
+      vertex 110.906 115.961 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.026 111.726 0
+      vertex 110.906 115.961 0
+      vertex 110.466 111.668 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 110.906 115.961 0
+      vertex 110.026 111.726 0
+      vertex 110.614 115.997 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 110.614 115.997 0
+      vertex 110.026 111.726 0
+      vertex 110.32 116.019 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.026 111.726 0
+      vertex 110.026 116.026 0
+      vertex 110.32 116.019 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.026 111.726 0
+      vertex 109.731 116.019 0
+      vertex 110.026 116.026 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 109.145 115.961 0
+      vertex 110.026 111.726 0
+      vertex 109.586 111.668 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.026 111.726 0
+      vertex 109.438 115.997 0
+      vertex 109.731 116.019 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.004 115.675 0
+      vertex 109.586 111.668 0
+      vertex 109.176 111.498 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 110.026 111.726 0
+      vertex 109.145 115.961 0
+      vertex 109.438 115.997 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 109.586 111.668 0
+      vertex 108.855 115.911 0
+      vertex 109.145 115.961 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.004 115.675 0
+      vertex 109.176 111.498 0
+      vertex 108.824 111.228 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 109.586 111.668 0
+      vertex 108.568 115.846 0
+      vertex 108.855 115.911 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.004 115.675 0
+      vertex 108.824 111.228 0
+      vertex 108.554 110.876 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 108.004 115.675 0
+      vertex 108.554 110.876 0
+      vertex 108.384 110.466 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 105.052 113.381 0
+      vertex 108.384 110.466 0
+      vertex 108.326 110.026 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 109.586 111.668 0
+      vertex 108.284 115.767 0
+      vertex 108.568 115.846 0
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.316 110.026 3
+      vertex 116.026 110.026 3
+      vertex 116.019 110.32 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.316 110.026 3
+      vertex 116.019 110.32 3
+      vertex 115.997 110.614 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 116.026 110.026 3
+      vertex 113.316 110.026 3
+      vertex 116.019 109.731 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.316 110.026 3
+      vertex 115.997 110.614 3
+      vertex 115.961 110.906 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 116.019 109.731 3
+      vertex 113.316 110.026 3
+      vertex 115.997 109.438 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.204 110.875 3
+      vertex 115.961 110.906 3
+      vertex 115.911 111.196 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.997 109.438 3
+      vertex 113.316 110.026 3
+      vertex 115.961 109.145 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.204 110.875 3
+      vertex 115.911 111.196 3
+      vertex 115.846 111.484 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 113.204 109.177 3
+      vertex 115.961 109.145 3
+      vertex 113.316 110.026 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.204 110.877 3
+      vertex 115.846 111.484 3
+      vertex 115.767 111.768 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.961 109.145 3
+      vertex 113.204 109.177 3
+      vertex 115.911 108.855 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.204 110.877 3
+      vertex 115.767 111.768 3
+      vertex 115.675 112.047 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.911 108.855 3
+      vertex 113.204 109.177 3
+      vertex 115.846 108.568 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.204 110.877 3
+      vertex 115.675 112.047 3
+      vertex 115.569 112.322 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 113.204 109.174 3
+      vertex 115.846 108.568 3
+      vertex 113.204 109.177 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.876 111.668 3
+      vertex 115.569 112.322 3
+      vertex 115.45 112.591 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.846 108.568 3
+      vertex 113.204 109.174 3
+      vertex 115.767 108.284 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.876 111.668 3
+      vertex 115.45 112.591 3
+      vertex 115.317 112.854 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.767 108.284 3
+      vertex 113.204 109.174 3
+      vertex 115.675 108.004 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.875 111.671 3
+      vertex 115.317 112.854 3
+      vertex 115.172 113.11 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.675 108.004 3
+      vertex 113.204 109.174 3
+      vertex 115.569 107.73 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.875 111.671 3
+      vertex 115.172 113.11 3
+      vertex 115.015 113.359 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 112.876 108.383 3
+      vertex 115.569 107.73 3
+      vertex 113.204 109.174 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.875 111.671 3
+      vertex 115.015 113.359 3
+      vertex 114.845 113.6 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.569 107.73 3
+      vertex 112.876 108.383 3
+      vertex 115.45 107.46 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.354 112.35 3
+      vertex 114.845 113.6 3
+      vertex 114.664 113.832 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.45 107.46 3
+      vertex 112.876 108.383 3
+      vertex 115.317 107.197 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.354 112.35 3
+      vertex 114.664 113.832 3
+      vertex 114.472 114.055 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 112.875 108.381 3
+      vertex 115.317 107.197 3
+      vertex 112.876 108.383 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.352 112.352 3
+      vertex 114.472 114.055 3
+      vertex 114.268 114.268 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.317 107.197 3
+      vertex 112.875 108.381 3
+      vertex 115.172 106.941 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.352 112.352 3
+      vertex 114.268 114.268 3
+      vertex 114.055 114.472 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.172 106.941 3
+      vertex 112.875 108.381 3
+      vertex 115.015 106.692 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.35 112.354 3
+      vertex 114.055 114.472 3
+      vertex 113.832 114.664 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.015 106.692 3
+      vertex 112.875 108.381 3
+      vertex 114.845 106.452 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.35 112.354 3
+      vertex 113.832 114.664 3
+      vertex 113.6 114.845 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 112.354 107.702 3
+      vertex 114.845 106.452 3
+      vertex 112.875 108.381 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.845 106.452 3
+      vertex 112.354 107.702 3
+      vertex 114.664 106.219 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.671 112.875 3
+      vertex 113.6 114.845 3
+      vertex 113.359 115.015 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 143.827 7.06574 3
+      vertex 154.414 7.58586 3
+      vertex 153.856 15.1534 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 143.307 14.1145 3
+      vertex 153.856 15.1534 3
+      vertex 152.927 22.6845 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 142.441 21.1292 3
+      vertex 152.927 22.6845 3
+      vertex 151.629 30.1609 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 141.233 28.093 3
+      vertex 151.629 30.1609 3
+      vertex 149.967 37.5647 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 139.684 34.9891 3
+      vertex 149.967 37.5647 3
+      vertex 147.943 44.878 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 137.799 41.801 3
+      vertex 147.943 44.878 3
+      vertex 145.563 52.0832 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 152.927 22.6845 3
+      vertex 142.441 21.1292 3
+      vertex 143.307 14.1145 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 154.6 0 3
+      vertex 143.827 7.06574 3
+      vertex 144 0 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 154.414 7.58586 3
+      vertex 143.827 7.06574 3
+      vertex 154.6 0 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 135.582 48.5121 3
+      vertex 145.563 52.0832 3
+      vertex 142.832 59.1629 3
+    endloop
+  endfacet
+  facet normal 0 -0 1
+    outer loop
+      vertex 143.827 7.06574 3
+      vertex 153.856 15.1534 3
+      vertex 143.307 14.1145 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 151.629 30.1609 3
+      vertex 141.233 28.093 3
+      vertex 142.441 21.1292 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 133.039 55.1064 3
+      vertex 142.832 59.1629 3
+      vertex 139.757 66.1 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 149.967 37.5647 3
+      vertex 139.684 34.9891 3
+      vertex 141.233 28.093 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 147.943 44.878 3
+      vertex 137.799 41.801 3
+      vertex 139.684 34.9891 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 130.174 61.5679 3
+      vertex 139.757 66.1 3
+      vertex 136.345 72.8779 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 145.563 52.0832 3
+      vertex 135.582 48.5121 3
+      vertex 137.799 41.801 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 142.832 59.1629 3
+      vertex 133.039 55.1064 3
+      vertex 135.582 48.5121 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 126.997 67.8811 3
+      vertex 136.345 72.8779 3
+      vertex 132.605 79.4803 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 139.757 66.1 3
+      vertex 130.174 61.5679 3
+      vertex 133.039 55.1064 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 123.513 74.0308 3
+      vertex 132.605 79.4803 3
+      vertex 128.545 85.8911 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 136.345 72.8779 3
+      vertex 126.997 67.8811 3
+      vertex 130.174 61.5679 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 119.732 80.0021 3
+      vertex 128.545 85.8911 3
+      vertex 124.176 92.0951 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 132.605 79.4803 3
+      vertex 123.513 74.0308 3
+      vertex 126.997 67.8811 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 128.545 85.8911 3
+      vertex 119.732 80.0021 3
+      vertex 123.513 74.0308 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.662 85.7807 3
+      vertex 124.176 92.0951 3
+      vertex 119.507 98.0772 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 124.176 92.0951 3
+      vertex 115.662 85.7807 3
+      vertex 119.732 80.0021 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.314 91.3526 3
+      vertex 119.507 98.0772 3
+      vertex 114.551 103.823 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 106.697 96.7045 3
+      vertex 114.551 103.823 3
+      vertex 113.381 105.052 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.664 106.219 3
+      vertex 112.354 107.702 3
+      vertex 114.472 105.996 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 112.352 107.699 3
+      vertex 114.472 105.996 3
+      vertex 112.354 107.702 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.472 105.996 3
+      vertex 112.352 107.699 3
+      vertex 114.268 105.783 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.268 105.783 3
+      vertex 112.352 107.699 3
+      vertex 114.055 105.58 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 112.35 107.698 3
+      vertex 114.055 105.58 3
+      vertex 112.352 107.699 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.055 105.58 3
+      vertex 112.35 107.698 3
+      vertex 113.832 105.388 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.832 105.388 3
+      vertex 112.35 107.698 3
+      vertex 113.6 105.207 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 111.671 107.177 3
+      vertex 113.6 105.207 3
+      vertex 112.35 107.698 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.6 105.207 3
+      vertex 111.671 107.177 3
+      vertex 113.381 105.052 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 111.668 107.175 3
+      vertex 113.381 105.052 3
+      vertex 111.671 107.177 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 110.877 106.848 3
+      vertex 113.381 105.052 3
+      vertex 111.668 107.175 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 119.507 98.0772 3
+      vertex 111.314 91.3526 3
+      vertex 115.662 85.7807 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 110.875 106.847 3
+      vertex 113.381 105.052 3
+      vertex 110.877 106.848 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 110.026 106.736 3
+      vertex 113.381 105.052 3
+      vertex 110.875 106.847 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.381 105.052 3
+      vertex 110.026 106.736 3
+      vertex 106.697 96.7045 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 106.697 96.7045 3
+      vertex 110.026 106.736 3
+      vertex 109.177 106.847 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 106.697 96.7045 3
+      vertex 109.177 106.847 3
+      vertex 109.174 106.848 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 109.174 106.848 3
+      vertex 108.383 107.175 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 108.383 107.175 3
+      vertex 108.381 107.177 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 108.381 107.177 3
+      vertex 107.702 107.698 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 107.702 107.698 3
+      vertex 107.699 107.699 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 107.699 107.699 3
+      vertex 107.698 107.702 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 107.698 107.702 3
+      vertex 107.177 108.381 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 107.177 108.381 3
+      vertex 107.175 108.383 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 107.175 108.383 3
+      vertex 106.848 109.174 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.551 103.823 3
+      vertex 106.697 96.7045 3
+      vertex 111.314 91.3526 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 96.7045 106.697 3
+      vertex 106.848 109.174 3
+      vertex 106.847 109.177 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 96.7045 106.697 3
+      vertex 106.847 109.177 3
+      vertex 106.736 110.026 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.961 110.906 3
+      vertex 113.204 110.875 3
+      vertex 113.316 110.026 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.846 111.484 3
+      vertex 113.204 110.877 3
+      vertex 113.204 110.875 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.671 112.875 3
+      vertex 113.359 115.015 3
+      vertex 113.11 115.172 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.569 112.322 3
+      vertex 112.876 111.668 3
+      vertex 113.204 110.877 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 115.317 112.854 3
+      vertex 112.875 111.671 3
+      vertex 112.876 111.668 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.671 112.875 3
+      vertex 113.11 115.172 3
+      vertex 112.854 115.317 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.668 112.876 3
+      vertex 112.854 115.317 3
+      vertex 112.591 115.45 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.845 113.6 3
+      vertex 112.354 112.35 3
+      vertex 112.875 111.671 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.472 114.055 3
+      vertex 112.352 112.352 3
+      vertex 112.354 112.35 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 114.055 114.472 3
+      vertex 112.35 112.354 3
+      vertex 112.352 112.352 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.668 112.876 3
+      vertex 112.591 115.45 3
+      vertex 112.322 115.569 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.877 113.204 3
+      vertex 112.322 115.569 3
+      vertex 112.047 115.675 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.877 113.204 3
+      vertex 112.047 115.675 3
+      vertex 111.768 115.767 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 113.6 114.845 3
+      vertex 111.671 112.875 3
+      vertex 112.35 112.354 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.854 115.317 3
+      vertex 111.668 112.876 3
+      vertex 111.671 112.875 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.877 113.204 3
+      vertex 111.768 115.767 3
+      vertex 111.484 115.846 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.877 113.204 3
+      vertex 111.484 115.846 3
+      vertex 111.196 115.911 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.875 113.204 3
+      vertex 111.196 115.911 3
+      vertex 110.906 115.961 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 112.322 115.569 3
+      vertex 110.877 113.204 3
+      vertex 111.668 112.876 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 111.196 115.911 3
+      vertex 110.875 113.204 3
+      vertex 110.877 113.204 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.026 113.316 3
+      vertex 110.906 115.961 3
+      vertex 110.614 115.997 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.026 113.316 3
+      vertex 110.614 115.997 3
+      vertex 110.32 116.019 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.906 115.961 3
+      vertex 110.026 113.316 3
+      vertex 110.875 113.204 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.026 116.026 3
+      vertex 110.026 113.316 3
+      vertex 110.32 116.019 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 109.731 116.019 3
+      vertex 110.026 113.316 3
+      vertex 110.026 116.026 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 109.438 115.997 3
+      vertex 110.026 113.316 3
+      vertex 109.731 116.019 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 109.145 115.961 3
+      vertex 110.026 113.316 3
+      vertex 109.438 115.997 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 110.026 113.316 3
+      vertex 109.145 115.961 3
+      vertex 109.177 113.204 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 108.855 115.911 3
+      vertex 109.177 113.204 3
+      vertex 109.145 115.961 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 109.177 113.204 3
+      vertex 108.855 115.911 3
+      vertex 109.174 113.204 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 108.568 115.846 3
+      vertex 109.174 113.204 3
+      vertex 108.855 115.911 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 108.284 115.767 3
+      vertex 109.174 113.204 3
+      vertex 108.568 115.846 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 108.004 115.675 3
+      vertex 109.174 113.204 3
+      vertex 108.284 115.767 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 107.73 115.569 3
+      vertex 109.174 113.204 3
+      vertex 108.004 115.675 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 109.174 113.204 3
+      vertex 107.73 115.569 3
+      vertex 108.383 112.876 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 107.46 115.45 3
+      vertex 108.383 112.876 3
+      vertex 107.73 115.569 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 107.197 115.317 3
+      vertex 108.383 112.876 3
+      vertex 107.46 115.45 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 108.383 112.876 3
+      vertex 107.197 115.317 3
+      vertex 108.381 112.875 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 106.941 115.172 3
+      vertex 108.381 112.875 3
+      vertex 107.197 115.317 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 106.692 115.015 3
+      vertex 108.381 112.875 3
+      vertex 106.941 115.172 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 106.452 114.845 3
+      vertex 108.381 112.875 3
+      vertex 106.692 115.015 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 108.381 112.875 3
+      vertex 106.452 114.845 3
+      vertex 107.702 112.354 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 106.219 114.664 3
+      vertex 107.702 112.354 3
+      vertex 106.452 114.845 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 105.996 114.472 3
+      vertex 107.702 112.354 3
+      vertex 106.219 114.664 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 107.702 112.354 3
+      vertex 105.996 114.472 3
+      vertex 107.699 112.352 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 105.783 114.268 3
+      vertex 107.699 112.352 3
+      vertex 105.996 114.472 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 105.58 114.055 3
+      vertex 107.699 112.352 3
+      vertex 105.783 114.268 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 107.699 112.352 3
+      vertex 105.58 114.055 3
+      vertex 107.698 112.35 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 105.388 113.832 3
+      vertex 107.698 112.35 3
+      vertex 105.58 114.055 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 105.207 113.6 3
+      vertex 107.698 112.35 3
+      vertex 105.388 113.832 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 107.698 112.35 3
+      vertex 105.207 113.6 3
+      vertex 107.177 111.671 3
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 105.052 113.381 3
+      vertex 107.177 111.671 3
+      vertex 105.207 113.6 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 107.177 111.671 3
+      vertex 105.052 113.381 3
+      vertex 107.175 111.668 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 107.175 111.668 3
+      vertex 105.052 113.381 3
+      vertex 106.848 110.877 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 106.848 110.877 3
+      vertex 105.052 113.381 3
+      vertex 106.847 110.875 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 106.847 110.875 3
+      vertex 105.052 113.381 3
+      vertex 106.736 110.026 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 96.7045 106.697 3
+      vertex 106.736 110.026 3
+      vertex 105.052 113.381 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 96.7045 106.697 3
+      vertex 105.052 113.381 3
+      vertex 103.823 114.551 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 109.174 106.848 3
+      vertex 101.823 101.823 3
+      vertex 106.697 96.7045 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 96.7045 106.697 3
+      vertex 103.823 114.551 3
+      vertex 98.0772 119.507 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 106.848 109.174 3
+      vertex 96.7045 106.697 3
+      vertex 101.823 101.823 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 91.3526 111.314 3
+      vertex 98.0772 119.507 3
+      vertex 92.0951 124.176 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 98.0772 119.507 3
+      vertex 91.3526 111.314 3
+      vertex 96.7045 106.697 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 85.7807 115.662 3
+      vertex 92.0951 124.176 3
+      vertex 85.8911 128.545 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 92.0951 124.176 3
+      vertex 85.7807 115.662 3
+      vertex 91.3526 111.314 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 85.8911 128.545 3
+      vertex 80.0021 119.732 3
+      vertex 85.7807 115.662 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 79.4803 132.605 3
+      vertex 80.0021 119.732 3
+      vertex 85.8911 128.545 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 79.4803 132.605 3
+      vertex 74.0308 123.513 3
+      vertex 80.0021 119.732 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 72.8779 136.345 3
+      vertex 74.0308 123.513 3
+      vertex 79.4803 132.605 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 72.8779 136.345 3
+      vertex 67.8811 126.997 3
+      vertex 74.0308 123.513 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 66.1 139.757 3
+      vertex 67.8811 126.997 3
+      vertex 72.8779 136.345 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 66.1 139.757 3
+      vertex 61.5679 130.174 3
+      vertex 67.8811 126.997 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 59.1629 142.832 3
+      vertex 61.5679 130.174 3
+      vertex 66.1 139.757 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 59.1629 142.832 3
+      vertex 55.1064 133.039 3
+      vertex 61.5679 130.174 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 52.0832 145.563 3
+      vertex 55.1064 133.039 3
+      vertex 59.1629 142.832 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 52.0832 145.563 3
+      vertex 48.5121 135.582 3
+      vertex 55.1064 133.039 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 44.878 147.943 3
+      vertex 48.5121 135.582 3
+      vertex 52.0832 145.563 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 44.878 147.943 3
+      vertex 41.801 137.799 3
+      vertex 48.5121 135.582 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 37.5647 149.967 3
+      vertex 41.801 137.799 3
+      vertex 44.878 147.943 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 37.5647 149.967 3
+      vertex 34.9891 139.684 3
+      vertex 41.801 137.799 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 30.1609 151.629 3
+      vertex 34.9891 139.684 3
+      vertex 37.5647 149.967 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 30.1609 151.629 3
+      vertex 28.093 141.233 3
+      vertex 34.9891 139.684 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 22.6845 152.927 3
+      vertex 28.093 141.233 3
+      vertex 30.1609 151.629 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 22.6845 152.927 3
+      vertex 21.1292 142.441 3
+      vertex 28.093 141.233 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 15.1534 153.856 3
+      vertex 21.1292 142.441 3
+      vertex 22.6845 152.927 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 15.1534 153.856 3
+      vertex 14.1145 143.307 3
+      vertex 21.1292 142.441 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 7.58586 154.414 3
+      vertex 14.1145 143.307 3
+      vertex 15.1534 153.856 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 7.58586 154.414 3
+      vertex 7.06574 143.827 3
+      vertex 14.1145 143.307 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0 154.6 3
+      vertex 7.06574 143.827 3
+      vertex 7.58586 154.414 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 7.06574 143.827 3
+      vertex 0 154.6 3
+      vertex 0 144 3
+    endloop
+  endfacet
+  facet normal 0.9997 0.0245119 0
+    outer loop
+      vertex 154.6 0 3
+      vertex 154.414 7.58586 0
+      vertex 154.414 7.58586 3
+    endloop
+  endfacet
+  facet normal 0.9997 0.0245119 0
+    outer loop
+      vertex 154.414 7.58586 0
+      vertex 154.6 0 3
+      vertex 154.6 0 0
+    endloop
+  endfacet
+  facet normal 0.997293 0.0735363 0
+    outer loop
+      vertex 154.414 7.58586 3
+      vertex 153.856 15.1534 0
+      vertex 153.856 15.1534 3
+    endloop
+  endfacet
+  facet normal 0.997293 0.0735363 0
+    outer loop
+      vertex 153.856 15.1534 0
+      vertex 154.414 7.58586 3
+      vertex 154.414 7.58586 0
+    endloop
+  endfacet
+  facet normal 0.992477 0.122427 0
+    outer loop
+      vertex 153.856 15.1534 3
+      vertex 152.927 22.6845 0
+      vertex 152.927 22.6845 3
+    endloop
+  endfacet
+  facet normal 0.992477 0.122427 0
+    outer loop
+      vertex 152.927 22.6845 0
+      vertex 153.856 15.1534 3
+      vertex 153.856 15.1534 0
+    endloop
+  endfacet
+  facet normal 0.985262 0.171054 0
+    outer loop
+      vertex 152.927 22.6845 3
+      vertex 151.629 30.1609 0
+      vertex 151.629 30.1609 3
+    endloop
+  endfacet
+  facet normal 0.985262 0.171054 0
+    outer loop
+      vertex 151.629 30.1609 0
+      vertex 152.927 22.6845 3
+      vertex 152.927 22.6845 0
+    endloop
+  endfacet
+  facet normal 0.975718 0.219029 0
+    outer loop
+      vertex 151.629 30.1609 3
+      vertex 149.967 37.5647 0
+      vertex 149.967 37.5647 3
+    endloop
+  endfacet
+  facet normal 0.975718 0.219029 0
+    outer loop
+      vertex 149.967 37.5647 0
+      vertex 151.629 30.1609 3
+      vertex 151.629 30.1609 0
+    endloop
+  endfacet
+  facet normal 0.963771 0.26673 0
+    outer loop
+      vertex 149.967 37.5647 3
+      vertex 147.943 44.878 0
+      vertex 147.943 44.878 3
+    endloop
+  endfacet
+  facet normal 0.963771 0.26673 0
+    outer loop
+      vertex 147.943 44.878 0
+      vertex 149.967 37.5647 3
+      vertex 149.967 37.5647 0
+    endloop
+  endfacet
+  facet normal 0.949539 0.313649 0
+    outer loop
+      vertex 147.943 44.878 3
+      vertex 145.563 52.0832 0
+      vertex 145.563 52.0832 3
+    endloop
+  endfacet
+  facet normal 0.949539 0.313649 0
+    outer loop
+      vertex 145.563 52.0832 0
+      vertex 147.943 44.878 3
+      vertex 147.943 44.878 0
+    endloop
+  endfacet
+  facet normal 0.93299 0.359902 0
+    outer loop
+      vertex 145.563 52.0832 3
+      vertex 142.832 59.1629 0
+      vertex 142.832 59.1629 3
+    endloop
+  endfacet
+  facet normal 0.93299 0.359902 0
+    outer loop
+      vertex 142.832 59.1629 0
+      vertex 145.563 52.0832 3
+      vertex 145.563 52.0832 0
+    endloop
+  endfacet
+  facet normal 0.91421 0.405241 0
+    outer loop
+      vertex 142.832 59.1629 3
+      vertex 139.757 66.1 0
+      vertex 139.757 66.1 3
+    endloop
+  endfacet
+  facet normal 0.91421 0.405241 0
+    outer loop
+      vertex 139.757 66.1 0
+      vertex 142.832 59.1629 3
+      vertex 142.832 59.1629 0
+    endloop
+  endfacet
+  facet normal 0.893209 0.449642 0
+    outer loop
+      vertex 139.757 66.1 3
+      vertex 136.345 72.8779 0
+      vertex 136.345 72.8779 3
+    endloop
+  endfacet
+  facet normal 0.893209 0.449642 0
+    outer loop
+      vertex 136.345 72.8779 0
+      vertex 139.757 66.1 3
+      vertex 139.757 66.1 0
+    endloop
+  endfacet
+  facet normal 0.870099 0.492877 0
+    outer loop
+      vertex 136.345 72.8779 3
+      vertex 132.605 79.4803 0
+      vertex 132.605 79.4803 3
+    endloop
+  endfacet
+  facet normal 0.870099 0.492877 0
+    outer loop
+      vertex 132.605 79.4803 0
+      vertex 136.345 72.8779 3
+      vertex 136.345 72.8779 0
+    endloop
+  endfacet
+  facet normal 0.844829 0.535036 0
+    outer loop
+      vertex 132.605 79.4803 3
+      vertex 128.545 85.8911 0
+      vertex 128.545 85.8911 3
+    endloop
+  endfacet
+  facet normal 0.844829 0.535036 0
+    outer loop
+      vertex 128.545 85.8911 0
+      vertex 132.605 79.4803 3
+      vertex 132.605 79.4803 0
+    endloop
+  endfacet
+  facet normal 0.817607 0.575777 0
+    outer loop
+      vertex 128.545 85.8911 3
+      vertex 124.176 92.0951 0
+      vertex 124.176 92.0951 3
+    endloop
+  endfacet
+  facet normal 0.817607 0.575777 0
+    outer loop
+      vertex 124.176 92.0951 0
+      vertex 128.545 85.8911 3
+      vertex 128.545 85.8911 0
+    endloop
+  endfacet
+  facet normal 0.788313 0.615274 0
+    outer loop
+      vertex 124.176 92.0951 3
+      vertex 119.507 98.0772 0
+      vertex 119.507 98.0772 3
+    endloop
+  endfacet
+  facet normal 0.788313 0.615274 0
+    outer loop
+      vertex 119.507 98.0772 0
+      vertex 124.176 92.0951 3
+      vertex 124.176 92.0951 0
+    endloop
+  endfacet
+  facet normal 0.757232 0.653146 0
+    outer loop
+      vertex 119.507 98.0772 3
+      vertex 114.551 103.823 0
+      vertex 114.551 103.823 3
+    endloop
+  endfacet
+  facet normal 0.757232 0.653146 0
+    outer loop
+      vertex 114.551 103.823 0
+      vertex 119.507 98.0772 3
+      vertex 119.507 98.0772 0
+    endloop
+  endfacet
+  facet normal 0.724278 0.689508 0
+    outer loop
+      vertex 114.551 103.823 3
+      vertex 113.381 105.052 0
+      vertex 113.381 105.052 3
+    endloop
+  endfacet
+  facet normal 0.724278 0.689508 0
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 114.551 103.823 3
+      vertex 114.551 103.823 0
+    endloop
+  endfacet
+  facet normal 0.577707 -0.816244 0
+    outer loop
+      vertex 113.381 105.052 0
+      vertex 113.6 105.207 3
+      vertex 113.381 105.052 3
+    endloop
+  endfacet
+  facet normal 0.577707 -0.816244 0
+    outer loop
+      vertex 113.6 105.207 3
+      vertex 113.381 105.052 0
+      vertex 113.6 105.207 0
+    endloop
+  endfacet
+  facet normal 0.615116 -0.788436 0
+    outer loop
+      vertex 113.6 105.207 0
+      vertex 113.832 105.388 3
+      vertex 113.6 105.207 3
+    endloop
+  endfacet
+  facet normal 0.615116 -0.788436 0
+    outer loop
+      vertex 113.832 105.388 3
+      vertex 113.6 105.207 0
+      vertex 113.832 105.388 0
+    endloop
+  endfacet
+  facet normal 0.652469 -0.757815 0
+    outer loop
+      vertex 113.832 105.388 0
+      vertex 114.055 105.58 3
+      vertex 113.832 105.388 3
+    endloop
+  endfacet
+  facet normal 0.652469 -0.757815 0
+    outer loop
+      vertex 114.055 105.58 3
+      vertex 113.832 105.388 0
+      vertex 114.055 105.58 0
+    endloop
+  endfacet
+  facet normal 0.68991 -0.723895 0
+    outer loop
+      vertex 114.055 105.58 0
+      vertex 114.268 105.783 3
+      vertex 114.055 105.58 3
+    endloop
+  endfacet
+  facet normal 0.68991 -0.723895 0
+    outer loop
+      vertex 114.268 105.783 3
+      vertex 114.055 105.58 0
+      vertex 114.268 105.783 0
+    endloop
+  endfacet
+  facet normal 0.7222 -0.691684 0
+    outer loop
+      vertex 114.268 105.783 3
+      vertex 114.472 105.996 0
+      vertex 114.472 105.996 3
+    endloop
+  endfacet
+  facet normal 0.7222 -0.691684 0
+    outer loop
+      vertex 114.472 105.996 0
+      vertex 114.268 105.783 3
+      vertex 114.268 105.783 0
+    endloop
+  endfacet
+  facet normal 0.757815 -0.652469 0
+    outer loop
+      vertex 114.472 105.996 3
+      vertex 114.664 106.219 0
+      vertex 114.664 106.219 3
+    endloop
+  endfacet
+  facet normal 0.757815 -0.652469 0
+    outer loop
+      vertex 114.664 106.219 0
+      vertex 114.472 105.996 3
+      vertex 114.472 105.996 0
+    endloop
+  endfacet
+  facet normal 0.789717 -0.613471 0
+    outer loop
+      vertex 114.664 106.219 3
+      vertex 114.845 106.452 0
+      vertex 114.845 106.452 3
+    endloop
+  endfacet
+  facet normal 0.789717 -0.613471 0
+    outer loop
+      vertex 114.845 106.452 0
+      vertex 114.664 106.219 3
+      vertex 114.664 106.219 0
+    endloop
+  endfacet
+  facet normal 0.816024 -0.578017 0
+    outer loop
+      vertex 114.845 106.452 3
+      vertex 115.015 106.692 0
+      vertex 115.015 106.692 3
+    endloop
+  endfacet
+  facet normal 0.816024 -0.578017 0
+    outer loop
+      vertex 115.015 106.692 0
+      vertex 114.845 106.452 3
+      vertex 114.845 106.452 0
+    endloop
+  endfacet
+  facet normal 0.845892 -0.533354 0
+    outer loop
+      vertex 115.015 106.692 3
+      vertex 115.172 106.941 0
+      vertex 115.172 106.941 3
+    endloop
+  endfacet
+  facet normal 0.845892 -0.533354 0
+    outer loop
+      vertex 115.172 106.941 0
+      vertex 115.015 106.692 3
+      vertex 115.015 106.692 0
+    endloop
+  endfacet
+  facet normal 0.870119 -0.492841 0
+    outer loop
+      vertex 115.172 106.941 3
+      vertex 115.317 107.197 0
+      vertex 115.317 107.197 3
+    endloop
+  endfacet
+  facet normal 0.870119 -0.492841 0
+    outer loop
+      vertex 115.317 107.197 0
+      vertex 115.172 106.941 3
+      vertex 115.172 106.941 0
+    endloop
+  endfacet
+  facet normal 0.892382 -0.451281 0
+    outer loop
+      vertex 115.317 107.197 3
+      vertex 115.45 107.46 0
+      vertex 115.45 107.46 3
+    endloop
+  endfacet
+  facet normal 0.892382 -0.451281 0
+    outer loop
+      vertex 115.45 107.46 0
+      vertex 115.317 107.197 3
+      vertex 115.317 107.197 0
+    endloop
+  endfacet
+  facet normal 0.915065 -0.403306 0
+    outer loop
+      vertex 115.45 107.46 3
+      vertex 115.569 107.73 0
+      vertex 115.569 107.73 3
+    endloop
+  endfacet
+  facet normal 0.915065 -0.403306 0
+    outer loop
+      vertex 115.569 107.73 0
+      vertex 115.45 107.46 3
+      vertex 115.45 107.46 0
+    endloop
+  endfacet
+  facet normal 0.932642 -0.360803 0
+    outer loop
+      vertex 115.569 107.73 3
+      vertex 115.675 108.004 0
+      vertex 115.675 108.004 3
+    endloop
+  endfacet
+  facet normal 0.932642 -0.360803 0
+    outer loop
+      vertex 115.675 108.004 0
+      vertex 115.569 107.73 3
+      vertex 115.569 107.73 0
+    endloop
+  endfacet
+  facet normal 0.950032 -0.312153 0
+    outer loop
+      vertex 115.675 108.004 3
+      vertex 115.767 108.284 0
+      vertex 115.767 108.284 3
+    endloop
+  endfacet
+  facet normal 0.950032 -0.312153 0
+    outer loop
+      vertex 115.767 108.284 0
+      vertex 115.675 108.004 3
+      vertex 115.675 108.004 0
+    endloop
+  endfacet
+  facet normal 0.963421 -0.267994 0
+    outer loop
+      vertex 115.767 108.284 3
+      vertex 115.846 108.568 0
+      vertex 115.846 108.568 3
+    endloop
+  endfacet
+  facet normal 0.963421 -0.267994 0
+    outer loop
+      vertex 115.846 108.568 0
+      vertex 115.767 108.284 3
+      vertex 115.767 108.284 0
+    endloop
+  endfacet
+  facet normal 0.975299 -0.220887 0
+    outer loop
+      vertex 115.846 108.568 3
+      vertex 115.911 108.855 0
+      vertex 115.911 108.855 3
+    endloop
+  endfacet
+  facet normal 0.975299 -0.220887 0
+    outer loop
+      vertex 115.911 108.855 0
+      vertex 115.846 108.568 3
+      vertex 115.846 108.568 0
+    endloop
+  endfacet
+  facet normal 0.98546 -0.169907 0
+    outer loop
+      vertex 115.911 108.855 3
+      vertex 115.961 109.145 0
+      vertex 115.961 109.145 3
+    endloop
+  endfacet
+  facet normal 0.98546 -0.169907 0
+    outer loop
+      vertex 115.961 109.145 0
+      vertex 115.911 108.855 3
+      vertex 115.911 108.855 0
+    endloop
+  endfacet
+  facet normal 0.992536 -0.12195 0
+    outer loop
+      vertex 115.961 109.145 3
+      vertex 115.997 109.438 0
+      vertex 115.997 109.438 3
+    endloop
+  endfacet
+  facet normal 0.992536 -0.12195 0
+    outer loop
+      vertex 115.997 109.438 0
+      vertex 115.961 109.145 3
+      vertex 115.961 109.145 0
+    endloop
+  endfacet
+  facet normal 0.997193 -0.0748746 0
+    outer loop
+      vertex 115.997 109.438 3
+      vertex 116.019 109.731 0
+      vertex 116.019 109.731 3
+    endloop
+  endfacet
+  facet normal 0.997193 -0.0748746 0
+    outer loop
+      vertex 116.019 109.731 0
+      vertex 115.997 109.438 3
+      vertex 115.997 109.438 0
+    endloop
+  endfacet
+  facet normal 0.999719 -0.0237221 0
+    outer loop
+      vertex 116.019 109.731 3
+      vertex 116.026 110.026 0
+      vertex 116.026 110.026 3
+    endloop
+  endfacet
+  facet normal 0.999719 -0.0237221 0
+    outer loop
+      vertex 116.026 110.026 0
+      vertex 116.019 109.731 3
+      vertex 116.019 109.731 0
+    endloop
+  endfacet
+  facet normal 0.999717 0.0238028 0
+    outer loop
+      vertex 116.026 110.026 3
+      vertex 116.019 110.32 0
+      vertex 116.019 110.32 3
+    endloop
+  endfacet
+  facet normal 0.999717 0.0238028 0
+    outer loop
+      vertex 116.019 110.32 0
+      vertex 116.026 110.026 3
+      vertex 116.026 110.026 0
+    endloop
+  endfacet
+  facet normal 0.997212 0.0746213 0
+    outer loop
+      vertex 116.019 110.32 3
+      vertex 115.997 110.614 0
+      vertex 115.997 110.614 3
+    endloop
+  endfacet
+  facet normal 0.997212 0.0746213 0
+    outer loop
+      vertex 115.997 110.614 0
+      vertex 116.019 110.32 3
+      vertex 116.019 110.32 0
+    endloop
+  endfacet
+  facet normal 0.992486 0.122361 0
+    outer loop
+      vertex 115.997 110.614 3
+      vertex 115.961 110.906 0
+      vertex 115.961 110.906 3
+    endloop
+  endfacet
+  facet normal 0.992486 0.122361 0
+    outer loop
+      vertex 115.961 110.906 0
+      vertex 115.997 110.614 3
+      vertex 115.997 110.614 0
+    endloop
+  endfacet
+  facet normal 0.98546 0.169907 0
+    outer loop
+      vertex 115.961 110.906 3
+      vertex 115.911 111.196 0
+      vertex 115.911 111.196 3
+    endloop
+  endfacet
+  facet normal 0.98546 0.169907 0
+    outer loop
+      vertex 115.911 111.196 0
+      vertex 115.961 110.906 3
+      vertex 115.961 110.906 0
+    endloop
+  endfacet
+  facet normal 0.975464 0.220157 0
+    outer loop
+      vertex 115.911 111.196 3
+      vertex 115.846 111.484 0
+      vertex 115.846 111.484 3
+    endloop
+  endfacet
+  facet normal 0.975464 0.220157 0
+    outer loop
+      vertex 115.846 111.484 0
+      vertex 115.911 111.196 3
+      vertex 115.911 111.196 0
+    endloop
+  endfacet
+  facet normal 0.963421 0.267994 0
+    outer loop
+      vertex 115.846 111.484 3
+      vertex 115.767 111.768 0
+      vertex 115.767 111.768 3
+    endloop
+  endfacet
+  facet normal 0.963421 0.267994 0
+    outer loop
+      vertex 115.767 111.768 0
+      vertex 115.846 111.484 3
+      vertex 115.846 111.484 0
+    endloop
+  endfacet
+  facet normal 0.9497 0.313163 0
+    outer loop
+      vertex 115.767 111.768 3
+      vertex 115.675 112.047 0
+      vertex 115.675 112.047 3
+    endloop
+  endfacet
+  facet normal 0.9497 0.313163 0
+    outer loop
+      vertex 115.675 112.047 0
+      vertex 115.767 111.768 3
+      vertex 115.767 111.768 0
+    endloop
+  endfacet
+  facet normal 0.933083 0.359661 0
+    outer loop
+      vertex 115.675 112.047 3
+      vertex 115.569 112.322 0
+      vertex 115.569 112.322 3
+    endloop
+  endfacet
+  facet normal 0.933083 0.359661 0
+    outer loop
+      vertex 115.569 112.322 0
+      vertex 115.675 112.047 3
+      vertex 115.675 112.047 0
+    endloop
+  endfacet
+  facet normal 0.914511 0.404561 0
+    outer loop
+      vertex 115.569 112.322 3
+      vertex 115.45 112.591 0
+      vertex 115.45 112.591 3
+    endloop
+  endfacet
+  facet normal 0.914511 0.404561 0
+    outer loop
+      vertex 115.45 112.591 0
+      vertex 115.569 112.322 3
+      vertex 115.569 112.322 0
+    endloop
+  endfacet
+  facet normal 0.892382 0.451281 0
+    outer loop
+      vertex 115.45 112.591 3
+      vertex 115.317 112.854 0
+      vertex 115.317 112.854 3
+    endloop
+  endfacet
+  facet normal 0.892382 0.451281 0
+    outer loop
+      vertex 115.317 112.854 0
+      vertex 115.45 112.591 3
+      vertex 115.45 112.591 0
+    endloop
+  endfacet
+  facet normal 0.870119 0.492841 0
+    outer loop
+      vertex 115.317 112.854 3
+      vertex 115.172 113.11 0
+      vertex 115.172 113.11 3
+    endloop
+  endfacet
+  facet normal 0.870119 0.492841 0
+    outer loop
+      vertex 115.172 113.11 0
+      vertex 115.317 112.854 3
+      vertex 115.317 112.854 0
+    endloop
+  endfacet
+  facet normal 0.845892 0.533354 0
+    outer loop
+      vertex 115.172 113.11 3
+      vertex 115.015 113.359 0
+      vertex 115.015 113.359 3
+    endloop
+  endfacet
+  facet normal 0.845892 0.533354 0
+    outer loop
+      vertex 115.015 113.359 0
+      vertex 115.172 113.11 3
+      vertex 115.172 113.11 0
+    endloop
+  endfacet
+  facet normal 0.817156 0.576417 0
+    outer loop
+      vertex 115.015 113.359 3
+      vertex 114.845 113.6 0
+      vertex 114.845 113.6 3
+    endloop
+  endfacet
+  facet normal 0.817156 0.576417 0
+    outer loop
+      vertex 114.845 113.6 0
+      vertex 115.015 113.359 3
+      vertex 115.015 113.359 0
+    endloop
+  endfacet
+  facet normal 0.788436 0.615116 0
+    outer loop
+      vertex 114.845 113.6 3
+      vertex 114.664 113.832 0
+      vertex 114.664 113.832 3
+    endloop
+  endfacet
+  facet normal 0.788436 0.615116 0
+    outer loop
+      vertex 114.664 113.832 0
+      vertex 114.845 113.6 3
+      vertex 114.845 113.6 0
+    endloop
+  endfacet
+  facet normal 0.757815 0.652469 0
+    outer loop
+      vertex 114.664 113.832 3
+      vertex 114.472 114.055 0
+      vertex 114.472 114.055 3
+    endloop
+  endfacet
+  facet normal 0.757815 0.652469 0
+    outer loop
+      vertex 114.472 114.055 0
+      vertex 114.664 113.832 3
+      vertex 114.664 113.832 0
+    endloop
+  endfacet
+  facet normal 0.7222 0.691684 0
+    outer loop
+      vertex 114.472 114.055 3
+      vertex 114.268 114.268 0
+      vertex 114.268 114.268 3
+    endloop
+  endfacet
+  facet normal 0.7222 0.691684 0
+    outer loop
+      vertex 114.268 114.268 0
+      vertex 114.472 114.055 3
+      vertex 114.472 114.055 0
+    endloop
+  endfacet
+  facet normal 0.691684 0.7222 -0
+    outer loop
+      vertex 114.268 114.268 0
+      vertex 114.055 114.472 3
+      vertex 114.268 114.268 3
+    endloop
+  endfacet
+  facet normal 0.691684 0.7222 0
+    outer loop
+      vertex 114.055 114.472 3
+      vertex 114.268 114.268 0
+      vertex 114.055 114.472 0
+    endloop
+  endfacet
+  facet normal 0.652469 0.757815 -0
+    outer loop
+      vertex 114.055 114.472 0
+      vertex 113.832 114.664 3
+      vertex 114.055 114.472 3
+    endloop
+  endfacet
+  facet normal 0.652469 0.757815 0
+    outer loop
+      vertex 113.832 114.664 3
+      vertex 114.055 114.472 0
+      vertex 113.832 114.664 0
+    endloop
+  endfacet
+  facet normal 0.615116 0.788436 -0
+    outer loop
+      vertex 113.832 114.664 0
+      vertex 113.6 114.845 3
+      vertex 113.832 114.664 3
+    endloop
+  endfacet
+  facet normal 0.615116 0.788436 0
+    outer loop
+      vertex 113.6 114.845 3
+      vertex 113.832 114.664 0
+      vertex 113.6 114.845 0
+    endloop
+  endfacet
+  facet normal 0.576417 0.817156 -0
+    outer loop
+      vertex 113.6 114.845 0
+      vertex 113.359 115.015 3
+      vertex 113.6 114.845 3
+    endloop
+  endfacet
+  facet normal 0.576417 0.817156 0
+    outer loop
+      vertex 113.359 115.015 3
+      vertex 113.6 114.845 0
+      vertex 113.359 115.015 0
+    endloop
+  endfacet
+  facet normal 0.533354 0.845892 -0
+    outer loop
+      vertex 113.359 115.015 0
+      vertex 113.11 115.172 3
+      vertex 113.359 115.015 3
+    endloop
+  endfacet
+  facet normal 0.533354 0.845892 0
+    outer loop
+      vertex 113.11 115.172 3
+      vertex 113.359 115.015 0
+      vertex 113.11 115.172 0
+    endloop
+  endfacet
+  facet normal 0.492841 0.870119 -0
+    outer loop
+      vertex 113.11 115.172 0
+      vertex 112.854 115.317 3
+      vertex 113.11 115.172 3
+    endloop
+  endfacet
+  facet normal 0.492841 0.870119 0
+    outer loop
+      vertex 112.854 115.317 3
+      vertex 113.11 115.172 0
+      vertex 112.854 115.317 0
+    endloop
+  endfacet
+  facet normal 0.451281 0.892382 -0
+    outer loop
+      vertex 112.854 115.317 0
+      vertex 112.591 115.45 3
+      vertex 112.854 115.317 3
+    endloop
+  endfacet
+  facet normal 0.451281 0.892382 0
+    outer loop
+      vertex 112.591 115.45 3
+      vertex 112.854 115.317 0
+      vertex 112.591 115.45 0
+    endloop
+  endfacet
+  facet normal 0.404561 0.914511 -0
+    outer loop
+      vertex 112.591 115.45 0
+      vertex 112.322 115.569 3
+      vertex 112.591 115.45 3
+    endloop
+  endfacet
+  facet normal 0.404561 0.914511 0
+    outer loop
+      vertex 112.322 115.569 3
+      vertex 112.591 115.45 0
+      vertex 112.322 115.569 0
+    endloop
+  endfacet
+  facet normal 0.359661 0.933083 -0
+    outer loop
+      vertex 112.322 115.569 0
+      vertex 112.047 115.675 3
+      vertex 112.322 115.569 3
+    endloop
+  endfacet
+  facet normal 0.359661 0.933083 0
+    outer loop
+      vertex 112.047 115.675 3
+      vertex 112.322 115.569 0
+      vertex 112.047 115.675 0
+    endloop
+  endfacet
+  facet normal 0.313163 0.9497 -0
+    outer loop
+      vertex 112.047 115.675 0
+      vertex 111.768 115.767 3
+      vertex 112.047 115.675 3
+    endloop
+  endfacet
+  facet normal 0.313163 0.9497 0
+    outer loop
+      vertex 111.768 115.767 3
+      vertex 112.047 115.675 0
+      vertex 111.768 115.767 0
+    endloop
+  endfacet
+  facet normal 0.267994 0.963421 -0
+    outer loop
+      vertex 111.768 115.767 0
+      vertex 111.484 115.846 3
+      vertex 111.768 115.767 3
+    endloop
+  endfacet
+  facet normal 0.267994 0.963421 0
+    outer loop
+      vertex 111.484 115.846 3
+      vertex 111.768 115.767 0
+      vertex 111.484 115.846 0
+    endloop
+  endfacet
+  facet normal 0.220157 0.975464 -0
+    outer loop
+      vertex 111.484 115.846 0
+      vertex 111.196 115.911 3
+      vertex 111.484 115.846 3
+    endloop
+  endfacet
+  facet normal 0.220157 0.975464 0
+    outer loop
+      vertex 111.196 115.911 3
+      vertex 111.484 115.846 0
+      vertex 111.196 115.911 0
+    endloop
+  endfacet
+  facet normal 0.169907 0.98546 -0
+    outer loop
+      vertex 111.196 115.911 0
+      vertex 110.906 115.961 3
+      vertex 111.196 115.911 3
+    endloop
+  endfacet
+  facet normal 0.169907 0.98546 0
+    outer loop
+      vertex 110.906 115.961 3
+      vertex 111.196 115.911 0
+      vertex 110.906 115.961 0
+    endloop
+  endfacet
+  facet normal 0.122361 0.992486 -0
+    outer loop
+      vertex 110.906 115.961 0
+      vertex 110.614 115.997 3
+      vertex 110.906 115.961 3
+    endloop
+  endfacet
+  facet normal 0.122361 0.992486 0
+    outer loop
+      vertex 110.614 115.997 3
+      vertex 110.906 115.961 0
+      vertex 110.614 115.997 0
+    endloop
+  endfacet
+  facet normal 0.0746213 0.997212 -0
+    outer loop
+      vertex 110.614 115.997 0
+      vertex 110.32 116.019 3
+      vertex 110.614 115.997 3
+    endloop
+  endfacet
+  facet normal 0.0746213 0.997212 0
+    outer loop
+      vertex 110.32 116.019 3
+      vertex 110.614 115.997 0
+      vertex 110.32 116.019 0
+    endloop
+  endfacet
+  facet normal 0.0238028 0.999717 -0
+    outer loop
+      vertex 110.32 116.019 0
+      vertex 110.026 116.026 3
+      vertex 110.32 116.019 3
+    endloop
+  endfacet
+  facet normal 0.0238028 0.999717 0
+    outer loop
+      vertex 110.026 116.026 3
+      vertex 110.32 116.019 0
+      vertex 110.026 116.026 0
+    endloop
+  endfacet
+  facet normal -0.0237221 0.999719 0
+    outer loop
+      vertex 110.026 116.026 0
+      vertex 109.731 116.019 3
+      vertex 110.026 116.026 3
+    endloop
+  endfacet
+  facet normal -0.0237221 0.999719 0
+    outer loop
+      vertex 109.731 116.019 3
+      vertex 110.026 116.026 0
+      vertex 109.731 116.019 0
+    endloop
+  endfacet
+  facet normal -0.0748746 0.997193 0
+    outer loop
+      vertex 109.731 116.019 0
+      vertex 109.438 115.997 3
+      vertex 109.731 116.019 3
+    endloop
+  endfacet
+  facet normal -0.0748746 0.997193 0
+    outer loop
+      vertex 109.438 115.997 3
+      vertex 109.731 116.019 0
+      vertex 109.438 115.997 0
+    endloop
+  endfacet
+  facet normal -0.12195 0.992536 0
+    outer loop
+      vertex 109.438 115.997 0
+      vertex 109.145 115.961 3
+      vertex 109.438 115.997 3
+    endloop
+  endfacet
+  facet normal -0.12195 0.992536 0
+    outer loop
+      vertex 109.145 115.961 3
+      vertex 109.438 115.997 0
+      vertex 109.145 115.961 0
+    endloop
+  endfacet
+  facet normal -0.169907 0.98546 0
+    outer loop
+      vertex 109.145 115.961 0
+      vertex 108.855 115.911 3
+      vertex 109.145 115.961 3
+    endloop
+  endfacet
+  facet normal -0.169907 0.98546 0
+    outer loop
+      vertex 108.855 115.911 3
+      vertex 109.145 115.961 0
+      vertex 108.855 115.911 0
+    endloop
+  endfacet
+  facet normal -0.220887 0.975299 0
+    outer loop
+      vertex 108.855 115.911 0
+      vertex 108.568 115.846 3
+      vertex 108.855 115.911 3
+    endloop
+  endfacet
+  facet normal -0.220887 0.975299 0
+    outer loop
+      vertex 108.568 115.846 3
+      vertex 108.855 115.911 0
+      vertex 108.568 115.846 0
+    endloop
+  endfacet
+  facet normal -0.267994 0.963421 0
+    outer loop
+      vertex 108.568 115.846 0
+      vertex 108.284 115.767 3
+      vertex 108.568 115.846 3
+    endloop
+  endfacet
+  facet normal -0.267994 0.963421 0
+    outer loop
+      vertex 108.284 115.767 3
+      vertex 108.568 115.846 0
+      vertex 108.284 115.767 0
+    endloop
+  endfacet
+  facet normal -0.312153 0.950032 0
+    outer loop
+      vertex 108.284 115.767 0
+      vertex 108.004 115.675 3
+      vertex 108.284 115.767 3
+    endloop
+  endfacet
+  facet normal -0.312153 0.950032 0
+    outer loop
+      vertex 108.004 115.675 3
+      vertex 108.284 115.767 0
+      vertex 108.004 115.675 0
+    endloop
+  endfacet
+  facet normal -0.360803 0.932642 0
+    outer loop
+      vertex 108.004 115.675 0
+      vertex 107.73 115.569 3
+      vertex 108.004 115.675 3
+    endloop
+  endfacet
+  facet normal -0.360803 0.932642 0
+    outer loop
+      vertex 107.73 115.569 3
+      vertex 108.004 115.675 0
+      vertex 107.73 115.569 0
+    endloop
+  endfacet
+  facet normal -0.403306 0.915065 0
+    outer loop
+      vertex 107.73 115.569 0
+      vertex 107.46 115.45 3
+      vertex 107.73 115.569 3
+    endloop
+  endfacet
+  facet normal -0.403306 0.915065 0
+    outer loop
+      vertex 107.46 115.45 3
+      vertex 107.73 115.569 0
+      vertex 107.46 115.45 0
+    endloop
+  endfacet
+  facet normal -0.451281 0.892382 0
+    outer loop
+      vertex 107.46 115.45 0
+      vertex 107.197 115.317 3
+      vertex 107.46 115.45 3
+    endloop
+  endfacet
+  facet normal -0.451281 0.892382 0
+    outer loop
+      vertex 107.197 115.317 3
+      vertex 107.46 115.45 0
+      vertex 107.197 115.317 0
+    endloop
+  endfacet
+  facet normal -0.492841 0.870119 0
+    outer loop
+      vertex 107.197 115.317 0
+      vertex 106.941 115.172 3
+      vertex 107.197 115.317 3
+    endloop
+  endfacet
+  facet normal -0.492841 0.870119 0
+    outer loop
+      vertex 106.941 115.172 3
+      vertex 107.197 115.317 0
+      vertex 106.941 115.172 0
+    endloop
+  endfacet
+  facet normal -0.533354 0.845892 0
+    outer loop
+      vertex 106.941 115.172 0
+      vertex 106.692 115.015 3
+      vertex 106.941 115.172 3
+    endloop
+  endfacet
+  facet normal -0.533354 0.845892 0
+    outer loop
+      vertex 106.692 115.015 3
+      vertex 106.941 115.172 0
+      vertex 106.692 115.015 0
+    endloop
+  endfacet
+  facet normal -0.578017 0.816024 0
+    outer loop
+      vertex 106.692 115.015 0
+      vertex 106.452 114.845 3
+      vertex 106.692 115.015 3
+    endloop
+  endfacet
+  facet normal -0.578017 0.816024 0
+    outer loop
+      vertex 106.452 114.845 3
+      vertex 106.692 115.015 0
+      vertex 106.452 114.845 0
+    endloop
+  endfacet
+  facet normal -0.613471 0.789717 0
+    outer loop
+      vertex 106.452 114.845 0
+      vertex 106.219 114.664 3
+      vertex 106.452 114.845 3
+    endloop
+  endfacet
+  facet normal -0.613471 0.789717 0
+    outer loop
+      vertex 106.219 114.664 3
+      vertex 106.452 114.845 0
+      vertex 106.219 114.664 0
+    endloop
+  endfacet
+  facet normal -0.652469 0.757815 0
+    outer loop
+      vertex 106.219 114.664 0
+      vertex 105.996 114.472 3
+      vertex 106.219 114.664 3
+    endloop
+  endfacet
+  facet normal -0.652469 0.757815 0
+    outer loop
+      vertex 105.996 114.472 3
+      vertex 106.219 114.664 0
+      vertex 105.996 114.472 0
+    endloop
+  endfacet
+  facet normal -0.691684 0.7222 0
+    outer loop
+      vertex 105.996 114.472 0
+      vertex 105.783 114.268 3
+      vertex 105.996 114.472 3
+    endloop
+  endfacet
+  facet normal -0.691684 0.7222 0
+    outer loop
+      vertex 105.783 114.268 3
+      vertex 105.996 114.472 0
+      vertex 105.783 114.268 0
+    endloop
+  endfacet
+  facet normal -0.723895 0.68991 0
+    outer loop
+      vertex 105.58 114.055 0
+      vertex 105.783 114.268 3
+      vertex 105.783 114.268 0
+    endloop
+  endfacet
+  facet normal -0.723895 0.68991 0
+    outer loop
+      vertex 105.783 114.268 3
+      vertex 105.58 114.055 0
+      vertex 105.58 114.055 3
+    endloop
+  endfacet
+  facet normal -0.757815 0.652469 0
+    outer loop
+      vertex 105.388 113.832 0
+      vertex 105.58 114.055 3
+      vertex 105.58 114.055 0
+    endloop
+  endfacet
+  facet normal -0.757815 0.652469 0
+    outer loop
+      vertex 105.58 114.055 3
+      vertex 105.388 113.832 0
+      vertex 105.388 113.832 3
+    endloop
+  endfacet
+  facet normal -0.788436 0.615116 0
+    outer loop
+      vertex 105.207 113.6 0
+      vertex 105.388 113.832 3
+      vertex 105.388 113.832 0
+    endloop
+  endfacet
+  facet normal -0.788436 0.615116 0
+    outer loop
+      vertex 105.388 113.832 3
+      vertex 105.207 113.6 0
+      vertex 105.207 113.6 3
+    endloop
+  endfacet
+  facet normal -0.816244 0.577707 0
+    outer loop
+      vertex 105.052 113.381 0
+      vertex 105.207 113.6 3
+      vertex 105.207 113.6 0
+    endloop
+  endfacet
+  facet normal -0.816244 0.577707 0
+    outer loop
+      vertex 105.207 113.6 3
+      vertex 105.052 113.381 0
+      vertex 105.052 113.381 3
+    endloop
+  endfacet
+  facet normal 0.689508 0.724278 -0
+    outer loop
+      vertex 105.052 113.381 0
+      vertex 103.823 114.551 3
+      vertex 105.052 113.381 3
+    endloop
+  endfacet
+  facet normal 0.689508 0.724278 0
+    outer loop
+      vertex 103.823 114.551 3
+      vertex 105.052 113.381 0
+      vertex 103.823 114.551 0
+    endloop
+  endfacet
+  facet normal 0.653146 0.757232 -0
+    outer loop
+      vertex 103.823 114.551 0
+      vertex 98.0772 119.507 3
+      vertex 103.823 114.551 3
+    endloop
+  endfacet
+  facet normal 0.653146 0.757232 0
+    outer loop
+      vertex 98.0772 119.507 3
+      vertex 103.823 114.551 0
+      vertex 98.0772 119.507 0
+    endloop
+  endfacet
+  facet normal 0.615274 0.788313 -0
+    outer loop
+      vertex 98.0772 119.507 0
+      vertex 92.0951 124.176 3
+      vertex 98.0772 119.507 3
+    endloop
+  endfacet
+  facet normal 0.615274 0.788313 0
+    outer loop
+      vertex 92.0951 124.176 3
+      vertex 98.0772 119.507 0
+      vertex 92.0951 124.176 0
+    endloop
+  endfacet
+  facet normal 0.575777 0.817607 -0
+    outer loop
+      vertex 92.0951 124.176 0
+      vertex 85.8911 128.545 3
+      vertex 92.0951 124.176 3
+    endloop
+  endfacet
+  facet normal 0.575777 0.817607 0
+    outer loop
+      vertex 85.8911 128.545 3
+      vertex 92.0951 124.176 0
+      vertex 85.8911 128.545 0
+    endloop
+  endfacet
+  facet normal 0.535036 0.844829 -0
+    outer loop
+      vertex 85.8911 128.545 0
+      vertex 79.4803 132.605 3
+      vertex 85.8911 128.545 3
+    endloop
+  endfacet
+  facet normal 0.535036 0.844829 0
+    outer loop
+      vertex 79.4803 132.605 3
+      vertex 85.8911 128.545 0
+      vertex 79.4803 132.605 0
+    endloop
+  endfacet
+  facet normal 0.492877 0.870099 -0
+    outer loop
+      vertex 79.4803 132.605 0
+      vertex 72.8779 136.345 3
+      vertex 79.4803 132.605 3
+    endloop
+  endfacet
+  facet normal 0.492877 0.870099 0
+    outer loop
+      vertex 72.8779 136.345 3
+      vertex 79.4803 132.605 0
+      vertex 72.8779 136.345 0
+    endloop
+  endfacet
+  facet normal 0.449642 0.893209 -0
+    outer loop
+      vertex 72.8779 136.345 0
+      vertex 66.1 139.757 3
+      vertex 72.8779 136.345 3
+    endloop
+  endfacet
+  facet normal 0.449642 0.893209 0
+    outer loop
+      vertex 66.1 139.757 3
+      vertex 72.8779 136.345 0
+      vertex 66.1 139.757 0
+    endloop
+  endfacet
+  facet normal 0.405241 0.91421 -0
+    outer loop
+      vertex 66.1 139.757 0
+      vertex 59.1629 142.832 3
+      vertex 66.1 139.757 3
+    endloop
+  endfacet
+  facet normal 0.405241 0.91421 0
+    outer loop
+      vertex 59.1629 142.832 3
+      vertex 66.1 139.757 0
+      vertex 59.1629 142.832 0
+    endloop
+  endfacet
+  facet normal 0.359902 0.93299 -0
+    outer loop
+      vertex 59.1629 142.832 0
+      vertex 52.0832 145.563 3
+      vertex 59.1629 142.832 3
+    endloop
+  endfacet
+  facet normal 0.359902 0.93299 0
+    outer loop
+      vertex 52.0832 145.563 3
+      vertex 59.1629 142.832 0
+      vertex 52.0832 145.563 0
+    endloop
+  endfacet
+  facet normal 0.313649 0.949539 -0
+    outer loop
+      vertex 52.0832 145.563 0
+      vertex 44.878 147.943 3
+      vertex 52.0832 145.563 3
+    endloop
+  endfacet
+  facet normal 0.313649 0.949539 0
+    outer loop
+      vertex 44.878 147.943 3
+      vertex 52.0832 145.563 0
+      vertex 44.878 147.943 0
+    endloop
+  endfacet
+  facet normal 0.26673 0.963771 -0
+    outer loop
+      vertex 44.878 147.943 0
+      vertex 37.5647 149.967 3
+      vertex 44.878 147.943 3
+    endloop
+  endfacet
+  facet normal 0.26673 0.963771 0
+    outer loop
+      vertex 37.5647 149.967 3
+      vertex 44.878 147.943 0
+      vertex 37.5647 149.967 0
+    endloop
+  endfacet
+  facet normal 0.219029 0.975718 -0
+    outer loop
+      vertex 37.5647 149.967 0
+      vertex 30.1609 151.629 3
+      vertex 37.5647 149.967 3
+    endloop
+  endfacet
+  facet normal 0.219029 0.975718 0
+    outer loop
+      vertex 30.1609 151.629 3
+      vertex 37.5647 149.967 0
+      vertex 30.1609 151.629 0
+    endloop
+  endfacet
+  facet normal 0.171054 0.985262 -0
+    outer loop
+      vertex 30.1609 151.629 0
+      vertex 22.6845 152.927 3
+      vertex 30.1609 151.629 3
+    endloop
+  endfacet
+  facet normal 0.171054 0.985262 0
+    outer loop
+      vertex 22.6845 152.927 3
+      vertex 30.1609 151.629 0
+      vertex 22.6845 152.927 0
+    endloop
+  endfacet
+  facet normal 0.122427 0.992477 -0
+    outer loop
+      vertex 22.6845 152.927 0
+      vertex 15.1534 153.856 3
+      vertex 22.6845 152.927 3
+    endloop
+  endfacet
+  facet normal 0.122427 0.992477 0
+    outer loop
+      vertex 15.1534 153.856 3
+      vertex 22.6845 152.927 0
+      vertex 15.1534 153.856 0
+    endloop
+  endfacet
+  facet normal 0.0735363 0.997293 -0
+    outer loop
+      vertex 15.1534 153.856 0
+      vertex 7.58586 154.414 3
+      vertex 15.1534 153.856 3
+    endloop
+  endfacet
+  facet normal 0.0735363 0.997293 0
+    outer loop
+      vertex 7.58586 154.414 3
+      vertex 15.1534 153.856 0
+      vertex 7.58586 154.414 0
+    endloop
+  endfacet
+  facet normal 0.0245119 0.9997 -0
+    outer loop
+      vertex 7.58586 154.414 0
+      vertex 0 154.6 3
+      vertex 7.58586 154.414 3
+    endloop
+  endfacet
+  facet normal 0.0245119 0.9997 0
+    outer loop
+      vertex 0 154.6 3
+      vertex 7.58586 154.414 0
+      vertex 0 154.6 0
+    endloop
+  endfacet
+  facet normal -0.99729 -0.0735719 0
+    outer loop
+      vertex 143.827 7.06574 0
+      vertex 143.307 14.1145 3
+      vertex 143.307 14.1145 0
+    endloop
+  endfacet
+  facet normal -0.99729 -0.0735719 0
+    outer loop
+      vertex 143.307 14.1145 3
+      vertex 143.827 7.06574 0
+      vertex 143.827 7.06574 3
+    endloop
+  endfacet
+  facet normal -0.9997 -0.024477 0
+    outer loop
+      vertex 144 0 0
+      vertex 143.827 7.06574 3
+      vertex 143.827 7.06574 0
+    endloop
+  endfacet
+  facet normal -0.9997 -0.024477 0
+    outer loop
+      vertex 143.827 7.06574 3
+      vertex 144 0 0
+      vertex 144 0 3
+    endloop
+  endfacet
+  facet normal -0.359809 -0.933026 0
+    outer loop
+      vertex 48.5121 135.582 0
+      vertex 55.1064 133.039 3
+      vertex 48.5121 135.582 3
+    endloop
+  endfacet
+  facet normal -0.359809 -0.933026 -0
+    outer loop
+      vertex 55.1064 133.039 3
+      vertex 48.5121 135.582 0
+      vertex 55.1064 133.039 0
+    endloop
+  endfacet
+  facet normal -0.313676 -0.94953 0
+    outer loop
+      vertex 41.801 137.799 0
+      vertex 48.5121 135.582 3
+      vertex 41.801 137.799 3
+    endloop
+  endfacet
+  facet normal -0.313676 -0.94953 -0
+    outer loop
+      vertex 48.5121 135.582 3
+      vertex 41.801 137.799 0
+      vertex 48.5121 135.582 0
+    endloop
+  endfacet
+  facet normal -0.449521 -0.89327 0
+    outer loop
+      vertex 61.5679 130.174 0
+      vertex 67.8811 126.997 3
+      vertex 61.5679 130.174 3
+    endloop
+  endfacet
+  facet normal -0.449521 -0.89327 -0
+    outer loop
+      vertex 67.8811 126.997 3
+      vertex 61.5679 130.174 0
+      vertex 67.8811 126.997 0
+    endloop
+  endfacet
+  facet normal -0.492924 -0.870073 0
+    outer loop
+      vertex 67.8811 126.997 0
+      vertex 74.0308 123.513 3
+      vertex 67.8811 126.997 3
+    endloop
+  endfacet
+  facet normal -0.492924 -0.870073 -0
+    outer loop
+      vertex 74.0308 123.513 3
+      vertex 67.8811 126.997 0
+      vertex 74.0308 123.513 0
+    endloop
+  endfacet
+  facet normal -0.975689 -0.219159 0
+    outer loop
+      vertex 141.233 28.093 0
+      vertex 139.684 34.9891 3
+      vertex 139.684 34.9891 0
+    endloop
+  endfacet
+  facet normal -0.975689 -0.219159 0
+    outer loop
+      vertex 139.684 34.9891 3
+      vertex 141.233 28.093 0
+      vertex 141.233 28.093 3
+    endloop
+  endfacet
+  facet normal -0.266699 -0.96378 0
+    outer loop
+      vertex 34.9891 139.684 0
+      vertex 41.801 137.799 3
+      vertex 34.9891 139.684 3
+    endloop
+  endfacet
+  facet normal -0.266699 -0.96378 -0
+    outer loop
+      vertex 41.801 137.799 3
+      vertex 34.9891 139.684 0
+      vertex 41.801 137.799 0
+    endloop
+  endfacet
+  facet normal -0.914167 -0.405338 0
+    outer loop
+      vertex 133.039 55.1064 0
+      vertex 130.174 61.5679 3
+      vertex 130.174 61.5679 0
+    endloop
+  endfacet
+  facet normal -0.914167 -0.405338 0
+    outer loop
+      vertex 130.174 61.5679 3
+      vertex 133.039 55.1064 0
+      vertex 133.039 55.1064 3
+    endloop
+  endfacet
+  facet normal -0.575832 -0.817568 0
+    outer loop
+      vertex 80.0021 119.732 0
+      vertex 85.7807 115.662 3
+      vertex 80.0021 119.732 3
+    endloop
+  endfacet
+  facet normal -0.575832 -0.817568 -0
+    outer loop
+      vertex 85.7807 115.662 3
+      vertex 80.0021 119.732 0
+      vertex 85.7807 115.662 0
+    endloop
+  endfacet
+  facet normal -0.844872 -0.534969 0
+    outer loop
+      vertex 123.513 74.0308 0
+      vertex 119.732 80.0021 3
+      vertex 119.732 80.0021 0
+    endloop
+  endfacet
+  facet normal -0.844872 -0.534969 0
+    outer loop
+      vertex 119.732 80.0021 3
+      vertex 123.513 74.0308 0
+      vertex 123.513 74.0308 3
+    endloop
+  endfacet
+  facet normal -0.817568 -0.575832 0
+    outer loop
+      vertex 119.732 80.0021 0
+      vertex 115.662 85.7807 3
+      vertex 115.662 85.7807 0
+    endloop
+  endfacet
+  facet normal -0.817568 -0.575832 0
+    outer loop
+      vertex 115.662 85.7807 3
+      vertex 119.732 80.0021 0
+      vertex 119.732 80.0021 3
+    endloop
+  endfacet
+  facet normal -0.788371 -0.615201 0
+    outer loop
+      vertex 115.662 85.7807 0
+      vertex 111.314 91.3526 3
+      vertex 111.314 91.3526 0
+    endloop
+  endfacet
+  facet normal -0.788371 -0.615201 0
+    outer loop
+      vertex 111.314 91.3526 3
+      vertex 115.662 85.7807 0
+      vertex 115.662 85.7807 3
+    endloop
+  endfacet
+  facet normal -0.219159 -0.975689 0
+    outer loop
+      vertex 28.093 141.233 0
+      vertex 34.9891 139.684 3
+      vertex 28.093 141.233 3
+    endloop
+  endfacet
+  facet normal -0.219159 -0.975689 -0
+    outer loop
+      vertex 34.9891 139.684 3
+      vertex 28.093 141.233 0
+      vertex 34.9891 139.684 0
+    endloop
+  endfacet
+  facet normal -0.933026 -0.359809 0
+    outer loop
+      vertex 135.582 48.5121 0
+      vertex 133.039 55.1064 3
+      vertex 133.039 55.1064 0
+    endloop
+  endfacet
+  facet normal -0.933026 -0.359809 0
+    outer loop
+      vertex 133.039 55.1064 3
+      vertex 135.582 48.5121 0
+      vertex 135.582 48.5121 3
+    endloop
+  endfacet
+  facet normal -0.870073 -0.492924 0
+    outer loop
+      vertex 126.997 67.8811 0
+      vertex 123.513 74.0308 3
+      vertex 123.513 74.0308 0
+    endloop
+  endfacet
+  facet normal -0.870073 -0.492924 0
+    outer loop
+      vertex 123.513 74.0308 3
+      vertex 126.997 67.8811 0
+      vertex 126.997 67.8811 3
+    endloop
+  endfacet
+  facet normal -0.0735719 -0.99729 0
+    outer loop
+      vertex 7.06574 143.827 0
+      vertex 14.1145 143.307 3
+      vertex 7.06574 143.827 3
+    endloop
+  endfacet
+  facet normal -0.0735719 -0.99729 -0
+    outer loop
+      vertex 14.1145 143.307 3
+      vertex 7.06574 143.827 0
+      vertex 14.1145 143.307 0
+    endloop
+  endfacet
+  facet normal -0.94953 -0.313676 0
+    outer loop
+      vertex 137.799 41.801 0
+      vertex 135.582 48.5121 3
+      vertex 135.582 48.5121 0
+    endloop
+  endfacet
+  facet normal -0.94953 -0.313676 0
+    outer loop
+      vertex 135.582 48.5121 3
+      vertex 137.799 41.801 0
+      vertex 137.799 41.801 3
+    endloop
+  endfacet
+  facet normal -0.024477 -0.9997 0
+    outer loop
+      vertex 0 144 0
+      vertex 7.06574 143.827 3
+      vertex 0 144 3
+    endloop
+  endfacet
+  facet normal -0.024477 -0.9997 -0
+    outer loop
+      vertex 7.06574 143.827 3
+      vertex 0 144 0
+      vertex 7.06574 143.827 0
+    endloop
+  endfacet
+  facet normal -0.689599 -0.724192 0
+    outer loop
+      vertex 96.7045 106.697 0
+      vertex 101.823 101.823 3
+      vertex 96.7045 106.697 3
+    endloop
+  endfacet
+  facet normal -0.689599 -0.724192 -0
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 96.7045 106.697 0
+      vertex 101.823 101.823 0
+    endloop
+  endfacet
+  facet normal -0.653207 -0.75718 0
+    outer loop
+      vertex 91.3526 111.314 0
+      vertex 96.7045 106.697 3
+      vertex 91.3526 111.314 3
+    endloop
+  endfacet
+  facet normal -0.653207 -0.75718 -0
+    outer loop
+      vertex 96.7045 106.697 3
+      vertex 91.3526 111.314 0
+      vertex 96.7045 106.697 0
+    endloop
+  endfacet
+  facet normal -0.89327 -0.449521 0
+    outer loop
+      vertex 130.174 61.5679 0
+      vertex 126.997 67.8811 3
+      vertex 126.997 67.8811 0
+    endloop
+  endfacet
+  facet normal -0.89327 -0.449521 0
+    outer loop
+      vertex 126.997 67.8811 3
+      vertex 130.174 61.5679 0
+      vertex 130.174 61.5679 3
+    endloop
+  endfacet
+  facet normal -0.615201 -0.788371 0
+    outer loop
+      vertex 85.7807 115.662 0
+      vertex 91.3526 111.314 3
+      vertex 85.7807 115.662 3
+    endloop
+  endfacet
+  facet normal -0.615201 -0.788371 -0
+    outer loop
+      vertex 91.3526 111.314 3
+      vertex 85.7807 115.662 0
+      vertex 91.3526 111.314 0
+    endloop
+  endfacet
+  facet normal -0.96378 -0.266699 0
+    outer loop
+      vertex 139.684 34.9891 0
+      vertex 137.799 41.801 3
+      vertex 137.799 41.801 0
+    endloop
+  endfacet
+  facet normal -0.96378 -0.266699 0
+    outer loop
+      vertex 137.799 41.801 3
+      vertex 139.684 34.9891 0
+      vertex 139.684 34.9891 3
+    endloop
+  endfacet
+  facet normal -0.992465 -0.122525 0
+    outer loop
+      vertex 143.307 14.1145 0
+      vertex 142.441 21.1292 3
+      vertex 142.441 21.1292 0
+    endloop
+  endfacet
+  facet normal -0.992465 -0.122525 0
+    outer loop
+      vertex 142.441 21.1292 3
+      vertex 143.307 14.1145 0
+      vertex 143.307 14.1145 3
+    endloop
+  endfacet
+  facet normal -0.405338 -0.914167 0
+    outer loop
+      vertex 55.1064 133.039 0
+      vertex 61.5679 130.174 3
+      vertex 55.1064 133.039 3
+    endloop
+  endfacet
+  facet normal -0.405338 -0.914167 -0
+    outer loop
+      vertex 61.5679 130.174 3
+      vertex 55.1064 133.039 0
+      vertex 61.5679 130.174 0
+    endloop
+  endfacet
+  facet normal -0.534969 -0.844872 0
+    outer loop
+      vertex 74.0308 123.513 0
+      vertex 80.0021 119.732 3
+      vertex 74.0308 123.513 3
+    endloop
+  endfacet
+  facet normal -0.534969 -0.844872 -0
+    outer loop
+      vertex 80.0021 119.732 3
+      vertex 74.0308 123.513 0
+      vertex 80.0021 119.732 0
+    endloop
+  endfacet
+  facet normal -0.724192 -0.689599 0
+    outer loop
+      vertex 106.697 96.7045 0
+      vertex 101.823 101.823 3
+      vertex 101.823 101.823 0
+    endloop
+  endfacet
+  facet normal -0.724192 -0.689599 0
+    outer loop
+      vertex 101.823 101.823 3
+      vertex 106.697 96.7045 0
+      vertex 106.697 96.7045 3
+    endloop
+  endfacet
+  facet normal -0.122525 -0.992465 0
+    outer loop
+      vertex 14.1145 143.307 0
+      vertex 21.1292 142.441 3
+      vertex 14.1145 143.307 3
+    endloop
+  endfacet
+  facet normal -0.122525 -0.992465 -0
+    outer loop
+      vertex 21.1292 142.441 3
+      vertex 14.1145 143.307 0
+      vertex 21.1292 142.441 0
+    endloop
+  endfacet
+  facet normal -0.170916 -0.985286 0
+    outer loop
+      vertex 21.1292 142.441 0
+      vertex 28.093 141.233 3
+      vertex 21.1292 142.441 3
+    endloop
+  endfacet
+  facet normal -0.170916 -0.985286 -0
+    outer loop
+      vertex 28.093 141.233 3
+      vertex 21.1292 142.441 0
+      vertex 28.093 141.233 0
+    endloop
+  endfacet
+  facet normal -0.75718 -0.653207 0
+    outer loop
+      vertex 111.314 91.3526 0
+      vertex 106.697 96.7045 3
+      vertex 106.697 96.7045 0
+    endloop
+  endfacet
+  facet normal -0.75718 -0.653207 0
+    outer loop
+      vertex 106.697 96.7045 3
+      vertex 111.314 91.3526 0
+      vertex 111.314 91.3526 3
+    endloop
+  endfacet
+  facet normal -0.985286 -0.170916 0
+    outer loop
+      vertex 142.441 21.1292 0
+      vertex 141.233 28.093 3
+      vertex 141.233 28.093 0
+    endloop
+  endfacet
+  facet normal -0.985286 -0.170916 0
+    outer loop
+      vertex 141.233 28.093 3
+      vertex 142.441 21.1292 0
+      vertex 142.441 21.1292 3
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 0 144 0
+      vertex 0 154.6 3
+      vertex 0 154.6 0
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex 0 154.6 3
+      vertex 0 144 0
+      vertex 0 144 3
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 144 0 0
+      vertex 154.6 0 3
+      vertex 144 0 3
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex 154.6 0 3
+      vertex 144 0 0
+      vertex 154.6 0 0
+    endloop
+  endfacet
+endsolid OpenSCAD_Model

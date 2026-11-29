@@ -45,6 +45,19 @@ PRESS_NOTES = """
 })
 """
 
+def to_settings(page, url):
+    """곡·인원·난이도 선택 화면까지 간다. 오프닝(Space → 타이틀 메뉴 → 설정)이 있는 디자인이면 그것을 지나간다."""
+    page.goto(url)
+    page.wait_for_load_state('load')
+    if page.is_visible('#begin-intro'):
+        page.keyboard.press('Space')
+        page.wait_for_selector('#open-settings', state='visible', timeout=10000)
+        page.wait_for_timeout(1100)  # 흰 화면이 걷히는 시간
+        page.click('#open-settings')
+    page.wait_for_selector('#start', state='visible', timeout=10000)
+    page.wait_for_timeout(1700)  # 첫 진입 구름 커튼이 걷히는 시간
+
+
 def shot(page, name):
     if OUT:
         OUT.mkdir(parents=True, exist_ok=True)
@@ -74,7 +87,7 @@ def main():
         page.on('response', lambda r: errors.append(f'{r.status} {r.url}') if r.status >= 400 and not r.url.endswith('/favicon.ico') else None)
 
         # 0) 타격음 시험실: 녹음 소리를 모두 불러오고, 고른 소리가 저장되는지
-        page.goto(URL)
+        to_settings(page, URL)
         shot(page, '01-start')
         page.click('#open-lab')
         page.wait_for_timeout(800)
@@ -101,7 +114,7 @@ def main():
         short_id = min(songs, key=lambda s: s['length'])['id']
 
         # 1) 1인·하 키 입력 판정
-        page.goto(URL)
+        to_settings(page, URL)
         page.click(SONG_LABEL.format(first_id))
         page.click('label:has(input[name="players"][value="1"])')
         page.click('label:has(input[value="하"])')
@@ -138,11 +151,11 @@ def main():
         page.click('#pause-button')
         page.click('text=시작 화면으로')
         page.wait_for_timeout(300)
-        if not page.is_visible('#start'):
+        if not (page.is_visible('#start') or page.is_visible('#play-now')):   # 새 디자인은 타이틀 메뉴로 돌아간다
             problems.append('시작 화면으로 돌아가지 못함')
 
         # 3) 2인·상 자동 연주로 끝까지
-        page.goto(URL + '?auto=1')
+        to_settings(page, URL + '?auto=1')
         page.click(SONG_LABEL.format(short_id))
         page.click('label:has(input[name="players"][value="2"])')
         page.click('label:has(input[value="상"])')
@@ -165,7 +178,7 @@ def main():
         # 4) 원곡(음원) 곡: 음원을 불러와 재생하고 자동 연주로 판정되는지
         ids = page.evaluate('() => RT.songs.filter(s => s.kind === "audio").map(s => s.id)')
         for n, sid in enumerate(ids):
-            page.goto(URL + '?auto=1')
+            to_settings(page, URL + '?auto=1')
             page.click(f'label:has(input[name="song"][value="{sid}"])')
             page.click(f'label:has(input[name="players"][value="{1 + n % 2}"])')
             page.click('label:has(input[value="중"])')
