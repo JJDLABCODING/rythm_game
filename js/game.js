@@ -48,11 +48,12 @@
   };
   const MILESTONES = { 20: '얼씨구!', 50: '좋구나!', 100: '지화자!', 150: '명창이로다!', 200: '얼씨구 절씨구!' };
 
-  function rankOf(acc) {
-    if (acc >= 0.95) return { name: '명창', letter: 'S' };
-    if (acc >= 0.85) return { name: '고수', letter: 'A' };
-    if (acc >= 0.7) return { name: '한량', letter: 'B' };
-    return { name: '풋내기', letter: 'C' };
+  function rankOf(score) {
+    if (score >= 800000) return { name: '명창', letter: 'S' };
+    if (score >= 550000) return { name: '고수', letter: 'A' };
+    if (score >= 300000) return { name: '한량', letter: 'B' };
+    if (score >= 100000) return { name: '풋내기', letter: 'C' };
+    return { name: '새내기', letter: 'F' };
   }
   RT.rankOf = rankOf;
 
@@ -421,7 +422,7 @@
       }
       const cards = this.players.map((pl) => {
         const acc = pl.accuracy;
-        const rank = rankOf(acc);
+        const rank = rankOf(pl.score);
         const full = pl.counts.miss === 0 && pl.total > 0;
         const label = this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER';
         return `
