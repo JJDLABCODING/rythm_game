@@ -33,32 +33,8 @@ HOP = 512
 WIN = 2048
 
 
-def enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=float('inf')):
-    """상 채보 앞부분은 연타 간 10초를 두고, 후반부 연타는 호랑이불장단 계단으로 바꾼다."""
-    groups = []
-    for time, lane in notes:
-        if not groups or groups[-1][0] != time:
-            groups.append([time, []])
-        groups[-1][1].append(lane)
-
-    tiger_stair = (0, 1, 3, 2)
-    previous_lane = None
-    last_repeat_time = -float('inf')
-    for time, lanes in groups:
-        if len(lanes) != 1:
-            continue  # 동시치기는 한 번에 누르는 묶음이라 연타로 세지 않는다
-        lane = lanes[0]
-        if lane == previous_lane:
-            if time >= stairs_after or time - last_repeat_time < cooldown:
-                lane = tiger_stair[(tiger_stair.index(previous_lane) + 1) % len(tiger_stair)]
-                lanes[0] = lane
-            else:
-                last_repeat_time = time
-        previous_lane = lane
-    return notes
-
-def avoid_adjacent_lane_repeats(notes, after=0.0):
-    """지정 시점 뒤에서는 바로 다음 노트 묶음에 같은 레인을 반복하지 않는다."""
+def avoid_adjacent_lane_repeats(notes):
+    """바로 이어지는 노트 묶음에 같은 레인이 나오면 계단 순서로 옮긴다."""
     groups = []
     for time, lane in notes:
         if not groups or groups[-1][0] != time:
@@ -69,17 +45,17 @@ def avoid_adjacent_lane_repeats(notes, after=0.0):
     previous = set()
     for time, lanes in groups:
         current = set(lanes)
-        if time >= after:
-            for lane in lanes[:]:
-                if lane not in previous:
-                    continue
-                blocked = previous | (current - {lane})
-                ordered = [stair[(stair.index(lane) + step) % len(stair)] for step in range(1, len(stair) + 1)]
-                replacement = next((candidate for candidate in ordered if candidate not in blocked), None)
-                if replacement is not None:
-                    lanes[lanes.index(lane)] = replacement
-                    current.remove(lane)
-                    current.add(replacement)
+        for lane in lanes[:]:
+            if lane not in previous:
+                continue
+            blocked = previous | (current - {lane})
+            ordered = [stair[(stair.index(lane) + step) % len(stair)] for step in range(1, len(stair) + 1)]
+            replacement = next((candidate for candidate in ordered if candidate not in blocked), None)
+            if replacement is None:
+                raise ValueError(f'같은 레인의 연속 노트를 바꿀 수 없습니다: {time}')
+            lanes[lanes.index(lane)] = replacement
+            current.remove(lane)
+            current.add(replacement)
         previous = current
     return notes
 
@@ -310,30 +286,14 @@ def main():
             order = np.argsort(np.argsort(part))
             lanes[s0:s0 + block] = np.minimum(3, (order * 4) // max(1, len(part)))
         notes = []
-        last_lane = -1
-        run = 0
-        limit = 2 if name == '하' else 3
         for k, i in enumerate(steps):
             lane = int(lanes[k])
-            # 같은 레인이 너무 이어지지 않게 옆으로 옮긴다
-            if lane == last_lane:
-                run += 1
-                if run >= limit:
-                    lane = lane + 1 if lane < 3 else lane - 1
-                    run = 0
-            else:
-                run = 0
-            last_lane = lane
             notes.append([round(float(t_steps[i]), 4), lane])
             # 동시치기: 박 위에서 저음과 중음이 함께 아주 셀 때
             if c['chord'] and sib[i] % 4 == 0 and lowN[i] > 1.05 and midN[i] > 1.05 and (name == '상' or (sib[i] == 0 and bar_id[i] % 2 == 0)):
                 other = 3 - lane if 3 - lane != lane else (lane + 2) % 4
                 notes.append([round(float(t_steps[i]), 4), other])
-        if name == '상':
-            stairs_after = 6.7 if args.song_id == 'horangi-bul-jangdan' else duration / 2
-            enforce_repeat_cooldown(notes, cooldown=10.0, stairs_after=stairs_after)
-        if args.song_id == 'horangi-bul-jangdan':
-            avoid_adjacent_lane_repeats(notes, after=6.7)
+        avoid_adjacent_lane_repeats(notes)
         charts[name] = notes
         print(f'{name}: 노트 {len(notes)}개, 초당 {len(notes) / play_len:.2f}개, 레인 {[sum(1 for n in notes if n[1] == l) for l in range(4)]}')
 
