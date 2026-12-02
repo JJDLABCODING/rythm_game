@@ -148,6 +148,17 @@ def main():
         page.wait_for_timeout(500)
         if page.evaluate('() => RT.currentGame.state') != 'playing':
             problems.append('Esc로 계속하기 실패')
+
+        # 2-1) 일시정지 → 처음부터 다시: 지난 판 시각 때문에 새 판 노트가 미리 '어이쿠' 처리되면 안 된다
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(300)
+        page.click('#pause-menu [data-act="restart"]')
+        page.wait_for_timeout(600)
+        again = page.evaluate('''() => { const g = RT.currentGame; const p = g.players[0];
+          return { state: g.state, judged: p.judgedCount, now: +RT.audio.songTime(performance.now()).toFixed(2) }; }''')
+        print('처음부터 다시:', again)
+        if again['state'] != 'playing' or again['judged'] != 0 or again['now'] > 0:
+            problems.append(f'처음부터 다시 후 노트가 미리 판정됨: {again}')
         page.click('#pause-button')
         page.click('text=시작 화면으로')
         page.wait_for_timeout(300)

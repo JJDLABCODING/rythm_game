@@ -155,6 +155,10 @@
       this.queue = events;
       this.qi = 0;
       this.t0 = ctx.currentTime + delay;
+      // 일시정지 중 '처음부터 다시'를 누르면 소리 장치가 다시 켜지는 동안(suspended) songTime()이
+      // lastClock을 돌려준다. 지난 판의 시각이 남아 있으면 새 판 노트가 그 시각까지 한꺼번에
+      // '어이쿠'로 판정되어 떨어지지 않으므로, 새 판의 곡 시작 전 시각으로 되돌린다.
+      this.lastClock = -delay;
       if (file && file.buffer) {
         const src = ctx.createBufferSource();
         src.buffer = file.buffer;
