@@ -295,6 +295,38 @@ body.in-lab > .stage, body.in-lab > .footnote { display: none; }
 .chip.hit-perfect { animation: chip-pop .22s ease-out; }
 @keyframes chip-pop { 0% { transform: scale(.92); background: #22f3ff44; } 100% { transform: scale(1); } }
 .lab-credit { margin: 20px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+/* 아두이노 연결 시험 화면 */
+.ard-open.on { border-color: #5bd97a; }
+body:not(.playing) .ard-open.on { border-color: #3a9a55; color: #2d7a45; box-shadow: inset 0 0 0 1px #3a9a55; }
+.ard-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 18px; }
+.ard-btn { padding: 11px 20px; border-radius: 11px; border: 1.5px solid #fff; background: #22f3ff26; color: #fff; font: 700 15px 'Noto Sans KR', sans-serif; cursor: pointer; box-shadow: 0 0 10px var(--cyan); transition: transform .15s, box-shadow .15s; }
+.ard-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 18px var(--cyan); }
+.ard-btn.off { border-color: #ffffff55; background: transparent; box-shadow: none; }
+.ard-btn:disabled { opacity: .4; cursor: default; }
+.ard-baud { color: #ece3ff; font-size: 14px; }
+.ard-baud select { margin-left: 4px; padding: 7px; border-radius: 8px; border: 1.5px solid #ffffff44; background: #0b0420; color: #fff; }
+.ard-status { font-weight: 700; font-size: 15px; }
+.ard-status.ok { color: #5bd97a; text-shadow: 0 0 8px #5bd97a88; } .ard-status.wait { color: var(--yellow); } .ard-status.bad { color: #ff7a6b; }
+.ard-rows { display: grid; gap: 12px; }
+.ard-row { display: grid; grid-template-columns: 44px repeat(4, 1fr); gap: 12px; align-items: center; }
+.ard-row.two:not(.seen) { opacity: .45; }
+.ard-row-name { font-family: var(--title-font); font-size: 20px; color: #fff; text-align: center; }
+.ard-pad { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 16px; background: #05010dcc; border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.ard-lamp { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--c); display: grid; place-content: center; text-align: center; color: #fff; background: #05010d; transition: background .3s, box-shadow .3s; }
+.ard-lamp b { font-size: 22px; line-height: 1; } .ard-lamp small { font-size: 11px; color: var(--muted); }
+.ard-count { font-size: 28px; font-weight: 900; color: #fff; }
+.ard-pad.on .ard-lamp { background: var(--c); box-shadow: 0 0 18px var(--c), 0 0 40px var(--c); transition: none; }
+.ard-pad.on .ard-lamp b, .ard-pad.on .ard-lamp small { color: #05010d; }
+.ard-pad.flash { animation: pad-soft .25s ease-out; }
+.ard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 12px; }
+.ard-stats div { padding: 12px; border-radius: 14px; background: #05010dcc; border: 1.5px solid #ffffff22; text-align: center; }
+.ard-stats b { display: block; font-size: 30px; color: #fff; } .ard-stats span { font-size: 13px; color: var(--muted); }
+.ard-tools { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; color: #ece3ff; font-size: 14px; margin-bottom: 10px; }
+.ard-log { margin: 0; height: 200px; overflow: auto; padding: 12px; border-radius: 12px; background: #000000aa; border: 1px solid #ffffff22; color: #b8c4d6; font: 13px/1.55 Consolas, 'D2Coding', monospace; white-space: pre-wrap; }
+.ard-help { margin-top: 16px; font-size: 13px; line-height: 1.75; color: #ece3ff; }
+.ard-help ol { margin: 4px 0 8px; padding-left: 22px; }
+.ard-help p { margin: 0; color: var(--muted); }
+.ard-help code { padding: 1px 6px; border-radius: 5px; background: #ffffff1a; color: #fff; }
 @media (max-width: 860px) {
   .lab { padding: 12px 16px 30px; }
   .lab-inner { padding: 20px 16px; }
@@ -303,6 +335,8 @@ body.in-lab > .stage, body.in-lab > .footnote { display: none; }
 }
 @media (max-width: 480px) {
   .lab-kinds { grid-template-columns: repeat(2, 1fr); }
+  .ard-row { grid-template-columns: 1fr 1fr; } .ard-row-name { grid-column: 1 / -1; text-align: left; }
+  .ard-stats { grid-template-columns: 1fr; }
   .pad { width: 92px; height: 92px; }
 }
 @media (prefers-reduced-motion: reduce) {

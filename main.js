@@ -170,6 +170,8 @@ document.querySelectorAll('input[name="players"], input[name="difficulty"]').for
 document.getElementById('start').addEventListener('click', startGame);
 const soundLab = new RT.SoundLab();
 document.getElementById('open-lab').addEventListener('click', () => soundLab.open());
+const arduinoLab = new RT.ArduinoLab();
+document.getElementById('open-arduino').addEventListener('click', () => arduinoLab.open());
 document.getElementById('pause-button').addEventListener('click', () => {
   if (RT.currentGame) RT.currentGame.pause();
 });

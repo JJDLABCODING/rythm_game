@@ -21,6 +21,7 @@
   <script src="js/audio.js" defer></script>
   <script src="js/game.js" defer></script>
   <script src="js/soundlab.js" defer></script>
+  <script src="js/arduino.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -119,12 +120,14 @@
 
       <button class="start" id="start" type="button"><span class="start-text">이 설정으로 플레이</span><span class="start-icon" aria-hidden="true">▶</span></button>
       <button class="ghost lab-open" id="open-lab" type="button">🥁 타격음 고르기 · 북·장구·드럼 소리 시험</button>
+      <button class="ghost lab-open ard-open" id="open-arduino" type="button">🔌 아두이노 연결 · 신호 시험</button>
     </section>
   </main>
 
   <footer class="footnote" id="site-footnote"><span>전통을 새롭게, 리듬을 자유롭게.</span><span>RHYTHM TOWN © 2026</span></footer>
 
   <section id="sound-lab" class="lab" hidden aria-labelledby="lab-title"></section>
+  <section id="arduino-lab" class="lab" hidden aria-labelledby="arduino-title"></section>
 
   <section id="game" class="game" hidden aria-label="게임 화면">
     <canvas id="game-canvas" tabindex="-1" aria-label="리듬 게임 무대. 노트가 판정선에 닿을 때 키를 누르세요."></canvas>
