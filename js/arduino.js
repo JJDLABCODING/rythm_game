@@ -107,6 +107,8 @@
     { name: '청', color: '#2f8bff' }, { name: '적', color: '#ff3355' },
     { name: '황', color: '#ffe14d' }, { name: '백', color: '#f4f0ff' },
   ];
+  const DRUM_KEY = 'rhythmtown.arduinoDrum';
+  const bukList = () => (RT.HITS || []).filter((h) => h.group === 'buk');
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   class ArduinoLab {
@@ -115,6 +117,8 @@
       this.openBtn = document.getElementById('open-arduino');
       this.reset();
       this.sound = true;
+      this.drum = 'buk_big'; // 신호가 오면 낼 북 소리 (js/hits.js 의 북 묶음)
+      try { const d = localStorage.getItem(DRUM_KEY); if (d && RT.HIT_BY_ID && RT.HIT_BY_ID[d]) this.drum = d; } catch (_) { /* 저장소 없음 */ }
       this.logLines = [];
       this.onKey = this.onKey.bind(this);
       arduino.on((ev) => this.onEvent(ev));
@@ -131,7 +135,10 @@
     }
 
     open() {
-      if (RT.audio) RT.audio.ensure();
+      if (RT.audio) {
+        RT.audio.ensure(); // 버튼을 누른 순간에 소리를 켠다
+        RT.audio.loadHits(bukList().map((h) => h.id)); // 북 녹음을 미리 받아 둔다
+      }
       this.render();
       this.el.hidden = false;
       document.body.classList.add('in-lab');
@@ -203,7 +210,9 @@
 
           <div class="ard-tools">
             <button type="button" class="ard-btn off ard-reset">숫자·기록 지우기</button>
-            <label><input type="checkbox" class="ard-sound"${this.sound ? ' checked' : ''}> 신호가 오면 타격음</label>
+            <label><input type="checkbox" class="ard-sound"${this.sound ? ' checked' : ''}> 신호가 오면 북소리</label>
+            <select class="ard-drum" aria-label="북 소리 고르기">${bukList().map((h) => `<option value="${h.id}"${h.id === this.drum ? ' selected' : ''}>${esc(h.name)} — ${esc(h.note)}</option>`).join('')}</select>
+            <button type="button" class="ard-btn off ard-try">🥁 소리 들어 보기</button>
           </div>
 
           <pre class="ard-log" aria-label="받은 줄 기록">${esc(this.logLines.join('\n'))}</pre>
@@ -226,6 +235,12 @@
       q('.ard-disconnect').addEventListener('click', () => arduino.disconnect());
       q('.ard-reset').addEventListener('click', () => { this.reset(); this.logLines = []; this.render(); });
       q('.ard-sound').addEventListener('change', (e) => { this.sound = e.target.checked; });
+      q('.ard-drum').addEventListener('change', (e) => {
+        this.drum = e.target.value;
+        try { localStorage.setItem(DRUM_KEY, this.drum); } catch (_) { /* 저장소 없음 */ }
+        this.playDrum();
+      });
+      q('.ard-try').addEventListener('click', () => this.playDrum());
       const log = q('.ard-log');
       log.scrollTop = log.scrollHeight;
     }
@@ -239,6 +254,12 @@
         this.log('연결 실패: ' + e.message + ' — 아두이노 IDE 시리얼 모니터가 열려 있으면 닫으세요');
       }
       this.refresh();
+    }
+
+    // 북소리: 게임 설정(타격음 끔·레인별 소리)과 상관없이 고른 북을 크게 낸다
+    playDrum() {
+      if (!RT.audio) return;
+      try { RT.audio.ensure(); RT.audio.playHit(this.drum, 1); } catch (e) { /* 소리 장치 없음 */ }
     }
 
     log(text) {
@@ -268,7 +289,7 @@
         this.lastHit = ev.t;
         this.downAt[n] = ev.t;
         this.log(ev.raw);
-        if (this.sound && RT.audio && n >= 1 && n <= 8) { RT.audio.ensure(); RT.audio.hit('perfect', (n - 1) % 4); }
+        if (this.sound) this.playDrum();
         const p = padEl(n);
         if (p) {
           p.classList.add('on');

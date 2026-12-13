@@ -322,6 +322,7 @@ body:not(.playing) .ard-open.on { border-color: #3a9a55; color: #2d7a45; box-sha
 .ard-stats div { padding: 12px; border-radius: 14px; background: #05010dcc; border: 1.5px solid #ffffff22; text-align: center; }
 .ard-stats b { display: block; font-size: 30px; color: #fff; } .ard-stats span { font-size: 13px; color: var(--muted); }
 .ard-tools { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; color: #ece3ff; font-size: 14px; margin-bottom: 10px; }
+.ard-drum { padding: 8px; border-radius: 9px; border: 1.5px solid #ffffff44; background: #0b0420; color: #fff; font: 500 13px 'Noto Sans KR', sans-serif; }
 .ard-log { margin: 0; height: 200px; overflow: auto; padding: 12px; border-radius: 12px; background: #000000aa; border: 1px solid #ffffff22; color: #b8c4d6; font: 13px/1.55 Consolas, 'D2Coding', monospace; white-space: pre-wrap; }
 .ard-help { margin-top: 16px; font-size: 13px; line-height: 1.75; color: #ece3ff; }
 .ard-help ol { margin: 4px 0 8px; padding-left: 22px; }
