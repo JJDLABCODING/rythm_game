@@ -32,19 +32,30 @@
   const KEY_LABELS = { 1: [['D', 'F', 'J', 'K']], 2: [['A', 'S', 'D', 'F'], ['J', 'K', 'L', ';']] };
   RT.keyLabels = KEY_LABELS;
 
-  // 오방색: 청·적·황·백
-  const LANE_COLORS = ['#2f8bff', '#ff3355', '#ffe14d', '#f4f0ff'];
+  // 오방색: 청·적·황·백 (전통 안료 색)
+  const LANE_COLORS = ['#3f7fcf', '#d2453b', '#e8b53f', '#efe4cc'];
   const LANE_NAMES = ['청', '적', '황', '백'];
-  const PLAYER_COLORS = ['#22f3ff', '#ff2fd0'];
+  RT.laneColors = LANE_COLORS;
+  // 판 위(옻칠 바탕)에서 쓰는 밝은 색과, 결과표(한지 바탕)에서 쓰는 진한 색
+  const PLAYER_COLORS = ['#7fc3dc', '#ec8fa3'];
+  const PLAYER_INK = ['#2d6f8c', '#b0496a'];
   const FONT = "'Noto Sans KR', system-ui, sans-serif";
-  const TITLE_FONT = "'Black Han Sans', 'Noto Sans KR', system-ui, sans-serif";
+  const SERIF = "'Song Myung', 'Noto Serif KR', serif";
+  const BRUSH = "'Nanum Brush Script', 'Song Myung', serif";
+  // 전통 색: 먹·한지·금박·남청·주홍, 단청 다섯 색
+  const INK = '#17120f';
+  const HANJI = '#f6ecd6';
+  const GOLD = '#c9a45a';
+  const NAVY = '#1b2b4f';
+  const VERMILION = '#b8352b';
+  const DANCHEONG = ['#2e7a68', '#2c5a9c', '#b33a30', '#e2b44c', '#f3ead6'];
 
-  // 판정 이름은 판소리 추임새에서 따왔다.
+  // 판정 이름은 판소리 추임새에서 따왔다. color: 판 위 글자, ink: 결과표 글자
   const JUDGE = {
-    perfect: { text: '얼쑤!', color: '#ffe14d', weight: 1 },
-    great: { text: '좋다!', color: '#22f3ff', weight: 0.7 },
-    good: { text: '잘한다', color: '#ff8a3d', weight: 0.4 },
-    miss: { text: '어이쿠', color: '#8d7fb5', weight: 0 },
+    perfect: { text: '얼쑤!', color: '#f5c84c', ink: '#9a6b12', weight: 1 },
+    great: { text: '좋다!', color: '#8fd0d8', ink: '#2f7a86', weight: 0.7 },
+    good: { text: '잘한다', color: '#ef9a6a', ink: '#b4532a', weight: 0.4 },
+    miss: { text: '어이쿠', color: '#a3978c', ink: '#7a6f66', weight: 0 },
   };
   const MILESTONES = { 20: '얼씨구!', 50: '좋구나!', 100: '지화자!', 150: '명창이로다!', 200: '얼씨구 절씨구!' };
 
@@ -194,6 +205,16 @@
       this.pointers = new Map();
       this.reducedMotion = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.auto = /[?&]auto=1/.test(root.location.search); // 시연용 자동 연주
+
+      // 배경 먹 산수화(붉은 해가 있는 그림): 다 불러오면 배경을 다시 그린다.
+      if (!SANSU.src) SANSU.src = 'img/art/sansu.jpg';
+      if (!SANSU.complete) SANSU.addEventListener('load', () => { if (this.state !== 'idle' && this.W) this.bg = this.paintBackground(this.W, this.H, this.dpr); }, { once: true });
+      // 한글 웹글꼴은 글자 묶음별로 나눠 받으므로, 캔버스에 쓸 글자를 미리 불러 둔다.
+      if (document.fonts && document.fonts.load) {
+        const words = '얼쑤!좋다잘한다어이쿠빠름느림삑준비하나둘셋넷연속얼씨구좋구나지화자명창이로다절씨구樂휴쉼난이도PLAYER0123456789';
+        document.fonts.load(`40px 'Nanum Brush Script'`, words).catch(() => {});
+        document.fonts.load(`40px 'Song Myung'`, words + this.song.title + this.song.subtitle).catch(() => {});
+      }
 
       this.onKeyDown = this.onKeyDown.bind(this);
       this.onKeyUp = this.onKeyUp.bind(this);
@@ -370,7 +391,7 @@
       const s = RT.settings;
       this.pauseEl.innerHTML = `
         <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pause-title">
-          <span class="eyebrow">PAUSED</span>
+          <span class="eyebrow">쉼 · 休</span>
           <h2 id="pause-title">잠시 쉬어 가기</h2>
           <div class="menu-buttons">
             <button class="start" data-act="resume" type="button">계속하기 <span>▶</span></button>
@@ -426,16 +447,16 @@
         const full = pl.counts.miss === 0 && pl.total > 0;
         const label = this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER';
         return `
-          <article class="result-card" style="--accent:${PLAYER_COLORS[pl.index]}">
+          <article class="result-card" style="--accent:${PLAYER_INK[pl.index]}">
             <div class="result-head"><span class="tag">${label}</span>${full ? '<span class="badge">완창! 풀콤보</span>' : ''}</div>
             <div class="rank"><b>${rank.letter}</b><span>${rank.name}</span></div>
             <div class="score">${pl.score.toLocaleString('ko-KR')}</div>
             <dl>
               <div><dt>정확도</dt><dd>${(acc * 100).toFixed(1)}%</dd></div>
               <div><dt>최대 연속</dt><dd>${pl.maxCombo}</dd></div>
-              <div><dt style="color:${JUDGE.perfect.color}">얼쑤</dt><dd>${pl.counts.perfect}</dd></div>
-              <div><dt style="color:${JUDGE.great.color}">좋다</dt><dd>${pl.counts.great}</dd></div>
-              <div><dt style="color:${JUDGE.good.color}">잘한다</dt><dd>${pl.counts.good}</dd></div>
+              <div><dt style="color:${JUDGE.perfect.ink}">얼쑤</dt><dd>${pl.counts.perfect}</dd></div>
+              <div><dt style="color:${JUDGE.great.ink}">좋다</dt><dd>${pl.counts.great}</dd></div>
+              <div><dt style="color:${JUDGE.good.ink}">잘한다</dt><dd>${pl.counts.good}</dd></div>
               <div><dt>어이쿠</dt><dd>${pl.counts.miss}</dd></div>
             </dl>
           </article>`;
@@ -447,7 +468,8 @@
       }
       this.resultEl.innerHTML = `
         <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="result-title">
-          <span class="eyebrow">RESULT · ${this.song.title} · 난이도 ${this.difficulty}</span>
+          <span class="seal" aria-hidden="true">樂</span>
+          <span class="eyebrow">판 결과 · ${this.song.title} · 난이도 ${this.difficulty}</span>
           <h2 id="result-title">${headline}</h2>
           <div class="result-cards">${cards.join('')}</div>
           <div class="menu-buttons row">
@@ -481,150 +503,139 @@
       const fw = n === 1 ? Math.min(440, W - 32) : Math.min(400, (W - 32 - gap) / 2);
       const total = fw * n + gap * (n - 1);
       const x0 = (W - total) / 2;
-      this.top = 70;
+      this.top = 74;
       this.hitY = H - Math.max(110, H * 0.17);
       this.fields = [];
       for (let i = 0; i < n; i++) {
         const x = x0 + i * (fw + gap);
         this.fields.push({ x, w: fw, laneW: fw / 4 });
       }
+      this.dpr = dpr;
       this.bg = this.paintBackground(W, H, dpr);
     }
 
-    // 네온 배경: 밤하늘, 줄무늬 해, 네온 선 한옥 지붕, 네온 홍등 (창 크기가 바뀔 때만 다시 그린다)
-    // 지평선 아래 격자 바닥은 박자에 맞춰 움직이므로 매 프레임 drawFloor 에서 그린다.
+    // 전통 배경: 일월오봉도처럼 한지 위 먹 산수화, 붉은 해와 흰 달, 청사초롱 (창 크기가 바뀔 때만 다시 그린다)
+    // 맨 아래 물결은 장단에 맞춰 출렁이므로 매 프레임 drawFloor 에서 그린다.
     paintBackground(W, H, dpr) {
       const c = document.createElement('canvas');
       c.width = Math.round(W * dpr);
       c.height = Math.round(H * dpr);
       const g = c.getContext('2d');
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const horizon = (this.horizon = H * 0.64);
-      const sky = g.createLinearGradient(0, 0, 0, horizon);
-      sky.addColorStop(0, '#05010d');
-      sky.addColorStop(0.65, '#14042a');
-      sky.addColorStop(1, '#3b0a52');
-      g.fillStyle = sky;
-      g.fillRect(0, 0, W, horizon);
-      const ground = g.createLinearGradient(0, horizon, 0, H);
-      ground.addColorStop(0, '#1a0430');
-      ground.addColorStop(0.6, '#05010d');
-      g.fillStyle = ground;
-      g.fillRect(0, horizon, W, H - horizon);
-      // 별
-      let seed = 7;
+      const horizon = (this.horizon = H * 0.8);
+      // 한지 바탕
+      const paper = g.createLinearGradient(0, 0, 0, H);
+      paper.addColorStop(0, '#f7efdf');
+      paper.addColorStop(0.7, '#efe1c6');
+      paper.addColorStop(1, '#e4d2b0');
+      g.fillStyle = paper;
+      g.fillRect(0, 0, W, H);
+      // 한지 닥섬유 결
+      let seed = 11;
       const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      g.fillStyle = '#fff';
-      for (let i = 0; i < 80; i++) {
-        g.globalAlpha = 0.2 + rnd() * 0.6;
-        const sz = rnd() < 0.15 ? 2 : 1.2;
-        g.fillRect(rnd() * W, rnd() * horizon * 0.8, sz, sz);
+      g.strokeStyle = '#a5845a';
+      g.lineWidth = 0.7;
+      for (let i = 0; i < 260; i++) {
+        g.globalAlpha = 0.04 + rnd() * 0.07;
+        const x = rnd() * W;
+        const y = rnd() * H;
+        const a = rnd() * Math.PI;
+        const l = 6 + rnd() * 22;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 3, y + Math.sin(a) * l * 0.5 - 3, x + Math.cos(a) * l, y + Math.sin(a) * l);
+        g.stroke();
       }
       g.globalAlpha = 1;
-      // 줄무늬 해
-      const sr = Math.min(W * 0.2, H * 0.3);
-      const sx = W / 2;
-      g.save();
-      g.beginPath();
-      g.rect(0, 0, W, horizon);
-      g.clip();
-      g.shadowColor = '#ff2fd0';
-      g.shadowBlur = 60;
-      const sun = g.createLinearGradient(0, horizon - sr, 0, horizon + sr * 0.3);
-      sun.addColorStop(0, '#ffe14d');
-      sun.addColorStop(0.45, '#ff8a3d');
-      sun.addColorStop(0.85, '#ff2fd0');
-      sun.addColorStop(1, '#9b5cff');
-      g.fillStyle = sun;
-      g.beginPath();
-      g.arc(sx, horizon + sr * 0.15, sr, 0, Math.PI * 2);
-      g.fill();
-      g.shadowBlur = 0;
-      g.fillStyle = sky; // 줄무늬는 하늘색으로 칠해 해를 가른다
-      for (let i = 0; i < 6; i++) {
-        const y = horizon - sr * 0.55 + i * sr * 0.14;
-        g.fillRect(sx - sr - 2, y, sr * 2 + 4, 2 + i * 1.6);
-      }
-      g.restore();
-      // 네온 선 한옥 지붕
-      const roof = new Path2D('M0 96C40 100 70 92 96 70L150 34H250L304 70C330 92 360 100 400 96C370 112 340 112 318 108H82C60 112 30 112 0 96ZM132 36Q200 18 268 36L272 44Q200 28 128 44ZM70 108V200M330 108V200M120 140H176V184H120ZM224 140H280V184H224Z');
-      const house = (x, w, color, alpha) => {
-        const k = w / 400;
+      // 먹 산수화 (그림 안에 붉은 해가 있다). 그림 바탕이 한지색이라 multiply 로 겹친다.
+      if (SANSU.complete && SANSU.naturalWidth) {
+        const k = Math.max(W / SANSU.naturalWidth, (horizon * 0.95) / SANSU.naturalHeight);
+        const iw = SANSU.naturalWidth * k;
+        const ih = SANSU.naturalHeight * k;
+        // 그림 위쪽 붉은 해가 머리띠에 가리지 않도록 내리고, 산자락은 물결 뒤로 숨긴다.
+        const iy = Math.max(horizon + ih * 0.04 - ih, 40);
+        const ix = (W - iw) / 2;
         g.save();
-        g.translate(x, horizon - 200 * k);
-        g.scale(k, k);
-        g.globalAlpha = alpha;
-        g.fillStyle = '#07010f';
-        g.fill(roof);
-        g.strokeStyle = color;
-        g.lineWidth = 2.2 / k;
-        g.lineJoin = 'round';
-        g.shadowColor = color;
-        g.shadowBlur = 12;
-        g.stroke(roof);
+        g.globalCompositeOperation = 'multiply';
+        g.globalAlpha = 0.92;
+        g.drawImage(SANSU, ix, iy, iw, ih);
         g.restore();
-      };
-      const unit = Math.max(200, Math.min(W / 4, 340));
-      for (let x = -unit * 0.2; x < W; x += unit * 0.95) house(x, unit * 0.8, '#9b5cff', 0.6);
-      for (let x = -unit * 0.6; x < W; x += unit * 1.6) house(x, unit, '#22f3ff', 1);
-      // 지평선 네온
-      g.save();
-      g.shadowColor = '#ff2fd0';
-      g.shadowBlur = 24;
-      g.fillStyle = '#ff7be3';
-      g.fillRect(0, horizon - 1.5, W, 3);
-      g.restore();
-      // 네온 홍등 (판 뒤에 숨는 자리는 건너뛴다)
+        // 흰 달: 일월오봉도처럼 해(그림 x 75%, y 23%)의 맞은편에 같은 높이로 띄운다.
+        drawMoon(g, W - (ix + iw * 0.75), iy + ih * 0.234, ih * 0.078);
+      } else {
+        // 그림을 못 불러오면 해와 달, 먹 봉우리를 직접 그린다
+        const mr = Math.max(28, Math.min(W, H) * 0.06);
+        g.fillStyle = '#c4604f';
+        g.beginPath();
+        g.arc(W * 0.75, H * 0.26, mr, 0, Math.PI * 2);
+        g.fill();
+        drawMoon(g, W * 0.25, H * 0.26, mr);
+        for (let layer = 0; layer < 2; layer++) {
+          g.fillStyle = layer ? '#3a3632aa' : '#8a857f66';
+          g.beginPath();
+          g.moveTo(0, horizon);
+          const peaks = layer ? 6 : 9;
+          for (let i = 0; i <= peaks; i++) {
+            const x = (i / peaks) * W;
+            const y = horizon - H * (layer ? 0.2 : 0.32) * (0.55 + 0.45 * Math.abs(Math.sin(i * 2.3 + layer)));
+            g.quadraticCurveTo(x - W / peaks / 2, y + H * 0.12, x, y);
+          }
+          g.lineTo(W, horizon);
+          g.fill();
+        }
+      }
+      // 바깥 금박 이중 테두리 (로비와 같은 틀)
+      g.strokeStyle = '#c4a65f';
+      g.lineWidth = 1;
+      g.strokeRect(10.5, 64.5, W - 21, H - 75);
+      g.strokeStyle = '#c4a65f66';
+      g.strokeRect(15.5, 69.5, W - 31, H - 85);
+      // 머리띠 아래 단청 띠
+      drawDancheong(g, 0, 52, W, 8);
+      // 청사초롱 (판 뒤에 숨는 자리는 건너뛴다)
       const used = this.fields || [];
-      const lr = Math.max(13, Math.min(20, W * 0.013));
+      const lr = Math.max(15, Math.min(24, W * 0.016));
       for (const fx of [0.05, 0.13, 0.21, 0.79, 0.87, 0.95]) {
         const x = W * fx;
-        if (used.some((f) => x > f.x - 30 && x < f.x + f.w + 30)) continue;
-        const y = 92 + Math.sin(fx * 9) * 10;
-        g.fillStyle = '#ff335588';
-        g.fillRect(x - 0.75, 52, 1.5, y - 52 - lr * 1.2);
-        g.save();
-        g.shadowColor = '#ff3355';
-        g.shadowBlur = 18;
-        g.strokeStyle = '#ff6680';
-        g.lineWidth = 2.5;
-        g.fillStyle = '#ff335522';
-        g.beginPath();
-        g.ellipse(x, y, lr, lr * 1.22, 0, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-        g.restore();
+        if (used.some((f) => x > f.x - 40 && x < f.x + f.w + 40)) continue;
+        drawChosaLantern(g, x, 60, 96 + Math.sin(fx * 9) * 14, lr);
       }
       return c;
     }
 
-    // 지평선 아래 네온 격자: 한 박자에 한 칸씩 다가온다
+    // 지평선 아래 민화 물결: 줄마다 장단에 맞춰 좌우로 번갈아 출렁인다
     drawFloor(g, now, pulse) {
       const W = this.W;
       const H = this.H;
       const hz = this.horizon;
-      const depth = H - hz;
-      g.save();
-      g.beginPath();
-      g.rect(0, hz + 2, W, depth);
-      g.clip();
-      g.strokeStyle = '#ff2fd0';
-      g.globalAlpha = 0.35 + pulse * 0.35;
-      g.lineWidth = 1.5;
+      const rows = 5;
+      const fills = ['#d9e4e1', '#b9ced2', '#95b2c1', '#6f92ad', '#4c6f93'];
       const phase = this.song.beatPhase(now);
-      for (let i = 0; i < 14; i++) {
-        const z = (i + 1 - phase) / 14; // 0 = 지평선, 1 = 화면 아래
-        const y = hz + depth * z * z;
+      const swing = this.reducedMotion ? 0 : Math.sin(phase * Math.PI * 2);
+      g.save();
+      for (let k = 0; k < rows; k++) {
+        const r = 10 + k * 5; // 앞줄일수록 큰 물결
+        const y = hz + ((H - hz) * k) / rows - pulse * 3 * (k + 1) / rows;
+        const off = ((k % 2 ? 1 : -1) * swing * r * 0.6) - r * 2;
         g.beginPath();
-        g.moveTo(0, y);
-        g.lineTo(W, y);
+        g.moveTo(-r * 4, H);
+        g.lineTo(-r * 4, y);
+        for (let x = off; x < W + r * 2; x += r * 2) g.arc(x + r, y, r, Math.PI, 0);
+        g.lineTo(W + r * 4, H);
+        g.closePath();
+        g.fillStyle = fills[k];
+        g.fill();
+        g.strokeStyle = '#fbf5e6';
+        g.lineWidth = 2;
         g.stroke();
-      }
-      const cx = W / 2;
-      for (let i = -14; i <= 14; i++) {
+        // 물결 안쪽의 가는 흰 선
+        g.strokeStyle = '#fbf5e699';
+        g.lineWidth = 1;
         g.beginPath();
-        g.moveTo(cx + i * W * 0.025, hz);
-        g.lineTo(cx + i * W * 0.16, H);
+        for (let x = off; x < W + r * 2; x += r * 2) {
+          g.moveTo(x + r * 1.55, y + r * 0.1);
+          g.arc(x + r, y + r * 0.1, r * 0.55, 0, Math.PI, true);
+        }
         g.stroke();
       }
       g.restore();
@@ -692,35 +703,38 @@
     drawTopBar(g, now) {
       const W = this.W;
       const sec = this.song.sectionAt(Math.max(0, now));
-      g.fillStyle = '#05010de6';
+      // 남청 머리띠와 금박 선
+      g.fillStyle = NAVY;
       g.fillRect(0, 0, W, 52);
-      g.fillStyle = '#fff';
-      g.shadowColor = '#ff2fd0';
-      g.shadowBlur = 12;
-      g.font = `400 19px ${TITLE_FONT}`;
+      g.fillStyle = GOLD;
+      g.fillRect(0, 47, W, 1);
+      g.fillStyle = HANJI;
+      g.font = `400 21px ${SERIF}`;
       g.textBaseline = 'middle';
       g.textAlign = 'left';
-      g.fillText(`♬ ${this.song.title}`, 18, 26);
-      g.shadowBlur = 0;
+      g.fillText(`♬ ${this.song.title}`, 18, 25);
       const tw = g.measureText(`♬ ${this.song.title}`).width;
       g.font = `500 11px ${FONT}`;
-      g.fillStyle = '#a99bc9';
-      if (W > 520) g.fillText(`${this.song.subtitle} · ${sec.label}`, 30 + tw, 27);
-      // 난이도 배지
-      g.textAlign = 'right';
-      g.font = `800 12px ${FONT}`;
-      g.fillStyle = '#ffe14d';
-      g.fillText(`난이도 ${this.difficulty}`, W - 70, 26);
-      // 진행 막대
+      g.fillStyle = '#b9c3d6';
+      if (W > 520) g.fillText(`${this.song.subtitle} · ${sec.label}`, 30 + tw, 26);
+      // 난이도 배지: 금박 테두리 도장
+      g.textAlign = 'center';
+      g.font = `400 14px ${SERIF}`;
+      const bx = W - 104;
+      g.strokeStyle = GOLD;
+      g.lineWidth = 1;
+      g.strokeRect(bx - 34, 13.5, 68, 24);
+      g.fillStyle = '#e8c879';
+      g.fillText(`난이도 ${this.difficulty}`, bx, 26);
+      // 진행 막대: 금실
       const p = Math.max(0, Math.min(1, now / this.endTime));
       g.fillStyle = '#ffffff14';
-      g.fillRect(0, 50, W, 2);
+      g.fillRect(0, 49, W, 3);
       const bar = g.createLinearGradient(0, 0, W, 0);
-      bar.addColorStop(0, '#22f3ff');
-      bar.addColorStop(0.5, '#ff2fd0');
-      bar.addColorStop(1, '#ffe14d');
+      bar.addColorStop(0, '#a9853f');
+      bar.addColorStop(1, '#f3d48a');
       g.fillStyle = bar;
-      g.fillRect(0, 50, W * p, 2);
+      g.fillRect(0, 49, W * p, 3);
     }
 
     drawField(g, pl, f, now, wall) {
@@ -729,33 +743,46 @@
       const hitY = this.hitY;
       const H = this.H;
       const scroll = this.cfg.scroll;
-      const noteTop = top + 52; // 점수판 아래에서 노트가 나온다
+      const noteTop = top + 58; // 점수판·단청 띠 아래에서 노트가 나온다
       const span = hitY - noteTop;
+      const fh = H - top - 12;
 
-      // 판 바탕
+      // 판 바탕: 먹빛 옻칠 판에 금박 이중 테두리
       const pulse = this.pulse || 0;
       const pc0 = PLAYER_COLORS[pl.index];
-      g.fillStyle = '#05010df0';
-      roundRect(g, x, top, w, H - top - 12, 14);
-      g.fill();
       g.save();
-      g.strokeStyle = hexA(pc0, 0.7 + pulse * 0.3);
-      g.shadowColor = pc0;
-      g.shadowBlur = 14 + pulse * 18;
-      g.lineWidth = 2;
-      g.stroke();
+      g.shadowColor = '#3b2a1a66';
+      g.shadowBlur = 18;
+      g.shadowOffsetY = 6;
+      const lacquer = g.createLinearGradient(0, top, 0, top + fh);
+      lacquer.addColorStop(0, '#241b1c');
+      lacquer.addColorStop(1, '#120d0e');
+      g.fillStyle = lacquer;
+      roundRect(g, x, top, w, fh, 8);
+      g.fill();
       g.restore();
+      g.lineWidth = 2;
+      g.strokeStyle = hexA('#d8b56a', 0.7 + pulse * 0.3);
+      g.stroke();
+      g.lineWidth = 1;
+      g.strokeStyle = hexA('#d8b56a', 0.3);
+      roundRect(g, x + 5, top + 5, w - 10, fh - 10, 5);
+      g.stroke();
+      // 점수판 아래 단청 띠
+      drawDancheong(g, x + 6, top + 47, w - 12, 7);
 
-      // 레인 구분선과 누를 때 빛
+      // 레인 바탕·구분선과 누를 때 빛
       for (let lane = 0; lane < 4; lane++) {
         const lx = x + lane * laneW;
+        g.fillStyle = hexA(LANE_COLORS[lane], 0.045);
+        g.fillRect(lx + 1, noteTop, laneW - 2, H - 18 - noteTop);
         if (lane > 0) {
-          g.fillStyle = hexA(pc0, 0.12);
-          g.fillRect(lx, top + 8, 1, H - top - 28);
+          g.fillStyle = hexA('#d8b56a', 0.16);
+          g.fillRect(lx, noteTop, 1, H - 22 - noteTop);
         }
         const pressed = pl.pressed[lane];
         const flashAge = (wall - pl.flash[lane]) / 1000;
-        const glowAlpha = Math.max(pressed ? 0.35 : 0, flashAge < 0.22 ? 0.8 * (1 - flashAge / 0.22) : 0);
+        const glowAlpha = Math.max(pressed ? 0.3 : 0, flashAge < 0.22 ? 0.7 * (1 - flashAge / 0.22) : 0);
         if (glowAlpha > 0) {
           const reach = flashAge < 0.22 ? 0.55 + 0.35 * (1 - flashAge / 0.22) : 0.55;
           const grad = g.createLinearGradient(0, hitY, 0, hitY - span * reach);
@@ -763,67 +790,68 @@
           grad.addColorStop(1, hexA(LANE_COLORS[lane], 0));
           g.fillStyle = grad;
           g.fillRect(lx + 2, hitY - span * reach, laneW - 4, span * reach);
-          // 맞힌 순간 레인 가운데로 솟는 흰 빛줄기
+          // 맞힌 순간 레인 가운데로 솟는 금빛 줄기
           if (flashAge < 0.12) {
             const k = 1 - flashAge / 0.12;
             const bw = laneW * 0.3 * k;
             const beam = g.createLinearGradient(0, hitY, 0, hitY - span * 0.8);
-            beam.addColorStop(0, hexA('#ffffff', 0.85 * k));
-            beam.addColorStop(1, hexA('#ffffff', 0));
+            beam.addColorStop(0, hexA('#fff3d0', 0.8 * k));
+            beam.addColorStop(1, hexA('#fff3d0', 0));
             g.fillStyle = beam;
             g.fillRect(lx + laneW / 2 - bw / 2, hitY - span * 0.8, bw, span * 0.8);
           }
         }
       }
 
-      // 판정선: 박자마다 번쩍이는 네온 관
-      g.save();
-      g.shadowColor = '#ff2fd0';
-      g.shadowBlur = 16 + pulse * 26;
-      g.fillStyle = '#ff7be3';
-      g.fillRect(x + 6, hitY - 2.5, w - 12, 5);
-      g.shadowBlur = 0;
-      g.fillStyle = hexA('#ffffff', 0.75 + pulse * 0.25);
-      g.fillRect(x + 6, hitY - 1, w - 12, 2);
-      g.restore();
+      // 판정선: 붉은 매듭끈 (박자마다 밝아진다), 양 끝에 매듭과 술
+      g.fillStyle = '#7d1f1a';
+      g.fillRect(x + 10, hitY - 3.5, w - 20, 7);
+      g.fillStyle = hexA('#d8483c', 0.85 + pulse * 0.15);
+      g.fillRect(x + 10, hitY - 2.5, w - 20, 4);
+      g.fillStyle = hexA('#ffd9a0', 0.35 + pulse * 0.5);
+      g.fillRect(x + 10, hitY - 2, w - 20, 1.2);
+      for (const kx of [x + 10, x + w - 10]) drawKnot(g, kx, hitY);
 
-      // 받침 원 (누르면 쏙 들어갔다 튀어나온다)
+      // 받침: 삼태극을 그린 북면 (누르면 쏙 들어갔다 튀어나온다)
       for (let lane = 0; lane < 4; lane++) {
         const cx = x + lane * laneW + laneW / 2;
         const pAge = (wall - pl.punch[lane]) / 1000;
         let squash = 1;
         if (!this.reducedMotion && pAge >= 0 && pAge < 0.2) squash = pAge < 0.05 ? 1 - 0.18 * (pAge / 0.05) : 0.82 + 0.18 * (1 - Math.exp(-(pAge - 0.05) * 30)) + 0.08 * Math.sin((pAge - 0.05) * 40) * (1 - pAge / 0.2);
-        const r = Math.min(laneW * 0.34, 30) * squash;
-        g.save();
+        const r = Math.min(laneW * 0.36, 32) * squash;
+        g.drawImage(drumSprite(Math.min(laneW * 0.36, 32)), cx - r - 3, hitY - r - 3, (r + 3) * 2, (r + 3) * 2);
         g.beginPath();
-        g.arc(cx, hitY, r, 0, Math.PI * 2);
-        g.fillStyle = pl.pressed[lane] ? hexA(LANE_COLORS[lane], 0.5) : '#05010de6';
-        g.fill();
-        g.lineWidth = 2.5;
+        g.arc(cx, hitY, r + 1, 0, Math.PI * 2);
+        g.lineWidth = pl.pressed[lane] ? 3.5 : 2.5;
         g.strokeStyle = hexA(LANE_COLORS[lane], pl.pressed[lane] ? 1 : 0.85);
-        g.shadowColor = LANE_COLORS[lane];
-        g.shadowBlur = pl.pressed[lane] ? 26 : 10;
         g.stroke();
-        g.restore();
+        if (pl.pressed[lane]) {
+          g.fillStyle = hexA(LANE_COLORS[lane], 0.4);
+          g.fill();
+        }
         // 키 표시
         const label = KEY_LABELS[this.playerCount][pl.index][lane];
-        g.fillStyle = '#ffffff';
-        g.font = `800 ${Math.round(Math.min(18, laneW * 0.22))}px ${FONT}`;
+        g.font = `900 ${Math.round(Math.min(19, laneW * 0.23))}px ${FONT}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
+        g.lineJoin = 'round';
+        g.lineWidth = 4;
+        g.strokeStyle = INK;
+        g.strokeText(label, cx, hitY + 1);
+        g.fillStyle = '#fffaf0';
         g.fillText(label, cx, hitY + 1);
-        g.font = `500 10px ${FONT}`;
-        g.fillStyle = hexA(LANE_COLORS[lane], 0.7);
-        g.fillText(LANE_NAMES[lane], cx, hitY + r + 16);
+        g.font = `400 12px ${SERIF}`;
+        g.fillStyle = hexA(LANE_COLORS[lane], 0.85);
+        g.fillText(LANE_NAMES[lane], cx, hitY + r + 15);
       }
 
-      // 노트
+      // 노트: 옻칠 나무 패
       g.save();
       g.beginPath();
       g.rect(x, noteTop, w, H - noteTop);
       g.clip();
-      const noteW = laneW * 0.78;
-      const noteH = Math.max(14, Math.min(20, laneW * 0.2));
+      const noteW = laneW * 0.8;
+      const noteH = Math.max(15, Math.min(22, laneW * 0.21));
       for (let lane = 0; lane < 4; lane++) {
         const arr = pl.lanes[lane];
         while (pl.drawFrom[lane] < arr.length && arr[pl.drawFrom[lane]].time < now - 0.5) pl.drawFrom[lane]++;
@@ -836,28 +864,28 @@
           if (y < noteTop - noteH) continue;
           const nx = x + lane * laneW + (laneW - noteW) / 2;
           g.globalAlpha = n.judged === 'miss' ? Math.max(0, 0.35 + dt) : 1;
-          drawNote(g, nx, y - noteH / 2, noteW, noteH, LANE_COLORS[lane]);
+          drawNote(g, nx, y - noteH / 2, noteW, noteH, lane);
           g.globalAlpha = 1;
         }
       }
       g.restore();
 
-      // 타격 효과: 번쩍이는 빛 원 + 퍼지는 고리 (얼쑤는 고리 두 겹)
-      const baseR = Math.min(laneW * 0.34, 30);
+      // 타격 효과: 북소리처럼 퍼지는 빛 원과 고리 (얼쑤는 고리 두 겹)
+      const baseR = Math.min(laneW * 0.36, 32);
       pl.bursts = pl.bursts.filter((b) => wall - b.at < 380);
       g.save();
       g.globalCompositeOperation = 'lighter';
       for (const b of pl.bursts) {
         const age = (wall - b.at) / 380;
         const cx = x + b.lane * laneW + laneW / 2;
-        const color = b.kind === 'perfect' ? '#ffe14d' : LANE_COLORS[b.lane];
+        const color = b.kind === 'perfect' ? '#f5c84c' : LANE_COLORS[b.lane];
         const big = b.kind === 'perfect' ? 1 : b.kind === 'great' ? 0.75 : 0.5;
         if (age < 0.35) {
           const k = 1 - age / 0.35;
           const fr = baseR * (1.1 + 0.6 * big * (1 - k));
           const disc = g.createRadialGradient(cx, hitY, 0, cx, hitY, fr);
-          disc.addColorStop(0, hexA('#ffffff', 0.9 * k * big));
-          disc.addColorStop(0.45, hexA(color, 0.6 * k * big));
+          disc.addColorStop(0, hexA('#fff6dc', 0.85 * k * big));
+          disc.addColorStop(0.45, hexA(color, 0.55 * k * big));
           disc.addColorStop(1, hexA(color, 0));
           g.fillStyle = disc;
           g.fillRect(cx - fr, hitY - fr, fr * 2, fr * 2);
@@ -875,31 +903,26 @@
           g.stroke();
         }
       }
-      // 불꽃 조각
+      g.restore();
+      // 꽃잎: 맞히면 매화 꽃잎과 금박 조각이 흩날린다
       if (!this.reducedMotion) {
         pl.sparks = pl.sparks.filter((sp) => wall - sp.at < sp.life);
-        g.lineCap = 'round';
         for (const sp of pl.sparks) {
           const tt = (wall - sp.at) / 1000;
           const k = 1 - (wall - sp.at) / sp.life;
           const sx = x + sp.lane * laneW + laneW / 2 + sp.vx * tt;
           const sy = hitY + sp.vy * tt + 900 * tt * tt;
-          const vx = sp.vx;
-          const vy = sp.vy + 1800 * tt;
-          const len = 0.018;
-          g.strokeStyle = hexA(sp.gold ? '#ffe14d' : LANE_COLORS[sp.lane], k);
-          g.lineWidth = sp.size * (0.5 + k * 0.5);
+          const s = sp.size * 1.6;
+          g.fillStyle = hexA(sp.gold ? '#f5c84c' : sp.lane % 2 ? '#f4a3b5' : LANE_COLORS[sp.lane], k);
           g.beginPath();
-          g.moveTo(sx, sy);
-          g.lineTo(sx - vx * len, sy - vy * len);
-          g.stroke();
+          g.ellipse(sx, sy, s * 1.5, s * 0.75, sp.vx * 0.01 + tt * 9, 0, Math.PI * 2);
+          g.fill();
         }
       } else {
         pl.sparks.length = 0;
       }
-      g.restore();
 
-      // 삑사리: 받침 위에 붉은 X 표시와 '삑!' 글자
+      // 삑사리: 받침 위에 먹붓 X 표시와 '삑!' 글자
       pl.whiffs = pl.whiffs.filter((wf) => wall - wf.at < 420);
       for (const wf of pl.whiffs) {
         const age = (wall - wf.at) / 420;
@@ -907,36 +930,33 @@
         const a = 1 - age;
         g.save();
         g.globalAlpha = a;
-        // 레인이 잠깐 붉게 어두워진다
         const red = g.createLinearGradient(0, hitY + 20, 0, hitY - span * 0.35);
-        red.addColorStop(0, '#ff335566');
-        red.addColorStop(1, '#ff335500');
+        red.addColorStop(0, '#b8352b66');
+        red.addColorStop(1, '#b8352b00');
         g.fillStyle = red;
         g.fillRect(x + wf.lane * laneW + 2, hitY - span * 0.35, laneW - 4, span * 0.35 + 20);
         const xr = baseR * 0.55 * (this.reducedMotion ? 1 : 1 + 0.25 * Math.max(0, 1 - age * 6));
-        g.strokeStyle = '#ff4d6d';
-        g.shadowColor = '#ff3355';
-        g.shadowBlur = 10;
-        g.lineWidth = 4;
+        g.strokeStyle = '#e2553f';
+        g.lineWidth = 5;
         g.lineCap = 'round';
         g.beginPath();
         g.moveTo(cx - xr, hitY - xr);
-        g.lineTo(cx + xr, hitY + xr);
-        g.moveTo(cx + xr, hitY - xr);
+        g.lineTo(cx + xr, hitY + xr * 0.9);
+        g.moveTo(cx + xr * 0.9, hitY - xr);
         g.lineTo(cx - xr, hitY + xr);
         g.stroke();
-        g.shadowBlur = 0;
-        g.font = `400 ${Math.round(Math.min(22, laneW * 0.26))}px ${TITLE_FONT}`;
+        g.font = `400 ${Math.round(Math.min(34, laneW * 0.38))}px ${BRUSH}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.lineWidth = 4;
-        g.strokeStyle = '#05010d';
+        g.lineWidth = 5;
+        g.lineJoin = 'round';
+        g.strokeStyle = INK;
         const ty = hitY - baseR - 18 - (this.reducedMotion ? 0 : age * 22);
         const tilt = this.reducedMotion ? 0 : Math.sin(age * 40) * 0.12 * a;
         g.translate(cx, ty);
         g.rotate(tilt);
         g.strokeText('삑!', 0, 0);
-        g.fillStyle = '#ff8fa3';
+        g.fillStyle = '#ff9a86';
         g.fillText('삑!', 0, 0);
         g.restore();
       }
@@ -945,18 +965,18 @@
       const pc = PLAYER_COLORS[pl.index];
       g.textBaseline = 'middle';
       g.textAlign = 'left';
-      g.font = `800 12px ${FONT}`;
+      g.font = `400 14px ${SERIF}`;
       g.fillStyle = pc;
-      g.fillText(this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER', x + 14, top + 22);
+      g.fillText(this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER', x + 16, top + 22);
       g.textAlign = 'right';
       g.font = `800 20px ${FONT}`;
-      g.fillStyle = '#f4f5eb';
-      g.fillText(String(pl.score).padStart(7, '0'), x + w - 14, top + 22);
+      g.fillStyle = HANJI;
+      g.fillText(String(pl.score).padStart(7, '0'), x + w - 16, top + 22);
       // 정확도 막대
       g.fillStyle = '#ffffff12';
-      g.fillRect(x + 14, top + 38, w - 28, 3);
+      g.fillRect(x + 16, top + 37, w - 32, 3);
       g.fillStyle = pc;
-      g.fillRect(x + 14, top + 38, (w - 28) * (pl.judgedCount / Math.max(1, pl.total)) * pl.accuracy, 3);
+      g.fillRect(x + 16, top + 37, (w - 32) * (pl.judgedCount / Math.max(1, pl.total)) * pl.accuracy, 3);
 
       // 연속(콤보)
       const midY = noteTop + span * 0.38;
@@ -967,17 +987,17 @@
         g.textAlign = 'center';
         g.translate(x + w / 2, midY);
         g.scale(1 + 0.22 * cPop, 1 + 0.22 * cPop);
-        g.font = `400 ${Math.round(Math.min(68, w * 0.16))}px ${TITLE_FONT}`;
-        g.fillStyle = hexA(pc, 0.22 + pulse * 0.25 + 0.5 * cPop);
+        g.font = `400 ${Math.round(Math.min(72, w * 0.17))}px ${SERIF}`;
+        g.fillStyle = hexA(pc, 0.25 + pulse * 0.25 + 0.5 * cPop);
         g.fillText(pl.combo, 0, 0);
         g.restore();
         g.textAlign = 'center';
-        g.font = `700 12px ${FONT}`;
-        g.fillStyle = '#fff4e677';
-        g.fillText('연속', x + w / 2, midY + 40);
+        g.font = `400 13px ${SERIF}`;
+        g.fillStyle = '#f6ecd677';
+        g.fillText('연속', x + w / 2, midY + 42);
       }
 
-      // 판정 글자
+      // 판정 글자: 붓글씨 추임새, 얼쑤에는 붉은 낙관
       const j = pl.judgeShown;
       if (j && wall - j.at < 520) {
         const age = (wall - j.at) / 520;
@@ -988,19 +1008,20 @@
         g.scale(pop, pop);
         g.globalAlpha = age < 0.7 ? 1 : 1 - (age - 0.7) / 0.3;
         g.textAlign = 'center';
-        g.font = `400 ${Math.round(Math.min(44, w * 0.11))}px ${TITLE_FONT}`;
-        g.lineWidth = 6;
-        g.strokeStyle = '#05010d';
+        g.textBaseline = 'middle';
+        const size = Math.round(Math.min(62, w * 0.155));
+        g.font = `400 ${size}px ${BRUSH}`;
+        g.lineJoin = 'round';
+        g.lineWidth = 7;
+        g.strokeStyle = INK;
         g.strokeText(info.text, 0, 0);
         g.fillStyle = info.color;
-        g.shadowColor = info.color;
-        g.shadowBlur = 18;
         g.fillText(info.text, 0, 0);
-        g.shadowBlur = 0;
+        if (j.kind === 'perfect') drawSeal(g, g.measureText(info.text).width / 2 + size * 0.32, -size * 0.12, size * 0.42);
         if (j.timing) {
           g.font = `700 12px ${FONT}`;
-          g.fillStyle = j.timing === '빠름' ? '#7fd3ff' : '#ff9d7a';
-          g.fillText(j.timing, 0, 28);
+          g.fillStyle = j.timing === '빠름' ? '#8fc8ec' : '#f2a58a';
+          g.fillText(j.timing, 0, size * 0.55);
         }
         g.restore();
       }
@@ -1012,11 +1033,15 @@
         g.save();
         g.globalAlpha = age < 0.75 ? 1 : 1 - (age - 0.75) / 0.25;
         g.textAlign = 'center';
-        g.font = `400 ${Math.round(Math.min(36, w * 0.09))}px ${TITLE_FONT}`;
-        g.fillStyle = '#fff';
-        g.shadowColor = pc;
-        g.shadowBlur = 20;
-        g.fillText(m.text, x + w / 2, midY - 56 - (this.reducedMotion ? 0 : age * 18));
+        g.textBaseline = 'middle';
+        g.font = `400 ${Math.round(Math.min(48, w * 0.12))}px ${BRUSH}`;
+        g.lineJoin = 'round';
+        g.lineWidth = 6;
+        g.strokeStyle = INK;
+        const my = midY - 58 - (this.reducedMotion ? 0 : age * 18);
+        g.strokeText(m.text, x + w / 2, my);
+        g.fillStyle = '#f3d48a';
+        g.fillText(m.text, x + w / 2, my);
         g.restore();
       }
     }
@@ -1032,29 +1057,38 @@
         const i = Math.min(3, Math.floor((rel + 4 * beat) / beat));
         text = rel >= 0 ? '얼쑤!' : words[i];
       }
+      const cy = this.H * 0.36;
       g.save();
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.font = `400 ${Math.round(Math.min(84, this.W * 0.13))}px ${TITLE_FONT}`;
-      g.lineWidth = 8;
-      g.strokeStyle = '#05010d';
-      g.strokeText(text, this.W / 2, this.H * 0.36);
-      g.fillStyle = '#fff';
-      g.shadowColor = '#ff2fd0';
-      g.shadowBlur = 28;
-      g.fillText(text, this.W / 2, this.H * 0.36);
-      g.shadowBlur = 0;
+      g.font = `400 ${Math.round(Math.min(120, this.W * 0.17))}px ${BRUSH}`;
+      g.lineJoin = 'round';
+      g.lineWidth = 10;
+      g.strokeStyle = INK;
+      g.strokeText(text, this.W / 2, cy);
+      g.fillStyle = HANJI;
+      g.fillText(text, this.W / 2, cy);
       if (rel < -4 * beat + 0.2 || text === '하나') {
         g.font = `600 13px ${FONT}`;
-        g.fillStyle = '#ece3ff';
         const keys = KEY_LABELS[this.playerCount].map((k, i) => (this.playerCount === 2 ? `${i + 1}P ` : '') + k.join(' ')).join('   ·   ');
-        g.fillText(`${keys}   (Esc 일시정지)`, this.W / 2, this.H * 0.36 + 56);
+        const msg = `${keys}   (Esc 일시정지)`;
+        const mw = g.measureText(msg).width + 32;
+        g.fillStyle = hexA(NAVY, 0.88);
+        roundRect(g, this.W / 2 - mw / 2, cy + 50, mw, 30, 4);
+        g.fill();
+        g.strokeStyle = GOLD;
+        g.lineWidth = 1;
+        g.stroke();
+        g.fillStyle = HANJI;
+        g.fillText(msg, this.W / 2, cy + 66);
       }
       g.restore();
     }
   }
 
   /* ---------- 그리기 도구 ---------- */
+  const SANSU = new Image(); // 배경 먹 산수화 (Game 이 처음 만들어질 때 불러온다)
+
   function roundRect(g, x, y, w, h, r) {
     g.beginPath();
     g.moveTo(x + r, y);
@@ -1065,39 +1099,262 @@
     g.closePath();
   }
 
-  // 네온 노트: 빛 번짐(shadowBlur)은 무거우므로 색·크기별로 한 번만 그려 두고 복사한다.
-  const noteSprites = new Map();
-  const GLOW = 12;
-  function noteSprite(w, h, color) {
-    const key = `${color}|${Math.round(w)}|${Math.round(h)}`;
-    let c = noteSprites.get(key);
+  // 단청 띠: 녹·청·적·황·백 칸을 되풀이하고, 칸마다 작은 꽃점을 찍는다.
+  function drawDancheong(g, x, y, w, h) {
+    g.save();
+    g.beginPath();
+    g.rect(x, y, w, h);
+    g.clip();
+    const unit = h * 2.2;
+    let i = 0;
+    for (let px = x; px < x + w; px += unit, i++) {
+      g.fillStyle = DANCHEONG[i % 5];
+      g.fillRect(px, y, unit + 0.5, h);
+      g.fillStyle = i % 5 === 4 ? VERMILION : '#f3ead6';
+      g.beginPath();
+      g.arc(px + unit / 2, y + h / 2, h * 0.22, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = '#00000055';
+    g.fillRect(x, y + h - 1, w, 1);
+    g.fillStyle = '#ffffff44';
+    g.fillRect(x, y, w, 1);
+    g.restore();
+  }
+
+  // 청사초롱: 붉은 몸통 위아래에 푸른 단, 금빛 살과 붉은 술
+  function drawChosaLantern(g, x, top, y, r) {
+    g.save();
+    g.strokeStyle = '#5b4632';
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(x, top);
+    g.lineTo(x, y - r * 1.45);
+    g.stroke();
+    const glow = g.createRadialGradient(x, y, 0, x, y, r * 3);
+    glow.addColorStop(0, '#ffcf8a55');
+    glow.addColorStop(1, '#ffcf8a00');
+    g.fillStyle = glow;
+    g.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
+    const w = r * 1.7;
+    const h = r * 2.5;
+    g.fillStyle = '#3b2a1e';
+    g.fillRect(x - w * 0.42, y - h / 2 - 4, w * 0.84, 4);
+    g.fillRect(x - w * 0.42, y + h / 2, w * 0.84, 4);
+    roundRect(g, x - w / 2, y - h / 2, w, h, r * 0.45);
+    g.save();
+    g.clip();
+    g.fillStyle = '#c8372d';
+    g.fillRect(x - w / 2, y - h / 2, w, h);
+    g.fillStyle = '#25508f';
+    g.fillRect(x - w / 2, y - h / 2, w, h * 0.2);
+    g.fillRect(x - w / 2, y + h / 2 - h * 0.2, w, h * 0.2);
+    const shine = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+    shine.addColorStop(0, '#00000033');
+    shine.addColorStop(0.4, '#ffe2a855');
+    shine.addColorStop(1, '#00000044');
+    g.fillStyle = shine;
+    g.fillRect(x - w / 2, y - h / 2, w, h);
+    g.strokeStyle = '#e8c56f88';
+    g.lineWidth = 1;
+    for (const k of [-0.25, 0, 0.25]) {
+      g.beginPath();
+      g.moveTo(x + w * k, y - h / 2);
+      g.quadraticCurveTo(x + w * k * 1.25, y, x + w * k, y + h / 2);
+      g.stroke();
+    }
+    g.restore();
+    g.strokeStyle = '#3b2a1e';
+    g.lineWidth = 1.2;
+    g.stroke();
+    // 술
+    g.strokeStyle = '#b8352b';
+    g.lineWidth = 1.5;
+    for (let k = -2; k <= 2; k++) {
+      g.beginPath();
+      g.moveTo(x + k * 1.6, y + h / 2 + 4);
+      g.lineTo(x + k * 2.2, y + h / 2 + 4 + r * 1.1);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function drawMoon(g, x, y, r) {
+    g.save();
+    g.fillStyle = '#fffdf6';
+    g.shadowColor = '#c9b98a';
+    g.shadowBlur = 24;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+    g.strokeStyle = '#b9a77a88';
+    g.lineWidth = 1.5;
+    g.stroke();
+  }
+
+  // 판정선 끝의 매듭: 금빛 마름모와 짧은 술
+  function drawKnot(g, x, y) {
+    g.save();
+    g.translate(x, y);
+    g.fillStyle = '#e0bf6e';
+    g.strokeStyle = '#7d1f1a';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(0, -7);
+    g.lineTo(7, 0);
+    g.lineTo(0, 7);
+    g.lineTo(-7, 0);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.strokeStyle = '#c8372d';
+    g.lineWidth = 1.4;
+    for (const k of [-2, 0, 2]) {
+      g.beginPath();
+      g.moveTo(k, 7);
+      g.lineTo(k * 1.4, 18);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  // 붉은 낙관(도장)
+  function drawSeal(g, x, y, s) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(-0.12);
+    g.fillStyle = VERMILION;
+    roundRect(g, -s / 2, -s / 2, s, s, s * 0.12);
+    g.fill();
+    g.strokeStyle = '#f6ecd6';
+    g.lineWidth = Math.max(1, s * 0.05);
+    roundRect(g, -s * 0.38, -s * 0.38, s * 0.76, s * 0.76, s * 0.06);
+    g.stroke();
+    g.fillStyle = '#f6ecd6';
+    g.font = `900 ${Math.round(s * 0.56)}px ${FONT}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('樂', 0, s * 0.03);
+    g.restore();
+  }
+
+  // 그림 조각은 무거우므로 크기·색별로 한 번만 그려 두고 복사한다.
+  const sprites = new Map();
+  function cached(key, w, h, paint) {
+    let c = sprites.get(key);
     if (c) return c;
     const dpr = Math.min(2, root.devicePixelRatio || 1);
     c = document.createElement('canvas');
-    c.width = Math.ceil((w + GLOW * 2) * dpr);
-    c.height = Math.ceil((h + GLOW * 2) * dpr);
+    c.width = Math.ceil(w * dpr);
+    c.height = Math.ceil(h * dpr);
     const g = c.getContext('2d');
     g.scale(dpr, dpr);
-    g.shadowColor = color;
-    g.shadowBlur = GLOW;
-    roundRect(g, GLOW + 1.5, GLOW + 1.5, w - 3, h - 3, (h - 3) / 2);
-    g.fillStyle = hexA(color, 0.35);
-    g.fill();
-    g.lineWidth = 3;
-    g.strokeStyle = color;
-    g.stroke();
-    g.shadowBlur = 0;
-    g.lineWidth = 1.4;
-    g.strokeStyle = '#ffffffd0';
-    roundRect(g, GLOW + 3, GLOW + 3, w - 6, h - 6, (h - 6) / 2);
-    g.stroke();
-    if (noteSprites.size > 64) noteSprites.clear();
-    noteSprites.set(key, c);
+    paint(g);
+    if (sprites.size > 96) sprites.clear();
+    sprites.set(key, c);
     return c;
   }
 
-  function drawNote(g, x, y, w, h, color) {
-    g.drawImage(noteSprite(w, h, color), x - GLOW, y - GLOW, w + GLOW * 2, h + GLOW * 2);
+  // 받침 북면: 붉은 테두리에 금빛 징, 한지색 가죽 위 삼태극
+  function drawSamtaegeuk(g, cx, cy, r) {
+    const colors = ['#c0392b', '#e3b23c', '#24589e'];
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+      const b = a + (2 * Math.PI) / 3;
+      g.beginPath();
+      // 바깥 호(a→b), 안쪽으로 볼록한 반원(b→중심), 오목한 반원(중심→a)
+      g.arc(cx, cy, r, a, b);
+      g.arc(cx + Math.cos(b) * r / 2, cy + Math.sin(b) * r / 2, r / 2, b, b + Math.PI, false);
+      g.arc(cx + Math.cos(a) * r / 2, cy + Math.sin(a) * r / 2, r / 2, a + Math.PI, a, true);
+      g.closePath();
+      g.fillStyle = colors[i];
+      g.fill();
+    }
+  }
+  function drumSprite(r) {
+    const R = Math.round(r);
+    const S = (R + 3) * 2;
+    return cached(`drum|${R}`, S, S, (g) => {
+      const c = S / 2;
+      g.beginPath();
+      g.arc(c, c, R, 0, Math.PI * 2);
+      g.fillStyle = '#8a2f23';
+      g.fill();
+      g.beginPath();
+      g.arc(c, c, R * 0.8, 0, Math.PI * 2);
+      g.fillStyle = '#efe2c4';
+      g.fill();
+      g.globalAlpha = 0.9;
+      drawSamtaegeuk(g, c, c, R * 0.62);
+      g.globalAlpha = 1;
+      g.fillStyle = '#e8c56f';
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        g.beginPath();
+        g.arc(c + Math.cos(a) * R * 0.9, c + Math.sin(a) * R * 0.9, Math.max(1.2, R * 0.045), 0, Math.PI * 2);
+        g.fill();
+      }
+    });
+  }
+
+  // 노트: 오방색 옻칠 나무패, 금테와 가운데 꽃 마름모
+  const NOTE_PAD = 4;
+  function noteSprite(w, h, lane) {
+    const W = Math.round(w);
+    const H = Math.round(h);
+    return cached(`note|${lane}|${W}|${H}`, W + NOTE_PAD * 2, H + NOTE_PAD * 2, (g) => {
+      const x = NOTE_PAD;
+      const y = NOTE_PAD;
+      const color = LANE_COLORS[lane];
+      g.fillStyle = '#00000066';
+      roundRect(g, x + 1, y + 2.5, W - 2, H - 1, 4);
+      g.fill();
+      const body = g.createLinearGradient(0, y, 0, y + H);
+      body.addColorStop(0, mix(color, '#ffffff', 0.35));
+      body.addColorStop(0.5, color);
+      body.addColorStop(1, mix(color, '#000000', 0.3));
+      roundRect(g, x + 0.75, y + 0.75, W - 1.5, H - 1.5, 4);
+      g.fillStyle = body;
+      g.fill();
+      g.lineWidth = 1.5;
+      g.strokeStyle = '#ecd28c';
+      g.stroke();
+      // 양옆 금선과 가운데 꽃 마름모
+      const mid = y + H / 2;
+      const orn = lane === 3 ? VERMILION : '#f8efd8';
+      g.strokeStyle = hexA(orn, 0.7);
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(x + 6, mid);
+      g.lineTo(x + W / 2 - H * 0.45, mid);
+      g.moveTo(x + W / 2 + H * 0.45, mid);
+      g.lineTo(x + W - 6, mid);
+      g.stroke();
+      const d = H * 0.32;
+      g.beginPath();
+      g.moveTo(x + W / 2, mid - d);
+      g.lineTo(x + W / 2 + d, mid);
+      g.lineTo(x + W / 2, mid + d);
+      g.lineTo(x + W / 2 - d, mid);
+      g.closePath();
+      g.fillStyle = orn;
+      g.fill();
+      g.strokeStyle = '#7a5a22';
+      g.lineWidth = 0.8;
+      g.stroke();
+    });
+  }
+
+  function drawNote(g, x, y, w, h, lane) {
+    g.drawImage(noteSprite(w, h, lane), x - NOTE_PAD, y - NOTE_PAD, w + NOTE_PAD * 2, h + NOTE_PAD * 2);
+  }
+
+  function mix(a, b, t) {
+    const p = parseInt(a.slice(1), 16);
+    const q = parseInt(b.slice(1), 16);
+    const ch = (s) => Math.round(((p >> s) & 255) * (1 - t) + ((q >> s) & 255) * t);
+    return `#${((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1)}`;
   }
 
   function hexA(hex, a) {

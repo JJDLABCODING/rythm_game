@@ -7,10 +7,10 @@
   const RT = (root.RT = root.RT || {});
 
   const LANES = [
-    { name: '청', color: '#2f8bff', keys: ['KeyD', 'ArrowLeft'], label: 'D' },
-    { name: '적', color: '#ff3355', keys: ['KeyF', 'ArrowDown'], label: 'F' },
-    { name: '황', color: '#ffe14d', keys: ['KeyJ', 'ArrowUp'], label: 'J' },
-    { name: '백', color: '#f4f0ff', keys: ['KeyK', 'ArrowRight'], label: 'K' },
+    { name: '청', color: '#3f7fcf', keys: ['KeyD', 'ArrowLeft'], label: 'D' },
+    { name: '적', color: '#d2453b', keys: ['KeyF', 'ArrowDown'], label: 'F' },
+    { name: '황', color: '#e8b53f', keys: ['KeyJ', 'ArrowUp'], label: 'J' },
+    { name: '백', color: '#efe4cc', keys: ['KeyK', 'ArrowRight'], label: 'K' },
   ];
   const KINDS = [
     { id: 'perfect', name: '얼쑤', desc: '딱 맞게', key: '1' },

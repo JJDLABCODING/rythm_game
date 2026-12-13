@@ -582,3 +582,94 @@ body:not(.playing) .footnote { color: #fff4df; text-shadow: 0 1px 5px #17264b; }
   .opening-menu.revealed .opening-content { animation-duration: .01ms !important; }
   .cloud-curtain { display: none !important; }
 }
+
+/* ---------- 전통 놀이판: 게임 화면·일시정지·결과·타격음 시험실 (2026-12-13) ----------
+   네온 대신 한지·먹·금박·남청과 단청 오방색. 게임 판 자체는 js/game.js 캔버스에서 그린다. */
+:root {
+  --hanji: #f6ecd6; --hanji-2: #efe1c6; --ink: #17120f; --gold: #c9a45a; --gold-2: #e3cc8c;
+  --navy: #1b2b4f; --vermilion: #b8352b; --serif: 'Song Myung', 'Noto Serif KR', serif;
+  --dancheong: linear-gradient(90deg, #2e7a68 0 20%, #2c5a9c 20% 40%, #b33a30 40% 60%, #e2b44c 60% 80%, #f3ead6 80% 100%);
+}
+.game { background: var(--hanji); }
+.pause-button {
+  top: 9px; right: 14px; width: 38px; height: 34px; border-radius: 3px; font: 400 15px var(--serif);
+  border: 1px solid var(--gold); background: #24375f; color: var(--hanji); box-shadow: inset 0 0 0 2px #ffffff12; text-shadow: none;
+}
+.pause-button:hover { transform: translateY(-1px); background: var(--gold-2); color: var(--navy); box-shadow: 0 4px 12px #0006; }
+
+/* 일시정지·결과: 남청 장막 위에 펼친 한지 두루마리 */
+.overlay { background: #16223fcc; backdrop-filter: blur(6px); }
+.sheet {
+  border-radius: 3px; color: #24375c; background: linear-gradient(150deg, #fff9ec, #f1e6cf);
+  border: 1px solid var(--gold); outline: 1px solid #f7e7bd; outline-offset: 5px;
+  box-shadow: 0 24px 70px #0b1430aa, inset 0 0 0 5px #fff9ed, inset 0 0 0 6px #d7bd7799;
+}
+.sheet::before { content: ''; position: absolute; left: 6px; right: 6px; top: 6px; height: 7px; background: var(--dancheong); background-size: 46px 100%; opacity: .9; }
+.sheet .eyebrow { display: inline-block; margin-top: 6px; font: 600 12px 'Noto Sans KR', sans-serif; letter-spacing: .24em; color: #a37849; text-shadow: none; }
+.sheet h2 { font: 400 40px var(--serif); letter-spacing: 2px; color: #1d3159; text-shadow: 2px 2px 0 #f2d6ad; }
+.sheet .seal { position: absolute; top: 26px; right: 28px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 6px; rotate: 8deg; background: var(--vermilion); color: var(--hanji); font: 900 26px 'Noto Sans KR', sans-serif; box-shadow: inset 0 0 0 3px #b8352b, inset 0 0 0 5px #f6ecd6; }
+.sheet .hint { color: #7b7f8c; }
+.sheet .start, .sheet .ghost { font-family: var(--serif); font-weight: 400; border-radius: 3px; text-shadow: none; animation: none; }
+.sheet .start { border: 2px solid #d8bf78; color: #fff5dc; background: #243960; box-shadow: inset 0 0 0 3px #ffffff18, 0 7px 16px #20355b33; font-size: 19px; }
+.sheet .start:hover { color: #20345b; background: #e6cf91; box-shadow: 0 8px 20px #20355b36; }
+.sheet .ghost { border: 1px solid #8698ae; color: #344866; background: #fff8eb; font-size: 16px; }
+.sheet .ghost:hover { color: #fff7e4; border-color: #b28c4f; background: #7188a4; box-shadow: 0 5px 14px #2336572b; text-shadow: none; }
+.sheet .start:focus-visible, .sheet .ghost:focus-visible, .stepper button:focus-visible { outline: 3px solid #2c5a9c; outline-offset: 3px; }
+.settings { border-top: 1px solid #d8c99f; }
+.setting-row { color: #27395c; font-family: var(--serif); font-weight: 400; font-size: 15px; }
+.setting-row small { font-family: 'Noto Sans KR', sans-serif; color: #6f7588; }
+.setting-row input { accent-color: var(--vermilion); }
+.stepper button { border-radius: 3px; border: 1px solid #9e895b; color: #24375c; background: #fffaf0; }
+.stepper button:hover { border-color: #b28c4f; background: #ead8b4; box-shadow: none; }
+.stepper output { color: #24375c; font-weight: 700; }
+.result-card {
+  border-radius: 3px; background: #fffaf0d9; border: 1px solid #d3bd86; border-top: 4px solid var(--accent);
+  box-shadow: 0 6px 18px #24375c1a;
+}
+.tag { font-family: var(--serif); font-weight: 400; font-size: 15px; color: var(--accent); text-shadow: none; }
+.badge { border-radius: 3px; background: var(--vermilion); color: var(--hanji); box-shadow: none; font-family: var(--serif); font-weight: 400; font-size: 13px; }
+.rank b { font-family: var(--serif); color: var(--accent); -webkit-text-stroke: 0; filter: none; text-shadow: 3px 3px 0 #f2d6ad; }
+.rank span { color: #3b2a1e; text-shadow: none; font-size: 40px; }
+.score { color: #1d3159; }
+.result-card dl div { border-bottom-color: #d8c99f; }
+.result-card dt { color: #6f7588; }
+.result-card dd { color: #24375c; }
+
+/* 타격음 시험실: 한지 판, 패드는 게임과 같은 옻칠 북 */
+.lab-inner {
+  position: relative; border-radius: 3px; color: #24375c; background: linear-gradient(150deg, #fff9ecf7, #f1e6cff2);
+  border: 1px solid var(--gold); outline: 1px solid #c4a65f88; outline-offset: 5px;
+  box-shadow: 0 16px 42px #20355b30, inset 0 0 0 5px #fff9ed, inset 0 0 0 6px #d7bd7799;
+}
+.lab-inner::before { content: ''; position: absolute; left: 6px; right: 6px; top: 6px; height: 7px; background: var(--dancheong); background-size: 46px 100%; }
+.lab .eyebrow { color: #a37849; text-shadow: none; }
+.lab h2 { font-family: var(--serif); color: #1d3159; text-shadow: 2px 2px 0 #f2d6ad; }
+.lab-head p { color: #3a4866; }
+.lab-head p b { color: var(--vermilion); }
+.lab .ghost { font-family: var(--serif); font-weight: 400; border-radius: 3px; border: 1px solid #8698ae; color: #344866; background: #fff8eb; }
+.lab .ghost:hover { color: #fff7e4; border-color: #b28c4f; background: #7188a4; box-shadow: none; text-shadow: none; }
+.kind { --c: #b28c4f; border-radius: 3px; color: #24375c; background: #fffaf0; border: 1px solid color-mix(in srgb, var(--c) 60%, #fff); }
+.kind b { font-family: var(--serif); }
+.kind small, .preset small, .chip small, .lab-credit, .pad-card label { color: #6f7588; }
+.kind-great { --c: #2f7a86; } .kind-good { --c: #b4532a; } .kind-miss { --c: var(--vermilion); }
+.kind:hover { box-shadow: 0 5px 12px #24375c22; }
+.kind[aria-checked="true"] { background: color-mix(in srgb, var(--c) 16%, #fffaf0); border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+.kind[aria-checked="true"] b { text-shadow: none; color: var(--c); }
+.lab-music[aria-pressed="true"] { color: #fff5dc; background: #243960; border-color: #d8bf78; box-shadow: none; }
+.preset { border-radius: 3px; color: #24375c; background: #fffaf0; border: 1px solid #c9b77e; font-family: var(--serif); }
+.preset:hover { box-shadow: 0 5px 12px #24375c22; }
+.preset.on { background: #f5e8ce; border-color: #b58d4c; box-shadow: inset 0 0 0 1px #b58d4c; }
+.pad-card { border-radius: 4px; background: linear-gradient(#241b1c, #120d0e); border: 2px solid #d8b56aaa; box-shadow: inset 0 0 0 4px #120d0e, inset 0 0 0 5px #d8b56a55; }
+.pad-card label { color: #cfc2a6; }
+.pad {
+  border: 3px solid var(--c); color: #fffaf0;
+  background: radial-gradient(circle, #efe2c4 0 58%, #8a2f23 59% 100%); box-shadow: 0 0 0 2px #120d0e, 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.pad kbd { color: #fffaf0; background: #17120fcc; border-color: var(--c); box-shadow: none; text-shadow: none; }
+.pad span { font-family: var(--serif); color: #17120f; text-shadow: 0 0 6px #fff8e8; }
+.pad-card select { border-radius: 3px; border: 1px solid #d8b56a88; background: #1d1617; color: var(--hanji); }
+.lib-group h3 { font-family: var(--serif); color: #1d3159; text-shadow: none; }
+.lib-group h3 small { color: #6f7588; }
+.chip { border-radius: 3px; color: #24375c; background: #fffaf0; border: 1px solid #c9b77e; }
+.chip:hover { border-color: #b28c4f; box-shadow: 0 5px 12px #24375c22; }
+@keyframes chip-pop { 0% { transform: scale(.92); background: #e6cf91; } 100% { transform: scale(1); } }
