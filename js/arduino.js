@@ -104,8 +104,8 @@
 
   // ── 시험 화면 ──
   const LANES = [
-    { name: '청', color: '#2f8bff' }, { name: '적', color: '#ff3355' },
-    { name: '황', color: '#ffe14d' }, { name: '백', color: '#f4f0ff' },
+    { name: '청', color: '#3f7fcf' }, { name: '적', color: '#d2453b' },
+    { name: '황', color: '#e8b53f' }, { name: '백', color: '#efe4cc' },
   ];
   const DRUM_KEY = 'rhythmtown.arduinoDrum';
   const bukList = () => (RT.HITS || []).filter((h) => h.group === 'buk');

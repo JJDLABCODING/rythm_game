@@ -673,3 +673,20 @@ body:not(.playing) .footnote { color: #fff4df; text-shadow: 0 1px 5px #17264b; }
 .chip { border-radius: 3px; color: #24375c; background: #fffaf0; border: 1px solid #c9b77e; }
 .chip:hover { border-color: #b28c4f; box-shadow: 0 5px 12px #24375c22; }
 @keyframes chip-pop { 0% { transform: scale(.92); background: #e6cf91; } 100% { transform: scale(1); } }
+
+/* 아두이노 연결 시험: 시험실과 같은 한지 판, 패드·숫자·기록은 옻칠 판 */
+.ard-btn { border-radius: 3px; border: 2px solid #d8bf78; background: #243960; color: #fff5dc; font-family: var(--serif); font-weight: 400; box-shadow: none; }
+.ard-btn:hover:not(:disabled) { background: #e6cf91; color: #20345b; box-shadow: 0 5px 14px #2336572b; }
+.ard-btn.off { border: 1px solid #8698ae; background: #fff8eb; color: #344866; }
+.ard-baud, .ard-tools, .ard-help { color: #3a4866; }
+.ard-baud select, .ard-drum { border-radius: 3px; border: 1px solid #9e895b; background: #fffaf0; color: #24375c; }
+.ard-status.ok { color: #2d7a45; text-shadow: none; } .ard-status.wait { color: #9a6b12; } .ard-status.bad { color: var(--vermilion); }
+.ard-row-name { font-family: var(--serif); color: #1d3159; }
+.ard-pad, .ard-stats div { border-radius: 4px; background: linear-gradient(#241b1c, #120d0e); border: 2px solid #d8b56aaa; }
+.ard-pad { border-color: color-mix(in srgb, var(--c) 60%, #d8b56a); }
+.ard-lamp { color: #fffaf0; background: radial-gradient(circle, #3a2a24 0 60%, #120d0e 61%); }
+.ard-lamp small, .ard-stats span { color: #cfc2a6; }
+.ard-count, .ard-stats b { color: var(--hanji); }
+.ard-log { border-radius: 4px; background: #17120f; border: 1px solid #d8b56a66; color: #e6dcc6; }
+.ard-help p { color: #6f7588; }
+.ard-help code { background: #ead8b4; color: #3b2a1e; }
