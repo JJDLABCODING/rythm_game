@@ -1,6 +1,6 @@
 // 채보 검사: node tests/chart.test.js
 // tools/analyze_song.py 가 만든 js/songs/*.js 의 노트가 박자 격자 위에 있는지, 난이도별 밀도·간격·레인이 올바른지 확인한다.
-// 상은 실제 북으로 치는 채보(tools/drum_chart.py) 규칙도 본다: 동시치기 두 북까지, 16분음표는 이웃 북 굴림 셋까지.
+// 상은 실제 북으로 치는 채보(tools/drum_chart.py) 규칙도 본다: 16분음표 없음, 8분음표는 '덩-덕' 붙임만, 동시치기 두 북까지.
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -22,7 +22,7 @@ assert(songs.length > 0, '곡이 하나도 없음');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 for (const d of songs) assert(html.includes(`js/songs/${d.id}.js`), `${d.id}: index.html 에 스크립트가 없음`);
 
-const minGapSteps = { 하: 4, 중: 2, 상: 1 };
+const minGapSteps = { 하: 4, 중: 2, 상: 2 }; // 상은 북 채보라 16분음표가 없다
 const stats = {};
 for (const d of songs) {
   const beat = 60 / d.bpm;
@@ -56,21 +56,19 @@ for (const d of songs) {
     }
     // 상 = 북 채보 (tools/drum_chart.py): 사람이 양손으로 실제 북을 친다
     if (k === '상') {
-      const s16 = beat / 4;
-      const steps = (a, b) => Math.round((groups[b].t - groups[a].t) / s16);
+      const s8 = beat / 2;
+      const steps = (a, b) => Math.round((groups[b].t - groups[a].t) / s8); // 8분음표 몇 칸
       let run = 0;
       for (let i = 0; i < groups.length; i++) {
         const g = groups[i];
         assert(g.lanes.length <= 2, `${d.id} 상: 동시치기는 두 북까지 ${g.t}`);
         if (g.lanes.length === 2) {
-          assert(i === 0 || steps(i - 1, i) >= 2, `${d.id} 상: 동시치기 앞이 너무 붙음 ${g.t}`);
-          assert(i === groups.length - 1 || steps(i, i + 1) >= 2, `${d.id} 상: 동시치기 뒤가 너무 붙음 ${g.t}`);
+          assert(i === 0 || steps(i - 1, i) >= 2, `${d.id} 상: 동시치기 앞에 한 박 쉼이 없음 ${g.t}`);
+          assert(i === groups.length - 1 || steps(i, i + 1) >= 2, `${d.id} 상: 동시치기 뒤에 한 박 쉼이 없음 ${g.t}`);
         }
         if (i > 0 && steps(i - 1, i) === 1) {
           run++;
-          assert(run <= 2, `${d.id} 상: 16분음표가 넷 이상 이어짐 ${g.t}`);
-          assert(g.lanes.length === 1 && groups[i - 1].lanes.length === 1 && Math.abs(g.lanes[0] - groups[i - 1].lanes[0]) === 1,
-            `${d.id} 상: 16분음표 굴림은 이웃한 북 하나씩 ${g.t}`);
+          assert(run <= 2, `${d.id} 상: 8분음표가 셋 넘게 이어짐 ${g.t}`);
         } else {
           run = 0;
         }
@@ -81,7 +79,8 @@ for (const d of songs) {
     assert(lanes.every((c) => c >= notes.length * 0.15), `${d.id} ${k}: 레인이 치우침 ${lanes}`);
     counts[k] = notes.length;
   }
-  assert(counts['하'] < counts['중'] && counts['중'] < counts['상'], `${d.id}: 난이도별 노트 수 순서`);
+  // 상은 북 채보라 중(키보드 8분음표)보다 노트가 적을 수 있다 (2026-12-20 사용자 결정)
+  assert(counts['하'] < counts['중'] && counts['하'] < counts['상'], `${d.id}: 하가 가장 쉬워야 함`);
   assert(fs.existsSync(path.join(__dirname, '..', d.audio)), `${d.id}: 음원 파일 없음 ${d.audio}`);
   stats[d.title] = { notes: `${counts['하']}/${counts['중']}/${counts['상']}`, nps: +(counts['상'] / d.length).toFixed(2), bpm: d.bpm, sec: d.length };
 }

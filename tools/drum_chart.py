@@ -10,18 +10,22 @@ tools/remake_hard_charts.py 가 이미 만든 곡(js/songs/*.js)의 상 채보�
   가라앉을 때까지(최소 50ms, 실제 북은 더 길게) 같은 패드를 다시 세지 않는다.
 
 규칙 (음악에 맞춘 원래 상 노트에서 고른다 — 노트 시각은 원래 값 그대로)
-  1) 바탕은 8분음표: 양손을 번갈아 치는 빠르기 (130 BPM 에서 0.23초).
-  2) 16분음표 '덩-기-덕' 굴림: 마디의 둘째·넷째 박에서만 (마디마다 두 번까지).
-     박·16분·8분 세 노트를 이웃한 북으로 한 칸씩 옮겨 가며 양손 번갈아 치고, 앞뒤로는 8분음표 이상
-     쉰다. 16분음표 간격은 이 굴림 안에서만 나온다 (16분음표 넷 이상 연속 없음).
-  3) 동시치기는 두 북만(양손). 마디마다 한 번까지, 박 위에서만, 앞뒤로 8분음표 이상 쉰다.
-     원래 채보의 동시치기를 살리고, 없으면 두 마디마다 첫 박에 넣는다 (원래 노트가 있는 자리만).
+  2026-12-20 북으로 쳐 보니 8분음표 바탕·16분음표 굴림도 너무 어려워, 사용자 요청으로 50% 쉽게 고쳤다.
+  1) 바탕은 4분음표: 박마다 한 번 (130 BPM 에서 0.46초).
+  2) 8분음표는 '덩-덕' 붙임 하나만: PICKUP_EVERY 마디마다, 마디 끝(넷째 박 뒤 8분음표)에서
+     다음 마디 첫 박으로 넘어갈 때 (넷째 박·붙임·첫 박 = 양손 번갈아 세 번). 16분음표는 없다.
+  3) 동시치기는 두 북만(양손). CHORD_EVERY 마디마다 첫 박에서, 앞뒤로 한 박 이상 쉰다
+     (원래 노트가 있는 자리만).
   4) 바로 이어지는 노트 묶음은 같은 북을 다시 치지 않는다 (계단 순서 0→1→3→2 로 옮김).
+     한 북만 너무 많이 치게 되면(가장 적게 친 북보다 BALANCE 개 넘게 많으면) 가장 적게 친 북으로 옮긴다.
 """
 STAIR = (0, 1, 3, 2)
 # 양손 동시치기로 고를 두 북 (멀리 벌린 짝부터)
 CHORD_PAIRS = ((0, 2), (1, 3), (0, 3), (1, 2), (0, 1), (2, 3))
 BAR = 16  # 한 마디 = 16분음표 16칸
+PICKUP_EVERY = 2  # 몇 마디마다 '덩-덕' 8분음표 붙임을 둘까
+CHORD_EVERY = 4  # 몇 마디마다 첫 박에 두 북 동시치기를 둘까
+BALANCE = 4  # 북마다 친 수가 이만큼 넘게 벌어지면 덜 친 북으로 옮긴다
 
 
 def _groups(notes, s16, first_beat):
@@ -39,56 +43,35 @@ def drum_hard_chart(notes, bpm, first_beat):
     s16 = 60 / bpm / 4
     src = _groups(notes, s16, first_beat)
 
-    # 1·2) 노트 자리 고르기: kind = 'one'(한 북) · 'double2'·'roll3'(굴림의 둘째·셋째) · 'chord'
+    # 1·2) 노트 자리 고르기: kind = 'one'(한 북) · 'chord'(두 북)
     picked = []  # [pos, time, src_lanes, kind]
-    doubles_in_bar = {}
-    for k, (pos, time, lanes) in enumerate(src):
+    for pos, time, lanes in src:
         prev = picked[-1] if picked else None
         gap = pos - prev[0] if prev else 99
-        if pos % 2 == 0:
-            if gap >= 2:
-                picked.append([pos, time, lanes, 'one'])
-            elif gap == 1 and prev[3] == 'double2':
-                picked.append([pos, time, lanes, 'roll3'])
-            continue
-        # 16분음표 자리: 둘째·넷째 박 첫 노트 바로 뒤에서만 굴림을 시작한다
         bar = pos // BAR
-        if (gap == 1 and (prev[0] % 8) == 4 and prev[3] == 'one' and doubles_in_bar.get(bar, 0) < 2
-                and (len(picked) < 2 or prev[0] - picked[-2][0] >= 2)):
-            picked.append([pos, time, lanes, 'double2'])
-            doubles_in_bar[bar] = doubles_in_bar.get(bar, 0) + 1
+        if pos % 4 == 0 and gap >= 2:
+            picked.append([pos, time, lanes, 'one'])
+        elif (pos % BAR == 14 and gap >= 2 and bar % PICKUP_EVERY == PICKUP_EVERY - 1
+              and (bar + 1) % CHORD_EVERY != 0):
+            picked.append([pos, time, lanes, 'one'])  # 다음 마디 첫 박으로 넘어가는 '덩-덕'
 
-
-    # 3) 동시치기: 박 위, 마디마다 한 번, 앞뒤 8분음표 이상 비어 있을 때
-    chord_bars = set()
+    # 3) 동시치기: CHORD_EVERY 마디마다 첫 박, 앞뒤로 한 박 이상 비어 있을 때
     for k, g in enumerate(picked):
-        pos, _, lanes, kind = g
-        if kind != 'one' or pos % 4 != 0 or (pos // BAR) in chord_bars:
+        pos = g[0]
+        if pos % BAR != 0 or (pos // BAR) % CHORD_EVERY != 0:
             continue
         before = pos - picked[k - 1][0] if k > 0 else 99
         after = picked[k + 1][0] - pos if k + 1 < len(picked) else 99
-        if before < 2 or after < 2:
-            continue
-        bar = pos // BAR
-        if len(lanes) >= 2 or (pos % BAR == 0 and bar % 2 == 0):
+        if before >= 4 and after >= 4:
             g[3] = 'chord'
-            chord_bars.add(bar)
 
     # 4) 레인: 원래 레인(소리 높낮이)을 살리되, 이어지는 묶음과 겹치지 않게 옮긴다.
     out = []
     prev_lanes = set()
-    roll = []  # 지금 굴림의 레인들
+    used = [0, 0, 0, 0]
     for pos, time, lanes, kind in picked:
         want = lanes[0]
-        if kind == 'double2':
-            last = next(iter(prev_lanes))
-            near = [l for l in (last - 1, last + 1) if 0 <= l <= 3]
-            chosen = [want if want in near else near[0]]
-        elif kind == 'roll3':
-            step = roll[1] - roll[0]
-            nxt = roll[1] + step
-            chosen = [nxt if 0 <= nxt <= 3 else roll[1] - step]
-        elif kind == 'chord':
+        if kind == 'chord':
             pairs = [p for p in CHORD_PAIRS if not (set(p) & prev_lanes)]
             with_want = [p for p in pairs if want in p]
             chosen = list((with_want or pairs)[0])
@@ -97,10 +80,12 @@ def drum_hard_chart(notes, bpm, first_beat):
             if lane in prev_lanes:
                 order = [STAIR[(STAIR.index(lane) + s) % 4] for s in range(1, 5)]
                 lane = next(l for l in order if l not in prev_lanes)
+            if used[lane] > min(used) + BALANCE:
+                lane = min((l for l in range(4) if l not in prev_lanes), key=lambda l: (used[l], abs(l - want)))
             chosen = [lane]
-        roll = roll + chosen if kind in ('double2', 'roll3') else list(chosen)
         for lane in sorted(chosen):
             out.append([time, lane])
+            used[lane] += 1
         prev_lanes = set(chosen)
     return out
 
