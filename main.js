@@ -252,14 +252,16 @@ document.getElementById('pause-button').addEventListener('click', () => {
 });
 
 /* ----- 북(레인) 4개로 시작 화면 고르기: D 위 · F 아래 · J 다음 · K 선택 ----- */
-// 줄: 곡 → 인원 → 난이도 → 북 4개 → 시작 버튼. 처음에는 시작 버튼에 있어 K 한 번이면 바로 시작한다.
+// 줄: 곡 → 인원 → 난이도 → (북 4개, 칸이 보일 때만) → 시작 버튼. 처음에는 시작 버튼에 있어 K 한 번이면 바로 시작한다.
 function navRows() {
   const rows = [
     { el: document.getElementById('song-options').closest('fieldset'), name: '곡', radio: 'song' },
     { el: document.querySelector('.options.players').closest('fieldset'), name: '인원', radio: 'players' },
     { el: document.querySelector('.options.levels').closest('fieldset'), name: '난이도', radio: 'difficulty' },
   ];
-  document.querySelectorAll('#drum-pick .dp-row').forEach((el, lane) => rows.push({ el, name: `${LANE_NAMES[lane]} 북`, lane }));
+  if (!document.getElementById('drum-pick-set').hidden) { // 북 고르기 칸이 보일 때만 그 줄도 고른다
+    document.querySelectorAll('#drum-pick .dp-row').forEach((el, lane) => rows.push({ el, name: `${LANE_NAMES[lane]} 북`, lane }));
+  }
   rows.push({ el: document.getElementById('start'), name: '시작', start: true });
   return rows;
 }
