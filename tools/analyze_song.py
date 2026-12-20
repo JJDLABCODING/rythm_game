@@ -18,6 +18,7 @@
      8분음표 격자로 몇 ms 단위까지 다시 맞춘다. (각 구간은 일정한 템포라고 가정한다)
   3) 16분음표 격자마다 세기를 모아, 난이도별 목표 밀도에 맞게 센 소리부터 노트로 고른다.
      하=박마다, 중=8분음표, 상=16분음표·동시치기. 노트 사이 최소 간격을 지킨다.
+     상은 이어서 사람이 실제 북을 두 손으로 치는 '북 채보'로 고친다(tools/drum_chart.py).
   4) 저음은 왼쪽, 고음은 오른쪽 레인에 두되 같은 레인이 너무 이어지지 않게 섞는다.
 """
 import argparse
@@ -28,6 +29,9 @@ import sys
 import wave
 
 import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from drum_chart import drum_hard_chart_by_tempo  # noqa: E402
 
 HOP = 512
 WIN = 2048
@@ -294,6 +298,8 @@ def main():
                 other = 3 - lane if 3 - lane != lane else (lane + 2) % 4
                 notes.append([round(float(t_steps[i]), 4), other])
         avoid_adjacent_lane_repeats(notes)
+        if name == '상':
+            notes = drum_hard_chart_by_tempo(notes, tempo)
         charts[name] = notes
         print(f'{name}: 노트 {len(notes)}개, 초당 {len(notes) / play_len:.2f}개, 레인 {[sum(1 for n in notes if n[1] == l) for l in range(4)]}')
 

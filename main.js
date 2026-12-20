@@ -1,7 +1,7 @@
 const descriptions = {
   하: '첫 박자부터 천천히. 리듬과 친해지는 시간.',
   중: '조금 더 빠르게. 비트에 몸을 맡겨 봐.',
-  상: '쉴 틈 없이 쏟아지는 비트. 한계에 도전해 봐.',
+  상: '범 내려온 밤. 양손으로 북을 번갈아 치고, 덩-기-덕 굴림과 두 북 동시치기까지!',
 };
 const SONG_KEY = 'rhythmtown.song';
 const RECORD_KEY = 'rhythmtown.records';

@@ -216,8 +216,14 @@
       this.auto = /[?&]auto=1/.test(root.location.search); // 시연용 자동 연주
 
       // 배경 먹 산수화(붉은 해가 있는 그림): 다 불러오면 배경을 다시 그린다.
+      // 상은 '범 내려온 밤': 같은 산수화를 핏빛 밤하늘의 먹 산으로 쓰고, 금빛 범(호랑이 얼굴 그림)을 띄운다.
+      this.hard = difficulty === '상';
+      const art = this.hard ? [SANSU, TIGER] : [SANSU];
       if (!SANSU.src) SANSU.src = 'img/art/sansu.jpg';
-      if (!SANSU.complete) SANSU.addEventListener('load', () => { if (this.state !== 'idle' && this.W) this.bg = this.paintBackground(this.W, this.H, this.dpr); }, { once: true });
+      if (this.hard && !TIGER.src) TIGER.src = 'img/art/tiger-face.jpg';
+      for (const img of art) {
+        if (!img.complete) img.addEventListener('load', () => { if (this.state !== 'idle' && this.W) this.paintLayers(); }, { once: true });
+      }
       // 한글 웹글꼴은 글자 묶음별로 나눠 받으므로, 캔버스에 쓸 글자를 미리 불러 둔다.
       if (document.fonts && document.fonts.load) {
         const words = '얼쑤!좋다잘한다어이쿠빠름느림삑준비하나둘셋넷연속얼씨구좋구나지화자명창이로다절씨구樂휴쉼난이도PLAYER0123456789';
@@ -572,18 +578,48 @@
         this.fields.push({ x, w: fw, laneW: fw / 4 });
       }
       this.dpr = dpr;
-      this.bg = this.paintBackground(W, H, dpr);
+      this.paintLayers();
+    }
+
+    // 창 크기가 바뀌거나 그림을 다 불러오면 바뀌지 않는 배경 층을 다시 그린다.
+    paintLayers() {
+      const { W, H, dpr } = this;
+      this.horizon = H * 0.8;
+      this.art = artLayout(W, this.horizon);
+      if (this.hard) {
+        this.bg = this.paintNightSky(W, H, dpr);
+        this.front = this.paintChrome(layer(W, H, dpr), W, H);
+      } else {
+        this.bg = this.paintBackground(W, H, dpr);
+        this.front = null;
+      }
+    }
+
+    // 바깥 금박 이중 테두리(로비와 같은 틀), 머리띠 아래 단청 띠, 청사초롱 (판 뒤에 숨는 자리는 건너뛴다)
+    paintChrome(c, W, H) {
+      const g = c.getContext('2d');
+      g.strokeStyle = '#c4a65f';
+      g.lineWidth = 1;
+      g.strokeRect(10.5, 64.5, W - 21, H - 75);
+      g.strokeStyle = '#c4a65f66';
+      g.strokeRect(15.5, 69.5, W - 31, H - 85);
+      drawDancheong(g, 0, 52, W, 8);
+      const used = this.fields || [];
+      const lr = Math.max(15, Math.min(24, W * 0.016));
+      for (const fx of [0.05, 0.13, 0.21, 0.79, 0.87, 0.95]) {
+        const x = W * fx;
+        if (used.some((f) => x > f.x - 40 && x < f.x + f.w + 40)) continue;
+        drawChosaLantern(g, x, 60, 96 + Math.sin(fx * 9) * 14, lr);
+      }
+      return c;
     }
 
     // 전통 배경: 일월오봉도처럼 한지 위 먹 산수화, 붉은 해와 흰 달, 청사초롱 (창 크기가 바뀔 때만 다시 그린다)
     // 맨 아래 물결은 장단에 맞춰 출렁이므로 매 프레임 drawFloor 에서 그린다.
     paintBackground(W, H, dpr) {
-      const c = document.createElement('canvas');
-      c.width = Math.round(W * dpr);
-      c.height = Math.round(H * dpr);
+      const c = layer(W, H, dpr);
       const g = c.getContext('2d');
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const horizon = (this.horizon = H * 0.8);
+      const horizon = this.horizon;
       // 한지 바탕
       const paper = g.createLinearGradient(0, 0, 0, H);
       paper.addColorStop(0, '#f7efdf');
@@ -609,13 +645,8 @@
       }
       g.globalAlpha = 1;
       // 먹 산수화 (그림 안에 붉은 해가 있다). 그림 바탕이 한지색이라 multiply 로 겹친다.
-      if (SANSU.complete && SANSU.naturalWidth) {
-        const k = Math.max(W / SANSU.naturalWidth, (horizon * 0.95) / SANSU.naturalHeight);
-        const iw = SANSU.naturalWidth * k;
-        const ih = SANSU.naturalHeight * k;
-        // 그림 위쪽 붉은 해가 머리띠에 가리지 않도록 내리고, 산자락은 물결 뒤로 숨긴다.
-        const iy = Math.max(horizon + ih * 0.04 - ih, 40);
-        const ix = (W - iw) / 2;
+      if (this.art) {
+        const { ix, iy, iw, ih } = this.art;
         g.save();
         g.globalCompositeOperation = 'multiply';
         g.globalAlpha = 0.92;
@@ -645,32 +676,210 @@
           g.fill();
         }
       }
-      // 바깥 금박 이중 테두리 (로비와 같은 틀)
-      g.strokeStyle = '#c4a65f';
-      g.lineWidth = 1;
-      g.strokeRect(10.5, 64.5, W - 21, H - 75);
-      g.strokeStyle = '#c4a65f66';
-      g.strokeRect(15.5, 69.5, W - 31, H - 85);
-      // 머리띠 아래 단청 띠
-      drawDancheong(g, 0, 52, W, 8);
-      // 청사초롱 (판 뒤에 숨는 자리는 건너뛴다)
-      const used = this.fields || [];
-      const lr = Math.max(15, Math.min(24, W * 0.016));
-      for (const fx of [0.05, 0.13, 0.21, 0.79, 0.87, 0.95]) {
-        const x = W * fx;
-        if (used.some((f) => x > f.x - 40 && x < f.x + f.w + 40)) continue;
-        drawChosaLantern(g, x, 60, 96 + Math.sin(fx * 9) * 14, lr);
+      return this.paintChrome(c, W, H);
+    }
+
+    // 상 '범 내려온 밤': 핏빛으로 물든 밤하늘과 별 (창 크기가 바뀔 때만 다시 그린다)
+    paintNightSky(W, H, dpr) {
+      const c = layer(W, H, dpr);
+      const g = c.getContext('2d');
+      const hz = this.horizon;
+      const sky = g.createLinearGradient(0, 0, 0, hz);
+      sky.addColorStop(0, '#040309');
+      sky.addColorStop(0.45, '#12070f');
+      sky.addColorStop(0.8, '#3d0c12');
+      sky.addColorStop(1, '#7a1d12');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, hz);
+      g.fillStyle = '#0a0710';
+      g.fillRect(0, hz, W, H - hz);
+      let seed = 23;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      g.fillStyle = '#fff3d6';
+      for (let i = 0; i < 140; i++) {
+        g.globalAlpha = 0.15 + rnd() * 0.6;
+        const s = rnd() < 0.12 ? 1.8 : 1;
+        g.fillRect(rnd() * W, 60 + rnd() * hz * 0.55, s, s);
+      }
+      // 핏빛 띠구름
+      g.globalAlpha = 1;
+      for (let i = 0; i < 7; i++) {
+        const y = hz * (0.42 + rnd() * 0.45);
+        const cw = W * (0.25 + rnd() * 0.4);
+        const cx = rnd() * W;
+        const cloud = g.createRadialGradient(cx, y, 0, cx, y, cw / 2);
+        cloud.addColorStop(0, '#9b2a1c33');
+        cloud.addColorStop(1, '#9b2a1c00');
+        g.save();
+        g.translate(cx, y);
+        g.scale(1, 0.12);
+        g.translate(-cx, -y);
+        g.fillStyle = cloud;
+        g.fillRect(cx - cw / 2, y - cw / 2, cw, cw);
+        g.restore();
       }
       return c;
     }
 
-    // 지평선 아래 민화 물결: 줄마다 장단에 맞춰 좌우로 번갈아 출렁인다
+    // 상: 붉은 보름달·돌아가는 팔괘 고리·금빛 범·먹 산·박마다 퍼지는 금빛 고리·불티와 화염 (매 프레임)
+    drawNight(g, now, wall) {
+      const W = this.W;
+      const H = this.H;
+      const pulse = this.pulse || 0;
+      const calm = this.reducedMotion;
+      const beat = this.song.beat;
+      const sinceFirst = now - (this.song.firstBeat || 0);
+      const beatNo = Math.floor(sinceFirst / beat);
+      const phase = this.song.beatPhase(now);
+      const heat = Math.min(1, Math.max(0, ...this.players.map((pl) => pl.combo)) / 60); // 연속이 쌓일수록 불길이 세진다
+      g.drawImage(this.bg, 0, 0, W, H);
+
+      // 달: 산수화의 붉은 해 자리(그림 x 75%, y 23%)에 띄워 먹 산 뒤로 숨긴다
+      const a = this.art;
+      const mx = a ? a.ix + a.iw * 0.75 : W * 0.75;
+      const my = a ? a.iy + a.ih * 0.234 : H * 0.28;
+      const mr = a ? a.ih * 0.115 : Math.min(W, H) * 0.08;
+      g.save();
+      const halo = g.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * (4.2 + pulse));
+      halo.addColorStop(0, hexA('#ff7a3d', 0.45 + pulse * 0.3));
+      halo.addColorStop(0.35, hexA('#c2311f', 0.18 + pulse * 0.12));
+      halo.addColorStop(1, '#c2311f00');
+      g.fillStyle = halo;
+      g.fillRect(mx - mr * 5.5, my - mr * 5.5, mr * 11, mr * 11);
+      const moon = g.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+      moon.addColorStop(0, '#ffe7b0');
+      moon.addColorStop(0.55, '#f0a04a');
+      moon.addColorStop(1, '#b8341f');
+      g.fillStyle = moon;
+      g.beginPath();
+      g.arc(mx, my, mr * (1 + pulse * 0.03), 0, Math.PI * 2);
+      g.fill();
+      // 달 안의 삼태극은 거꾸로, 팔괘 고리는 박마다 한 칸씩 '탁' 돌아간다
+      const tick = calm ? 0 : (Math.max(0, beatNo) + (sinceFirst >= 0 ? 1 - Math.pow(1 - Math.min(1, phase * 5), 3) : 0)) * (Math.PI / 16);
+      g.translate(mx, my);
+      g.save();
+      g.rotate(-tick * 0.5);
+      g.globalAlpha = 0.22;
+      drawSamtaegeuk(g, 0, 0, mr * 0.72);
+      g.restore();
+      g.rotate(tick);
+      g.globalAlpha = 0.55 + pulse * 0.4;
+      g.globalCompositeOperation = 'lighter';
+      const ring = ringSprite(Math.round(mr * 2.35));
+      g.drawImage(ring, -ring.R, -ring.R, ring.R * 2, ring.R * 2);
+      g.restore();
+
+      // 금빛 범: 달 맞은편 하늘에서 내려다본다. 박마다 눈이 붉게 번뜩인다.
+      const tiger = tigerSprite(a ? a.ih * 0.66 : H * 0.5);
+      if (tiger) {
+        const tw = tiger.cw;
+        const th = tiger.ch;
+        const tx = W - mx - tw / 2;
+        const ty = my - th * 0.42;
+        g.save();
+        g.globalCompositeOperation = 'screen';
+        g.globalAlpha = 0.42 + pulse * 0.35 + heat * 0.2;
+        g.drawImage(tiger, tx, ty, tw, th);
+        g.globalCompositeOperation = 'lighter';
+        for (const ex of [0.355, 0.645]) {
+          const er = tw * (0.05 + pulse * 0.03);
+          const eye = g.createRadialGradient(tx + tw * ex, ty + th * 0.49, 0, tx + tw * ex, ty + th * 0.49, er);
+          eye.addColorStop(0, hexA('#ffd36b', 0.5 + pulse * 0.5));
+          eye.addColorStop(0.4, hexA('#ff3a1f', 0.35 + pulse * 0.5));
+          eye.addColorStop(1, '#ff3a1f00');
+          g.globalAlpha = 1;
+          g.fillStyle = eye;
+          g.fillRect(tx + tw * ex - er, ty + th * 0.49 - er, er * 2, er * 2);
+        }
+        g.restore();
+      }
+
+      // 먹 산: 한지색 바탕은 그대로 두고 먹만 짙게 (multiply) — 달과 범이 산 뒤로 숨는다
+      if (a) {
+        g.save();
+        g.globalCompositeOperation = 'multiply';
+        g.drawImage(SANSU, a.ix, a.iy, a.iw, a.ih);
+        g.restore();
+      }
+
+      // 마디 첫 박마다 달에서 금빛 고리가 퍼진다
+      if (!calm && beatNo >= 0) {
+        for (let back = 0; back < 2; back++) {
+          const bn = beatNo - back;
+          if (bn < 0 || bn % 4 !== 0) continue;
+          const age = (sinceFirst - bn * beat) / (beat * 2.5);
+          if (age > 1) continue;
+          g.save();
+          g.globalCompositeOperation = 'lighter';
+          g.strokeStyle = hexA('#f3c46a', (1 - age) * 0.7);
+          g.lineWidth = 3 * (1 - age) + 0.5;
+          g.beginPath();
+          g.arc(mx, my, mr * (1.2 + age * 7), 0, Math.PI * 2);
+          g.stroke();
+          g.restore();
+        }
+      }
+
+      this.drawFloor(g, Math.max(0, now), pulse);
+      this.drawFire(g, now, pulse, heat);
+      g.drawImage(this.front, 0, 0, W, H);
+    }
+
+    // 불티(위로 날리는 불씨)와 물결 위 화염문 불꽃. 상태 없이 시각으로 위치를 계산한다.
+    drawFire(g, now, pulse, heat) {
+      const W = this.W;
+      const H = this.H;
+      const hz = this.horizon;
+      const t = this.reducedMotion ? 0 : performance.now() / 1000;
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      // 화염문: 물결 위로 넘실대는 불꽃 혀
+      const n = Math.ceil(W / 46);
+      for (let k = 0; k <= n; k++) {
+        const x = (k / n) * W;
+        const flick = 0.6 + 0.4 * Math.sin(t * 6.3 + k * 1.7) * Math.sin(t * 3.1 + k * 0.9);
+        const h = H * (0.035 + 0.05 * heat) * flick * (1 + pulse * 0.8);
+        const w = 26 + 10 * Math.sin(k * 2.3);
+        const lean = Math.sin(t * 2 + k) * w * 0.35;
+        const grad = g.createLinearGradient(0, hz + 6, 0, hz - h);
+        grad.addColorStop(0, hexA('#c2311f', 0.55));
+        grad.addColorStop(0.6, hexA('#f08a2c', 0.35));
+        grad.addColorStop(1, '#ffd36b00');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(x - w / 2, hz + 8);
+        g.quadraticCurveTo(x - w * 0.45 + lean * 0.3, hz - h * 0.45, x + lean, hz - h);
+        g.quadraticCurveTo(x + w * 0.45 + lean * 0.3, hz - h * 0.45, x + w / 2, hz + 8);
+        g.fill();
+      }
+      // 불티
+      const count = 36 + Math.round(heat * 60);
+      for (let i = 0; i < count; i++) {
+        const r1 = fract(Math.sin(i * 12.9898) * 43758.5453);
+        const r2 = fract(Math.sin(i * 78.233) * 12345.678);
+        const speed = 40 + r2 * 90;
+        const rise = (t * speed + r1 * H) % (hz * 0.95);
+        const y = hz + 10 - rise;
+        const x = r1 * W + Math.sin(t * (0.8 + r2) + i) * 24;
+        const life = 1 - rise / (hz * 0.95);
+        const s = 1 + r2 * 2.2;
+        g.fillStyle = hexA(r2 > 0.6 ? '#ffd36b' : '#ff7a3d', life * (0.55 + pulse * 0.35));
+        g.beginPath();
+        g.arc(x, y, s, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
+    }
+
+    // 지평선 아래 민화 물결: 줄마다 장단에 맞춰 좌우로 번갈아 출렁인다 (상은 금빛 물마루의 밤바다)
     drawFloor(g, now, pulse) {
       const W = this.W;
       const H = this.H;
       const hz = this.horizon;
       const rows = 5;
-      const fills = ['#d9e4e1', '#b9ced2', '#95b2c1', '#6f92ad', '#4c6f93'];
+      const night = this.hard;
+      const fills = night ? ['#2a1420', '#22101c', '#1b0d18', '#150a13', '#0f070e'] : ['#d9e4e1', '#b9ced2', '#95b2c1', '#6f92ad', '#4c6f93'];
+      const crest = night ? '#d8a24a' : '#fbf5e6';
       const phase = this.song.beatPhase(now);
       const swing = this.reducedMotion ? 0 : Math.sin(phase * Math.PI * 2);
       g.save();
@@ -686,11 +895,11 @@
         g.closePath();
         g.fillStyle = fills[k];
         g.fill();
-        g.strokeStyle = '#fbf5e6';
-        g.lineWidth = 2;
+        g.strokeStyle = crest;
+        g.lineWidth = night ? 1.5 : 2;
         g.stroke();
         // 물결 안쪽의 가는 흰 선
-        g.strokeStyle = '#fbf5e699';
+        g.strokeStyle = crest + '99';
         g.lineWidth = 1;
         g.beginPath();
         for (let x = off; x < W + r * 2; x += r * 2) {
@@ -737,11 +946,15 @@
       const W = this.W;
       const H = this.H;
       g.clearRect(0, 0, W, H);
-      g.drawImage(this.bg, 0, 0, W, H);
       // 박자 빛: 박이 떨어질 때 1 → 금방 0 으로 줄어든다
       const beatPhase = this.song.beatPhase(now);
       this.pulse = now >= (this.song.firstBeat || 0) - 0.05 && this.state === 'playing' && !this.reducedMotion ? Math.exp(-beatPhase * 7) : 0;
-      this.drawFloor(g, Math.max(0, now), this.pulse);
+      if (this.hard) {
+        this.drawNight(g, now, wall);
+      } else {
+        g.drawImage(this.bg, 0, 0, W, H);
+        this.drawFloor(g, Math.max(0, now), this.pulse);
+      }
       this.drawTopBar(g, now);
       this.players.forEach((pl, i) => {
         // 타격감: 얼쑤면 판이 아래로 '쿵' 눌리고, 삑사리면 좌우로 흔들린다.
@@ -765,7 +978,7 @@
       const W = this.W;
       const sec = this.song.sectionAt(Math.max(0, now));
       // 남청 머리띠와 금박 선
-      g.fillStyle = NAVY;
+      g.fillStyle = this.hard ? '#0c0910' : NAVY;
       g.fillRect(0, 0, W, 52);
       g.fillStyle = GOLD;
       g.fillRect(0, 47, W, 1);
@@ -782,10 +995,14 @@
       g.textAlign = 'center';
       g.font = `400 14px ${SERIF}`;
       const bx = W - 104;
-      g.strokeStyle = GOLD;
+      if (this.hard) {
+        g.fillStyle = VERMILION;
+        g.fillRect(bx - 34, 13, 68, 25);
+      }
+      g.strokeStyle = this.hard ? '#f6ecd6' : GOLD;
       g.lineWidth = 1;
-      g.strokeRect(bx - 34, 13.5, 68, 24);
-      g.fillStyle = '#e8c879';
+      g.strokeRect(bx - 34 + (this.hard ? 3 : 0), 13.5 + (this.hard ? 3 : 0), 68 - (this.hard ? 6 : 0), 24 - (this.hard ? 6 : 0));
+      g.fillStyle = this.hard ? '#f6ecd6' : '#e8c879';
       g.fillText(`난이도 ${this.difficulty}`, bx, 26);
       // 진행 막대: 금실
       const p = Math.max(0, Math.min(1, now / this.endTime));
@@ -824,7 +1041,18 @@
       g.restore();
       g.lineWidth = 2;
       g.strokeStyle = hexA('#d8b56a', 0.7 + pulse * 0.3);
-      g.stroke();
+      if (this.hard) {
+        // 상: 연속이 쌓일수록 판 테두리가 불빛으로 달아오른다
+        const heat = Math.min(1, pl.combo / 60);
+        g.save();
+        g.shadowColor = '#ff5a1f';
+        g.shadowBlur = 10 + pulse * 14 + heat * 16;
+        g.strokeStyle = hexA(mix('#d8b56a', '#ff6a2a', 0.35 + heat * 0.5), 0.8 + pulse * 0.2);
+        g.stroke();
+        g.restore();
+      } else {
+        g.stroke();
+      }
       g.lineWidth = 1;
       g.strokeStyle = hexA('#d8b56a', 0.3);
       roundRect(g, x + 5, top + 5, w - 10, fh - 10, 5);
@@ -1149,6 +1377,94 @@
 
   /* ---------- 그리기 도구 ---------- */
   const SANSU = new Image(); // 배경 먹 산수화 (Game 이 처음 만들어질 때 불러온다)
+  const TIGER = new Image(); // 상 배경의 범 얼굴 먹 그림
+
+  function layer(W, H, dpr) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    return c;
+  }
+
+  // 산수화 자리: 위쪽 붉은 해가 머리띠에 가리지 않도록 내리고, 산자락은 물결 뒤로 숨긴다.
+  function artLayout(W, horizon) {
+    if (!SANSU.complete || !SANSU.naturalWidth) return null;
+    const k = Math.max(W / SANSU.naturalWidth, (horizon * 0.95) / SANSU.naturalHeight);
+    const iw = SANSU.naturalWidth * k;
+    const ih = SANSU.naturalHeight * k;
+    return { ix: (W - iw) / 2, iy: Math.max(horizon + ih * 0.04 - ih, 40), iw, ih };
+  }
+
+  function fract(v) {
+    return v - Math.floor(v);
+  }
+
+  // 팔괘 고리: 금빛 두 겹 원 사이에 건·태·리·진·손·감·간·곤 여덟 괘와 눈금
+  function ringSprite(R) {
+    const pad = 4;
+    const c = cached(`ring|${R}`, (R + pad) * 2, (R + pad) * 2, (g) => {
+      g.translate(R + pad, R + pad);
+      g.strokeStyle = '#e8c56f';
+      g.fillStyle = '#e8c56f';
+      g.lineWidth = 2;
+      for (const r of [R, R * 0.74]) {
+        g.beginPath();
+        g.arc(0, 0, r, 0, Math.PI * 2);
+        g.stroke();
+      }
+      g.lineWidth = 1;
+      g.beginPath();
+      g.arc(0, 0, R * 0.95, 0, Math.PI * 2);
+      g.stroke();
+      for (let i = 0; i < 64; i++) {
+        const a = (i / 64) * Math.PI * 2;
+        const l = i % 8 === 0 ? 0.06 : 0.03;
+        g.beginPath();
+        g.moveTo(Math.cos(a) * R * 0.95, Math.sin(a) * R * 0.95);
+        g.lineTo(Math.cos(a) * R * (0.95 - l), Math.sin(a) * R * (0.95 - l));
+        g.stroke();
+      }
+      const bw = R * 0.16;
+      const bh = R * 0.025;
+      for (let i = 0; i < 8; i++) {
+        g.save();
+        g.rotate((i / 8) * Math.PI * 2 + Math.PI / 8);
+        g.translate(0, -R * 0.83);
+        for (let line = 0; line < 3; line++) {
+          const y = (line - 1) * bh * 2.2;
+          if ((7 - i) & (1 << line)) {
+            g.fillRect(-bw / 2, y - bh / 2, bw, bh);
+          } else {
+            g.fillRect(-bw / 2, y - bh / 2, bw * 0.42, bh);
+            g.fillRect(bw * 0.08, y - bh / 2, bw * 0.42, bh);
+          }
+        }
+        g.restore();
+      }
+    });
+    c.R = R + pad;
+    return c;
+  }
+
+  // 범 얼굴 먹 그림을 뒤집어(먹 → 빛) 금빛으로 물들인다. 검은 바탕은 screen 으로 겹치면 사라진다.
+  const canFilter = typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype;
+  function tigerSprite(h) {
+    if (!canFilter || !TIGER.complete || !TIGER.naturalWidth) return null;
+    const ch = Math.round(h);
+    const cw = Math.round((h * TIGER.naturalWidth) / TIGER.naturalHeight);
+    const c = cached(`tiger|${ch}`, cw, ch, (g) => {
+      g.filter = 'invert(1) contrast(1.4)';
+      g.drawImage(TIGER, 0, 0, cw, ch);
+      g.filter = 'none';
+      g.globalCompositeOperation = 'multiply';
+      g.fillStyle = '#f6c46a';
+      g.fillRect(0, 0, cw, ch);
+    });
+    c.cw = cw;
+    c.ch = ch;
+    return c;
+  }
 
   function roundRect(g, x, y, w, h, r) {
     g.beginPath();
