@@ -58,50 +58,6 @@ function keyGuideHtml(players) {
   return `<span><b>조작</b>${keys(RT.keyLabels[1][0])}<small>또는 방향키 · 화면 터치</small></span>${ard}`;
 }
 
-/* ----- 키마다 북 고르기: 레인별 타격음(RT.settings.hitKit)의 주 소리를 바꾼다 ----- */
-const LANE_NAMES = ['청', '적', '황', '백'];
-
-function laneKeys(players, lane) {
-  return players === 2
-    ? [RT.keyLabels[2][0][lane], RT.keyLabels[2][1][lane]]
-    : [RT.keyLabels[1][0][lane]];
-}
-
-function drumOptions(selected) {
-  return RT.HIT_GROUPS.map((g) => `<optgroup label="${escapeHtml(g.name)}">${
-    RT.HITS.filter((h) => h.group === g.id)
-      .map((h) => `<option value="${h.id}"${h.id === selected ? ' selected' : ''}>${escapeHtml(h.name)} — ${escapeHtml(h.note)}</option>`)
-      .join('')
-  }</optgroup>`).join('');
-}
-
-function renderDrumPick() {
-  const players = Number(document.querySelector('input[name="players"]:checked').value);
-  const kit = RT.settings.hitKit;
-  document.getElementById('drum-pick').innerHTML = kit.map((ids, lane) => {
-    const layer = ids[1] && RT.HIT_BY_ID[ids[1]];
-    return `<div class="dp-row" style="--c:${RT.laneColors[lane]}">
-      <span class="dp-key" data-lane="${lane}">${laneKeys(players, lane).map((k) => `<kbd>${escapeHtml(k)}</kbd>`).join('')}<i>${LANE_NAMES[lane]}</i></span>
-      <select data-lane="${lane}" aria-label="${LANE_NAMES[lane]} 레인(${laneKeys(players, lane).join('·')} 키) 소리">${drumOptions(ids[0])}</select>
-      <button type="button" class="dp-play" data-lane="${lane}" aria-label="${LANE_NAMES[lane]} 레인 소리 들어 보기">▶</button>
-      ${layer ? `<small class="dp-layer">+ ${escapeHtml(layer.name)} 겹침</small>` : ''}
-    </div>`;
-  }).join('');
-}
-
-// 레인의 소리를 그대로(겹칠 소리까지) 들려준다
-function playLane(lane) {
-  RT.audio.ensure();
-  RT.settings.hitKit[lane].forEach((id, i) => RT.audio.playHit(id, i ? 0.8 : 1));
-}
-
-function updateDrumKeys(players) {
-  document.querySelectorAll('#drum-pick .dp-key').forEach((el) => {
-    const lane = Number(el.dataset.lane);
-    el.innerHTML = laneKeys(players, lane).map((k) => `<kbd>${escapeHtml(k)}</kbd>`).join('') + `<i>${LANE_NAMES[lane]}</i>`;
-  });
-}
-
 function updateSelection() {
   const { songId, players, difficulty } = getSelection();
   const song = RT.getSong(songId);
@@ -122,7 +78,6 @@ function updateSelection() {
   const count = song.noteCounts ? song.noteCounts[difficulty] : null;
   document.getElementById('level-description').textContent = descriptions[difficulty] + (count ? ` (노트 ${count}개)` : '');
   document.getElementById('key-guide').innerHTML = keyGuideHtml(players);
-  updateDrumKeys(players);
   document.getElementById('drum-nav-hint').innerHTML = `${RT.drumNavHint(1)} <small>${navRowName()}</small>`;
   if (song.audio) RT.audio.prefetch(song.audio).catch(() => {});
   try { localStorage.setItem(SONG_KEY, song.id); } catch (_) { /* 저장소 없음 */ }
@@ -219,30 +174,8 @@ document.querySelectorAll('input[name="players"], input[name="difficulty"]').for
   input.addEventListener('change', updateSelection);
 });
 document.getElementById('start').addEventListener('click', startGame);
-renderDrumPick();
-const drumPick = document.getElementById('drum-pick');
-drumPick.addEventListener('change', (e) => {
-  const sel = e.target.closest('select[data-lane]');
-  if (!sel) return;
-  const lane = Number(sel.dataset.lane);
-  RT.settings.hitKit[lane] = [sel.value]; // 여기서 고르면 그 소리 하나만 낸다(겹칠 소리는 '타격음 고르기'에서)
-  RT.settings.hitKit = RT.cleanHitKit(RT.settings.hitKit);
-  RT.saveSettings();
-  RT.audio.loadHits([sel.value]);
-  const row = sel.closest('.dp-row');
-  const layer = row.querySelector('.dp-layer');
-  if (layer) layer.remove();
-  playLane(lane);
-});
-drumPick.addEventListener('click', (e) => {
-  const btn = e.target.closest('.dp-play');
-  if (btn) playLane(Number(btn.dataset.lane));
-});
 const soundLab = new RT.SoundLab();
 document.getElementById('open-lab').addEventListener('click', () => soundLab.open());
-// 타격음 시험실에서 바꾼 소리를 시작 화면의 북 고르기에도 반영한다
-const closeSoundLab = soundLab.close.bind(soundLab);
-soundLab.close = () => { closeSoundLab(); renderDrumPick(); };
 // 아두이노를 연결·해제하면 조작 안내를 바꾼다
 if (RT.arduino) RT.arduino.on((ev) => { if (ev.type === 'ready' || ev.type === 'closed' || ev.type === 'status') updateSelection(); });
 const arduinoLab = new RT.ArduinoLab();
@@ -252,16 +185,13 @@ document.getElementById('pause-button').addEventListener('click', () => {
 });
 
 /* ----- 북(레인) 4개로 시작 화면 고르기: D 위 · F 아래 · J 다음 · K 선택 ----- */
-// 줄: 곡 → 인원 → 난이도 → (북 4개, 칸이 보일 때만) → 시작 버튼. 처음에는 시작 버튼에 있어 K 한 번이면 바로 시작한다.
+// 줄: 곡 → 인원 → 난이도 → 시작 버튼. 처음에는 시작 버튼에 있어 K 한 번이면 바로 시작한다.
 function navRows() {
   const rows = [
     { el: document.getElementById('song-options').closest('fieldset'), name: '곡', radio: 'song' },
     { el: document.querySelector('.options.players').closest('fieldset'), name: '인원', radio: 'players' },
     { el: document.querySelector('.options.levels').closest('fieldset'), name: '난이도', radio: 'difficulty' },
   ];
-  if (!document.getElementById('drum-pick-set').hidden) { // 북 고르기 칸이 보일 때만 그 줄도 고른다
-    document.querySelectorAll('#drum-pick .dp-row').forEach((el, lane) => rows.push({ el, name: `${LANE_NAMES[lane]} 북`, lane }));
-  }
   rows.push({ el: document.getElementById('start'), name: '시작', start: true });
   return rows;
 }
@@ -296,10 +226,6 @@ function navInput(lane) {
       const next = inputs[(i + 1) % inputs.length];
       next.checked = true;
       next.dispatchEvent(new Event('change', { bubbles: true }));
-    } else if (row.lane != null) { // 다음 소리로 바꾸고 들려준다
-      const sel = row.el.querySelector('select');
-      sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
     } else navRow = 0; // 시작 버튼에서 '다음'은 맨 위(곡)로
   } else if (lane === 3) {
     if (row.start) { startGame(); return; }
@@ -318,8 +244,6 @@ document.addEventListener('keydown', (e) => {
 });
 // 아두이노 패드: 레인 1~4(2P 우노 5~8 도 같은 자리)
 if (RT.arduino) RT.arduino.on((ev) => { if (ev.type === 'hit' && ev.lane >= 1 && ev.lane <= 8) navInput((ev.lane - 1) % 4); });
-// 타격음 시험실에서 돌아오면 북 줄을 다시 그리므로 표시를 다시 붙인다
-soundLab.close = ((close) => () => { close(); showNav(); })(soundLab.close);
 
 // 브라우저가 이전 라디오 선택을 복원한 경우에도 표시를 맞춘다.
 window.addEventListener('pageshow', updateSelection);

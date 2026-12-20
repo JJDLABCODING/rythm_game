@@ -691,17 +691,6 @@ body:not(.playing) .footnote { color: #fff4df; text-shadow: 0 1px 5px #17264b; }
 .ard-help p { color: #6f7588; }
 .ard-help code { background: #ead8b4; color: #3b2a1e; }
 
-/* ---------- 키마다 북 고르기 (시작 화면) ---------- */
-.drum-pick { display: grid; grid-template-columns: 1fr; gap: 6px; }
-.dp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--c) 60%, #fff); border-left: 5px solid var(--c); border-radius: 3px; background: #fffaf0c9; }
-.dp-key { display: flex; align-items: center; gap: 3px; }
-.dp-key i { font-style: normal; font-family: 'Song Myung', 'Noto Serif KR', serif; font-size: 13px; color: #4d5c77; margin-left: 3px; }
-.dp-row select { min-width: 0; width: 100%; padding: 6px 4px; border: 1px solid #c9b77e; border-radius: 3px; background: #fffdf7; color: #24375c; font: 500 13px 'Noto Sans KR', sans-serif; }
-.dp-play { width: 32px; height: 32px; border: 1px solid #8698ae; border-radius: 50%; background: #fff8eb; color: #344866; font-size: 12px; cursor: pointer; transition: transform .15s, background .15s, color .15s; }
-.dp-play:hover { transform: scale(1.1); background: #7188a4; color: #fff7e4; }
-.dp-play:focus-visible, .dp-row select:focus-visible { outline: 3px solid #566e91; outline-offset: 2px; }
-.dp-layer { grid-column: 2 / -1; font-size: 11px; color: #8a6c43; margin-top: -2px; }
-.drum-pick-note { font-size: 12px; color: #69728a; margin: 8px 0 0; }
 .ard-guide { color: #2f6b4f; font-weight: 700; }
 
 /* ---------- 북으로 메뉴 고르기 ---------- */
