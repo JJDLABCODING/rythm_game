@@ -2,7 +2,7 @@
  * 아두이노 연결: 우노 R3 가 USB 시리얼로 보내는 줄을 브라우저(Web Serial, 크롬·엣지)에서 받는다.
  *   RT.arduino   — 연결 관리 (connect/disconnect/on). 시험 화면을 닫아도 연결은 유지된다.
  *   RT.ArduinoLab — 시작 화면의 '아두이노 연결·시험' 화면.
- * 아두이노가 보내는 줄: READY(켜짐) · HIT n(레인 n 누름/타격) · UP n(뗌). n = 1~4 는 1P, 5~8 은 2P.
+ * 아두이노가 보내는 줄: READY(켜짐) · HIT n(레인 n 누름/타격) · UP n(뗌). n = 1~4 북 4개(2인은 1·2 = 1P, 3·4 = 2P). 5~8 은 같은 자리로 받는다.
  * 게임 화면(js/game.js onArduino)도 같은 연결을 구독해 HIT n 을 레인 키 입력으로 받는다.
  * 이 시험 화면의 북소리는 화면이 열려 있을 때만 낸다(게임 중에는 게임 타격음만).
  */
@@ -225,7 +225,7 @@
               <li>아두이노에 <code>button_test.ino</code>를 올리고 <b>아두이노 IDE 시리얼 모니터는 닫기</b>(포트는 한 곳에서만 열림)</li>
               <li>위 <b>아두이노 연결</b> → 목록에서 포트(COM3 등) 선택 → <code>READY</code>가 뜨면 버튼 누르기</li>
             </ol>
-            <p>아두이노가 보내는 줄: <code>READY</code> 켜짐 · <code>HIT 1</code> 누름 · <code>UP 1</code> 뗌 (숫자 1~4 = 1P 레인, 5~8 = 2P 레인).
+            <p>아두이노가 보내는 줄: <code>READY</code> 켜짐 · <code>HIT 1</code> 누름 · <code>UP 1</code> 뗌 (숫자 1~4 = 북 4개. 2인 게임은 1·2번 북 = 1P, 3·4번 북 = 2P).
             글자가 깨지면 속도를 아두이노의 <code>Serial.begin</code> 값과 맞추세요. 포트 목록이 비면 충전 전용 USB 선인지 확인하세요.</p>
           </div>
         </div>`;

@@ -50,10 +50,10 @@ function getSelection() {
 function keyGuideHtml(players) {
   const keys = (list) => list.map((k) => `<kbd>${k}</kbd>`).join('');
   const ard = RT.arduino && RT.arduino.connected
-    ? `<span class="ard-guide"><b>🔌 패드</b>아두이노 연결됨${players === 2 ? '<small>1~4 = 1P · 5~8 = 2P</small>' : ''}</span>`
+    ? `<span class="ard-guide"><b>🔌 패드</b>아두이노 연결됨${players === 2 ? '<small>1·2번 북 = 1P · 3·4번 북 = 2P</small>' : ''}</span>`
     : '';
   if (players === 2) {
-    return `<span><b>1P</b>${keys(RT.keyLabels[2][0])}</span><span><b>2P</b>${keys(RT.keyLabels[2][1])}<small>또는 방향키</small></span>${ard}`;
+    return `<span><b>1P</b>${keys(RT.keyLabels[2][0])}</span><span><b>2P</b>${keys(RT.keyLabels[2][1])}<small>북 4개를 둘이 나눠 치기</small></span>${ard}`;
   }
   return `<span><b>조작</b>${keys(RT.keyLabels[1][0])}<small>또는 방향키 · 화면 터치</small></span>${ard}`;
 }

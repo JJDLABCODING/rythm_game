@@ -21,24 +21,26 @@
   RT.saveSettings = saveSettings;
 
   /* ---------- 상수 ---------- */
-  // 1인: D F J K (또는 방향키), 2인: 1P A S D F / 2P J K L ; (또는 방향키)
+  // 1인: D F J K (또는 방향키) 4레인.
+  // 2인: 북 4개를 둘이 나눈다 — 1P 는 D F(청·적 레인), 2P 는 J K(황·백 레인). 같은 채보를 반씩 맡는다.
   const KEYMAPS = {
     1: [[['KeyD', 'ArrowLeft'], ['KeyF', 'ArrowDown'], ['KeyJ', 'ArrowUp'], ['KeyK', 'ArrowRight']]],
     2: [
-      [['KeyA'], ['KeyS'], ['KeyD'], ['KeyF']],
-      [['KeyJ', 'ArrowLeft'], ['KeyK', 'ArrowDown'], ['KeyL', 'ArrowUp'], ['Semicolon', 'ArrowRight']],
+      [['KeyD', 'ArrowLeft'], ['KeyF', 'ArrowDown']],
+      [['KeyJ', 'ArrowUp'], ['KeyK', 'ArrowRight']],
     ],
   };
-  const KEY_LABELS = { 1: [['D', 'F', 'J', 'K']], 2: [['A', 'S', 'D', 'F'], ['J', 'K', 'L', ';']] };
+  const KEY_LABELS = { 1: [['D', 'F', 'J', 'K']], 2: [['D', 'F'], ['J', 'K']] };
+  // 플레이어가 맡는 레인: base 부터 count 개 (2인: 1P 0·1, 2P 2·3)
+  const LANE_SPLIT = { 1: [[0, 4]], 2: [[0, 2], [2, 2]] };
   RT.keyLabels = KEY_LABELS;
 
   // 북(레인) 4개로 메뉴 고르기: ① 위 ② 아래 ③ 다음 ④ 선택. 키보드는 그 레인의 키.
   const NAV_WORDS = ['위', '아래', '다음', '선택'];
   RT.navWords = NAV_WORDS;
   RT.drumNavHint = function (players) {
-    const keys = KEY_LABELS[players === 2 ? 2 : 1][0];
-    const two = players === 2 ? ` <small>(2P ${KEY_LABELS[2][1].join(' ')})</small>` : '';
-    return `🥁 북으로 고르기 ${keys.map((k, i) => `<kbd>${k}</kbd>${NAV_WORDS[i]}`).join(' ')}${two}`;
+    const keys = KEY_LABELS[1][0]; // 2인도 북 4개 그대로(D F J K)
+    return `🥁 북으로 고르기 ${keys.map((k, i) => `<kbd>${k}</kbd>${NAV_WORDS[i]}`).join(' ')}`;
   };
 
   // 오방색: 청·적·황·백 (전통 안료 색)
@@ -79,12 +81,16 @@
 
   /* ---------- 플레이어 (점수·판정) ---------- */
   class Player {
-    constructor(index, notes, cfg) {
+    // base·count: 이 플레이어가 맡는 채보 레인(2인은 반씩). 안에서는 0 부터 센 자기 레인 번호를 쓴다.
+    constructor(index, notes, cfg, base = 0, count = 4) {
       this.index = index;
       this.cfg = cfg;
-      this.total = notes.length;
+      this.base = base;
+      this.count = count;
+      const mine = notes.filter((n) => n.lane >= base && n.lane < base + count);
+      this.total = mine.length;
       this.lanes = [[], [], [], []];
-      for (const n of notes) this.lanes[n.lane].push({ ...n, judged: null });
+      for (const n of mine) this.lanes[n.lane - base].push({ ...n, lane: n.lane - base, judged: null });
       this.head = [0, 0, 0, 0]; // 아직 판정하지 않은 첫 노트
       this.drawFrom = [0, 0, 0, 0];
       this.pressed = [0, 0, 0, 0];
@@ -250,7 +256,7 @@
       this.lastNoteTime = chart.length ? chart[chart.length - 1].time : 0;
       this.endTime = Math.min(this.song.length, this.lastNoteTime + 2.8);
       this.players = [];
-      for (let i = 0; i < this.playerCount; i++) this.players.push(new Player(i, chart, this.cfg));
+      LANE_SPLIT[this.playerCount].forEach(([base, count], i) => this.players.push(new Player(i, chart, this.cfg, base, count)));
 
       // 박 네 번으로 시작을 알린다 (하나·둘·셋·넷 다음이 곡의 첫 박)
       const beat = this.song.beat;
@@ -303,7 +309,7 @@
     lookup(code) {
       const maps = KEYMAPS[this.playerCount];
       for (let p = 0; p < maps.length; p++) {
-        for (let lane = 0; lane < 4; lane++) if (maps[p][lane].includes(code)) return [p, lane];
+        for (let lane = 0; lane < maps[p].length; lane++) if (maps[p][lane].includes(code)) return [p, lane];
       }
       return null;
     }
@@ -320,7 +326,7 @@
       if (!hit) return;
       e.preventDefault();
       if (e.repeat) return;
-      if (this.state === 'paused' || this.state === 'finished') { this.navInput(hit[1]); return; }
+      if (this.state === 'paused' || this.state === 'finished') { this.navInput(this.players[hit[0]].base + hit[1]); return; }
       if (this.state !== 'playing') return;
       this.press(hit[0], hit[1], e.timeStamp);
     }
@@ -338,10 +344,10 @@
       const t = RT.audio.songTime(stamp && stamp > 0 ? stamp : wall);
       const kind = player.press(lane, t, wall);
       if (kind) {
-        RT.audio.hit(kind, lane);
+        RT.audio.hit(kind, player.base + lane);
       } else {
         player.whiff(lane, wall);
-        RT.audio.miss(lane);
+        RT.audio.miss(player.base + lane);
       }
     }
 
@@ -351,7 +357,7 @@
       const x = e.clientX - rect.left;
       this.fields.forEach((f, p) => {
         if (x >= f.x && x < f.x + f.w) {
-          const lane = Math.min(3, Math.floor((x - f.x) / f.laneW));
+          const lane = Math.min(this.players[p].count - 1, Math.floor((x - f.x) / f.laneW));
           this.pointers.set(e.pointerId, [p, lane]);
           this.press(p, lane, e.timeStamp);
         }
@@ -365,19 +371,20 @@
       this.pointers.delete(e.pointerId);
     }
 
-    // 아두이노(js/arduino.js)가 보낸 줄: HIT n / UP n. n 1~4 = 1P 레인, 5~8 = 2P 레인.
-    // 1인 플레이에서는 5~8 도 1P 레인으로 받는다(두 번째 우노를 꽂아 둔 채로 혼자 놀 때).
+    // 아두이노(js/arduino.js)가 보낸 줄: HIT n / UP n. n 1~4 = 북 4개(5~8 도 같은 자리로 받는다).
+    // 2인은 우노 하나의 북 4개를 나눠 쓴다: 1·2 번 북 = 1P(D F), 3·4 번 북 = 2P(J K).
     onArduino(ev) {
       if (ev.type !== 'hit' && ev.type !== 'up') return;
       const n = ev.lane;
       if (!(n >= 1 && n <= 8)) return;
-      const lane = (n - 1) % 4;
-      const p = this.playerCount === 2 && n >= 5 ? 1 : 0;
+      const g = (n - 1) % 4; // 북 번호(0~3). 2인: 1·2 번 북 = 1P, 3·4 번 북 = 2P
+      const p = this.playerCount === 2 && g >= 2 ? 1 : 0;
+      const lane = this.players && this.players[p] ? g - this.players[p].base : g;
       if (ev.type === 'up') {
         if (this.players && this.players[p]) this.players[p].pressed[lane] = 0;
         return;
       }
-      if (this.state === 'paused' || this.state === 'finished') { this.navInput(lane); return; }
+      if (this.state === 'paused' || this.state === 'finished') { this.navInput(g); return; }
       if (this.state !== 'playing') return;
       this.press(p, lane, ev.t); // ev.t: 줄을 받은 순간(performance.now) — 키 입력의 timeStamp 와 같은 시계
     }
@@ -566,16 +573,17 @@
       this.ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const n = this.playerCount;
-      const gap = n === 2 ? Math.min(64, W * 0.05) : 0;
-      const fw = n === 1 ? Math.min(440, W - 32) : Math.min(400, (W - 32 - gap) / 2);
-      const total = fw * n + gap * (n - 1);
-      const x0 = (W - total) / 2;
       this.top = 74;
       this.hitY = H - Math.max(110, H * 0.17);
       this.fields = [];
-      for (let i = 0; i < n; i++) {
-        const x = x0 + i * (fw + gap);
-        this.fields.push({ x, w: fw, laneW: fw / 4 });
+      if (n === 1) {
+        const fw = Math.min(440, W - 32);
+        this.fields.push({ x: (W - fw) / 2, w: fw, laneW: fw / 4 });
+      } else {
+        // 2인: 왼쪽 절반 = 1P(D F), 오른쪽 절반 = 2P(J K). 판마다 레인 2개.
+        const half = W / 2;
+        const fw = Math.min(300, half - 40);
+        for (let i = 0; i < 2; i++) this.fields.push({ x: half * i + (half - fw) / 2, w: fw, laneW: fw / 2 });
       }
       this.dpr = dpr;
       this.paintLayers();
@@ -927,7 +935,7 @@
     autoPlay(now) {
       for (let p = 0; p < this.players.length; p++) {
         const pl = this.players[p];
-        for (let lane = 0; lane < 4; lane++) {
+        for (let lane = 0; lane < pl.count; lane++) {
           pl.advance(lane);
           const n = pl.lanes[lane][pl.head[lane]];
           if (n && now >= n.time) {
@@ -935,7 +943,7 @@
             const kind = pl.press(lane, n.time + (p === 1 ? 0.04 : 0), wall);
             pl.pressed[lane] = wall;
             setTimeout(() => { pl.pressed[lane] = 0; }, 70);
-            RT.audio.hit(kind || 'perfect', lane);
+            RT.audio.hit(kind || 'perfect', pl.base + lane);
           }
         }
       }
@@ -1061,9 +1069,9 @@
       drawDancheong(g, x + 6, top + 47, w - 12, 7);
 
       // 레인 바탕·구분선과 누를 때 빛
-      for (let lane = 0; lane < 4; lane++) {
+      for (let lane = 0; lane < pl.count; lane++) {
         const lx = x + lane * laneW;
-        g.fillStyle = hexA(LANE_COLORS[lane], 0.045);
+        g.fillStyle = hexA(LANE_COLORS[pl.base + lane], 0.045);
         g.fillRect(lx + 1, noteTop, laneW - 2, H - 18 - noteTop);
         if (lane > 0) {
           g.fillStyle = hexA('#d8b56a', 0.16);
@@ -1075,8 +1083,8 @@
         if (glowAlpha > 0) {
           const reach = flashAge < 0.22 ? 0.55 + 0.35 * (1 - flashAge / 0.22) : 0.55;
           const grad = g.createLinearGradient(0, hitY, 0, hitY - span * reach);
-          grad.addColorStop(0, hexA(LANE_COLORS[lane], glowAlpha));
-          grad.addColorStop(1, hexA(LANE_COLORS[lane], 0));
+          grad.addColorStop(0, hexA(LANE_COLORS[pl.base + lane], glowAlpha));
+          grad.addColorStop(1, hexA(LANE_COLORS[pl.base + lane], 0));
           g.fillStyle = grad;
           g.fillRect(lx + 2, hitY - span * reach, laneW - 4, span * reach);
           // 맞힌 순간 레인 가운데로 솟는 금빛 줄기
@@ -1102,7 +1110,7 @@
       for (const kx of [x + 10, x + w - 10]) drawKnot(g, kx, hitY);
 
       // 받침: 삼태극을 그린 북면 (누르면 쏙 들어갔다 튀어나온다)
-      for (let lane = 0; lane < 4; lane++) {
+      for (let lane = 0; lane < pl.count; lane++) {
         const cx = x + lane * laneW + laneW / 2;
         const pAge = (wall - pl.punch[lane]) / 1000;
         let squash = 1;
@@ -1112,10 +1120,10 @@
         g.beginPath();
         g.arc(cx, hitY, r + 1, 0, Math.PI * 2);
         g.lineWidth = pl.pressed[lane] ? 3.5 : 2.5;
-        g.strokeStyle = hexA(LANE_COLORS[lane], pl.pressed[lane] ? 1 : 0.85);
+        g.strokeStyle = hexA(LANE_COLORS[pl.base + lane], pl.pressed[lane] ? 1 : 0.85);
         g.stroke();
         if (pl.pressed[lane]) {
-          g.fillStyle = hexA(LANE_COLORS[lane], 0.4);
+          g.fillStyle = hexA(LANE_COLORS[pl.base + lane], 0.4);
           g.fill();
         }
         // 키 표시
@@ -1130,8 +1138,8 @@
         g.fillStyle = '#fffaf0';
         g.fillText(label, cx, hitY + 1);
         g.font = `400 12px ${SERIF}`;
-        g.fillStyle = hexA(LANE_COLORS[lane], 0.85);
-        g.fillText(LANE_NAMES[lane], cx, hitY + r + 15);
+        g.fillStyle = hexA(LANE_COLORS[pl.base + lane], 0.85);
+        g.fillText(LANE_NAMES[pl.base + lane], cx, hitY + r + 15);
       }
 
       // 노트: 옻칠 나무 패
@@ -1141,7 +1149,7 @@
       g.clip();
       const noteW = laneW * 0.8;
       const noteH = Math.max(15, Math.min(22, laneW * 0.21));
-      for (let lane = 0; lane < 4; lane++) {
+      for (let lane = 0; lane < pl.count; lane++) {
         const arr = pl.lanes[lane];
         while (pl.drawFrom[lane] < arr.length && arr[pl.drawFrom[lane]].time < now - 0.5) pl.drawFrom[lane]++;
         for (let i = pl.drawFrom[lane]; i < arr.length; i++) {
@@ -1153,7 +1161,7 @@
           if (y < noteTop - noteH) continue;
           const nx = x + lane * laneW + (laneW - noteW) / 2;
           g.globalAlpha = n.judged === 'miss' ? Math.max(0, 0.35 + dt) : 1;
-          drawNote(g, nx, y - noteH / 2, noteW, noteH, lane);
+          drawNote(g, nx, y - noteH / 2, noteW, noteH, pl.base + lane);
           g.globalAlpha = 1;
         }
       }
@@ -1167,7 +1175,7 @@
       for (const b of pl.bursts) {
         const age = (wall - b.at) / 380;
         const cx = x + b.lane * laneW + laneW / 2;
-        const color = b.kind === 'perfect' ? '#f5c84c' : LANE_COLORS[b.lane];
+        const color = b.kind === 'perfect' ? '#f5c84c' : LANE_COLORS[pl.base + b.lane];
         const big = b.kind === 'perfect' ? 1 : b.kind === 'great' ? 0.75 : 0.5;
         if (age < 0.35) {
           const k = 1 - age / 0.35;
@@ -1202,7 +1210,7 @@
           const sx = x + sp.lane * laneW + laneW / 2 + sp.vx * tt;
           const sy = hitY + sp.vy * tt + 900 * tt * tt;
           const s = sp.size * 1.6;
-          g.fillStyle = hexA(sp.gold ? '#f5c84c' : sp.lane % 2 ? '#f4a3b5' : LANE_COLORS[sp.lane], k);
+          g.fillStyle = hexA(sp.gold ? '#f5c84c' : (pl.base + sp.lane) % 2 ? '#f4a3b5' : LANE_COLORS[pl.base + sp.lane], k);
           g.beginPath();
           g.ellipse(sx, sy, s * 1.5, s * 0.75, sp.vx * 0.01 + tt * 9, 0, Math.PI * 2);
           g.fill();
