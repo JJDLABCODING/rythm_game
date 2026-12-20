@@ -3,7 +3,8 @@
  *   RT.arduino   — 연결 관리 (connect/disconnect/on). 시험 화면을 닫아도 연결은 유지된다.
  *   RT.ArduinoLab — 시작 화면의 '아두이노 연결·시험' 화면.
  * 아두이노가 보내는 줄: READY(켜짐) · HIT n(레인 n 누름/타격) · UP n(뗌). n = 1~4 는 1P, 5~8 은 2P.
- * 아직 게임 플레이 입력에는 연결하지 않았다(시험 단계).
+ * 게임 화면(js/game.js onArduino)도 같은 연결을 구독해 HIT n 을 레인 키 입력으로 받는다.
+ * 이 시험 화면의 북소리는 화면이 열려 있을 때만 낸다(게임 중에는 게임 타격음만).
  */
 (function (root) {
   'use strict';
@@ -185,7 +186,7 @@
             <div>
               <span class="eyebrow">ARDUINO</span>
               <h2 id="arduino-title">아두이노 연결 시험</h2>
-              <p>우노 R3 버튼·센서 신호가 이 페이지까지 <b>제대로 오는지</b> 확인합니다. (아직 게임 플레이에는 연결하지 않음)</p>
+              <p>우노 R3 버튼·센서 신호가 이 페이지까지 <b>제대로 오는지</b> 확인합니다. (연결해 두면 게임에서도 패드로 칠 수 있습니다)</p>
             </div>
             <button class="ghost lab-close" type="button">시작 화면으로</button>
           </header>
@@ -289,7 +290,7 @@
         this.lastHit = ev.t;
         this.downAt[n] = ev.t;
         this.log(ev.raw);
-        if (this.sound) this.playDrum();
+        if (this.sound && live) this.playDrum(); // 화면을 닫은 뒤(게임 중)에는 소리 내지 않는다
         const p = padEl(n);
         if (p) {
           p.classList.add('on');

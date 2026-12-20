@@ -49,10 +49,57 @@ function getSelection() {
 
 function keyGuideHtml(players) {
   const keys = (list) => list.map((k) => `<kbd>${k}</kbd>`).join('');
+  const ard = RT.arduino && RT.arduino.connected
+    ? `<span class="ard-guide"><b>🔌 패드</b>아두이노 연결됨${players === 2 ? '<small>1~4 = 1P · 5~8 = 2P</small>' : ''}</span>`
+    : '';
   if (players === 2) {
-    return `<span><b>1P</b>${keys(RT.keyLabels[2][0])}</span><span><b>2P</b>${keys(RT.keyLabels[2][1])}<small>또는 방향키</small></span>`;
+    return `<span><b>1P</b>${keys(RT.keyLabels[2][0])}</span><span><b>2P</b>${keys(RT.keyLabels[2][1])}<small>또는 방향키</small></span>${ard}`;
   }
-  return `<span><b>조작</b>${keys(RT.keyLabels[1][0])}<small>또는 방향키 · 화면 터치</small></span>`;
+  return `<span><b>조작</b>${keys(RT.keyLabels[1][0])}<small>또는 방향키 · 화면 터치</small></span>${ard}`;
+}
+
+/* ----- 키마다 북 고르기: 레인별 타격음(RT.settings.hitKit)의 주 소리를 바꾼다 ----- */
+const LANE_NAMES = ['청', '적', '황', '백'];
+
+function laneKeys(players, lane) {
+  return players === 2
+    ? [RT.keyLabels[2][0][lane], RT.keyLabels[2][1][lane]]
+    : [RT.keyLabels[1][0][lane]];
+}
+
+function drumOptions(selected) {
+  return RT.HIT_GROUPS.map((g) => `<optgroup label="${escapeHtml(g.name)}">${
+    RT.HITS.filter((h) => h.group === g.id)
+      .map((h) => `<option value="${h.id}"${h.id === selected ? ' selected' : ''}>${escapeHtml(h.name)} — ${escapeHtml(h.note)}</option>`)
+      .join('')
+  }</optgroup>`).join('');
+}
+
+function renderDrumPick() {
+  const players = Number(document.querySelector('input[name="players"]:checked').value);
+  const kit = RT.settings.hitKit;
+  document.getElementById('drum-pick').innerHTML = kit.map((ids, lane) => {
+    const layer = ids[1] && RT.HIT_BY_ID[ids[1]];
+    return `<div class="dp-row" style="--c:${RT.laneColors[lane]}">
+      <span class="dp-key" data-lane="${lane}">${laneKeys(players, lane).map((k) => `<kbd>${escapeHtml(k)}</kbd>`).join('')}<i>${LANE_NAMES[lane]}</i></span>
+      <select data-lane="${lane}" aria-label="${LANE_NAMES[lane]} 레인(${laneKeys(players, lane).join('·')} 키) 소리">${drumOptions(ids[0])}</select>
+      <button type="button" class="dp-play" data-lane="${lane}" aria-label="${LANE_NAMES[lane]} 레인 소리 들어 보기">▶</button>
+      ${layer ? `<small class="dp-layer">+ ${escapeHtml(layer.name)} 겹침</small>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// 레인의 소리를 그대로(겹칠 소리까지) 들려준다
+function playLane(lane) {
+  RT.audio.ensure();
+  RT.settings.hitKit[lane].forEach((id, i) => RT.audio.playHit(id, i ? 0.8 : 1));
+}
+
+function updateDrumKeys(players) {
+  document.querySelectorAll('#drum-pick .dp-key').forEach((el) => {
+    const lane = Number(el.dataset.lane);
+    el.innerHTML = laneKeys(players, lane).map((k) => `<kbd>${escapeHtml(k)}</kbd>`).join('') + `<i>${LANE_NAMES[lane]}</i>`;
+  });
 }
 
 function updateSelection() {
@@ -75,6 +122,7 @@ function updateSelection() {
   const count = song.noteCounts ? song.noteCounts[difficulty] : null;
   document.getElementById('level-description').textContent = descriptions[difficulty] + (count ? ` (노트 ${count}개)` : '');
   document.getElementById('key-guide').innerHTML = keyGuideHtml(players);
+  updateDrumKeys(players);
   if (song.audio) RT.audio.prefetch(song.audio).catch(() => {});
   try { localStorage.setItem(SONG_KEY, song.id); } catch (_) { /* 저장소 없음 */ }
 }
@@ -168,8 +216,32 @@ document.querySelectorAll('input[name="players"], input[name="difficulty"]').for
   input.addEventListener('change', updateSelection);
 });
 document.getElementById('start').addEventListener('click', startGame);
+renderDrumPick();
+const drumPick = document.getElementById('drum-pick');
+drumPick.addEventListener('change', (e) => {
+  const sel = e.target.closest('select[data-lane]');
+  if (!sel) return;
+  const lane = Number(sel.dataset.lane);
+  RT.settings.hitKit[lane] = [sel.value]; // 여기서 고르면 그 소리 하나만 낸다(겹칠 소리는 '타격음 고르기'에서)
+  RT.settings.hitKit = RT.cleanHitKit(RT.settings.hitKit);
+  RT.saveSettings();
+  RT.audio.loadHits([sel.value]);
+  const row = sel.closest('.dp-row');
+  const layer = row.querySelector('.dp-layer');
+  if (layer) layer.remove();
+  playLane(lane);
+});
+drumPick.addEventListener('click', (e) => {
+  const btn = e.target.closest('.dp-play');
+  if (btn) playLane(Number(btn.dataset.lane));
+});
 const soundLab = new RT.SoundLab();
 document.getElementById('open-lab').addEventListener('click', () => soundLab.open());
+// 타격음 시험실에서 바꾼 소리를 시작 화면의 북 고르기에도 반영한다
+const closeSoundLab = soundLab.close.bind(soundLab);
+soundLab.close = () => { closeSoundLab(); renderDrumPick(); };
+// 아두이노를 연결·해제하면 조작 안내를 바꾼다
+if (RT.arduino) RT.arduino.on((ev) => { if (ev.type === 'ready' || ev.type === 'closed' || ev.type === 'status') updateSelection(); });
 const arduinoLab = new RT.ArduinoLab();
 document.getElementById('open-arduino').addEventListener('click', () => arduinoLab.open());
 document.getElementById('pause-button').addEventListener('click', () => {

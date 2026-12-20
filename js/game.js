@@ -222,6 +222,8 @@
       this.onVisibility = this.onVisibility.bind(this);
       this.onPointerDown = this.onPointerDown.bind(this);
       this.onPointerUp = this.onPointerUp.bind(this);
+      this.onArduino = this.onArduino.bind(this);
+      this.offArduino = null;
       this.frame = this.frame.bind(this);
     }
 
@@ -258,6 +260,7 @@
       this.canvas.addEventListener('pointerdown', this.onPointerDown);
       root.addEventListener('pointerup', this.onPointerUp);
       root.addEventListener('pointercancel', this.onPointerUp);
+      if (RT.arduino) this.offArduino = RT.arduino.on(this.onArduino); // 아두이노 패드 타격도 키처럼 받는다
       this.state = 'playing';
       this.raf = requestAnimationFrame(this.frame);
       this.canvas.focus({ preventScroll: true });
@@ -275,6 +278,7 @@
       this.canvas.removeEventListener('pointerdown', this.onPointerDown);
       root.removeEventListener('pointerup', this.onPointerUp);
       root.removeEventListener('pointercancel', this.onPointerUp);
+      if (this.offArduino) { this.offArduino(); this.offArduino = null; }
       this.pauseEl.hidden = true;
       this.resultEl.hidden = true;
     }
@@ -345,6 +349,22 @@
       const hit = this.pointers.get(e.pointerId);
       if (hit && this.players) this.players[hit[0]].pressed[hit[1]] = 0;
       this.pointers.delete(e.pointerId);
+    }
+
+    // 아두이노(js/arduino.js)가 보낸 줄: HIT n / UP n. n 1~4 = 1P 레인, 5~8 = 2P 레인.
+    // 1인 플레이에서는 5~8 도 1P 레인으로 받는다(두 번째 우노를 꽂아 둔 채로 혼자 놀 때).
+    onArduino(ev) {
+      if (ev.type !== 'hit' && ev.type !== 'up') return;
+      const n = ev.lane;
+      if (!(n >= 1 && n <= 8)) return;
+      const lane = (n - 1) % 4;
+      const p = this.playerCount === 2 && n >= 5 ? 1 : 0;
+      if (ev.type === 'up') {
+        if (this.players && this.players[p]) this.players[p].pressed[lane] = 0;
+        return;
+      }
+      if (this.state !== 'playing') return;
+      this.press(p, lane, ev.t); // ev.t: 줄을 받은 순간(performance.now) — 키 입력의 timeStamp 와 같은 시계
     }
 
     onVisibility() {
