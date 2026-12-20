@@ -32,6 +32,15 @@
   const KEY_LABELS = { 1: [['D', 'F', 'J', 'K']], 2: [['A', 'S', 'D', 'F'], ['J', 'K', 'L', ';']] };
   RT.keyLabels = KEY_LABELS;
 
+  // 북(레인) 4개로 메뉴 고르기: ① 위 ② 아래 ③ 다음 ④ 선택. 키보드는 그 레인의 키.
+  const NAV_WORDS = ['위', '아래', '다음', '선택'];
+  RT.navWords = NAV_WORDS;
+  RT.drumNavHint = function (players) {
+    const keys = KEY_LABELS[players === 2 ? 2 : 1][0];
+    const two = players === 2 ? ` <small>(2P ${KEY_LABELS[2][1].join(' ')})</small>` : '';
+    return `🥁 북으로 고르기 ${keys.map((k, i) => `<kbd>${k}</kbd>${NAV_WORDS[i]}`).join(' ')}${two}`;
+  };
+
   // 오방색: 청·적·황·백 (전통 안료 색)
   const LANE_COLORS = ['#3f7fcf', '#d2453b', '#e8b53f', '#efe4cc'];
   const LANE_NAMES = ['청', '적', '황', '백'];
@@ -300,14 +309,13 @@
         else if (this.state === 'paused' && e.code === 'Escape') this.resume();
         return;
       }
-      if (this.state === 'finished') {
-        if (e.code === 'KeyR') { e.preventDefault(); this.restart(); }
-        return;
-      }
+      if (this.state === 'finished' && e.code === 'KeyR') { e.preventDefault(); this.restart(); return; }
       const hit = this.lookup(e.code);
       if (!hit) return;
       e.preventDefault();
-      if (e.repeat || this.state !== 'playing') return;
+      if (e.repeat) return;
+      if (this.state === 'paused' || this.state === 'finished') { this.navInput(hit[1]); return; }
+      if (this.state !== 'playing') return;
       this.press(hit[0], hit[1], e.timeStamp);
     }
 
@@ -363,6 +371,7 @@
         if (this.players && this.players[p]) this.players[p].pressed[lane] = 0;
         return;
       }
+      if (this.state === 'paused' || this.state === 'finished') { this.navInput(lane); return; }
       if (this.state !== 'playing') return;
       this.press(p, lane, ev.t); // ev.t: 줄을 받은 순간(performance.now) — 키 입력의 timeStamp 와 같은 시계
     }
@@ -381,8 +390,7 @@
       for (const pl of this.players) pl.pressed = [0, 0, 0, 0];
       this.renderPauseMenu();
       this.pauseEl.hidden = false;
-      const first = this.pauseEl.querySelector('button');
-      if (first) first.focus();
+      this.openNav(this.pauseEl);
     }
 
     resume() {
@@ -429,6 +437,7 @@
             </div>
             <label class="setting-row"><span>타격음 <small>북·장구 소리, 빗나가면 삑사리</small></span><input type="checkbox" data-act="hitsound" ${s.hitSound ? 'checked' : ''}></label>
           </div>
+          <p class="hint drum-hint">${RT.drumNavHint(this.playerCount)}</p>
           <p class="hint">Esc 키로 계속하기</p>
         </div>`;
       this.pauseEl.querySelectorAll('[data-act]').forEach((el) => {
@@ -496,12 +505,44 @@
             <button class="start" data-act="restart" type="button">다시 하기 <span>↻</span></button>
             <button class="ghost" data-act="home" type="button">시작 화면으로</button>
           </div>
+          <p class="hint drum-hint">${RT.drumNavHint(this.playerCount)}</p>
           <p class="hint">R 키로 다시 하기</p>
         </div>`;
       this.resultEl.querySelector('[data-act="restart"]').addEventListener('click', () => this.restart());
       this.resultEl.querySelector('[data-act="home"]').addEventListener('click', () => this.home());
       this.resultEl.hidden = false;
-      this.resultEl.querySelector('button').focus();
+      this.openNav(this.resultEl);
+    }
+
+    /* ----- 북(레인)으로 메뉴 고르기 (일시정지·결과 화면) ----- */
+
+    // 메뉴가 열리면 첫 버튼에 표시. 열린 직후 0.8초는 북 입력을 받지 않는다(곡 끝에 치던 북이 바로 눌리지 않게).
+    openNav(box) {
+      this.navBox = box;
+      this.navIndex = 0;
+      this.navOpenedAt = performance.now();
+      this.showNav();
+    }
+
+    navButtons() {
+      return this.navBox ? [...this.navBox.querySelectorAll('.menu-buttons button')] : [];
+    }
+
+    showNav() {
+      const list = this.navButtons();
+      list.forEach((b, i) => b.classList.toggle('nav-focus', i === this.navIndex));
+      if (list[this.navIndex]) list[this.navIndex].focus({ preventScroll: true });
+    }
+
+    // lane 0 위 · 1 아래 · 2 다음 · 3 선택
+    navInput(lane) {
+      if (performance.now() - this.navOpenedAt < 800) return;
+      const list = this.navButtons();
+      if (!list.length) return;
+      if (lane === 3) { list[this.navIndex].click(); return; }
+      const step = lane === 0 ? -1 : 1;
+      this.navIndex = (this.navIndex + step + list.length) % list.length;
+      this.showNav();
     }
 
     /* ----- 화면 배치 ----- */

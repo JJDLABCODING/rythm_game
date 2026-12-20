@@ -16,7 +16,7 @@
     supported: 'serial' in nav,
     connected: false,
     ready: false,
-    baud: 9600,
+    baud: 115200, // 펌웨어 Serial.begin 과 같아야 한다 (예전 시험 펌웨어는 9600 — 시험 화면에서 고를 수 있음)
     port: null,
     reader: null,
     keep: false,

@@ -123,6 +123,7 @@ function updateSelection() {
   document.getElementById('level-description').textContent = descriptions[difficulty] + (count ? ` (노트 ${count}개)` : '');
   document.getElementById('key-guide').innerHTML = keyGuideHtml(players);
   updateDrumKeys(players);
+  document.getElementById('drum-nav-hint').innerHTML = `${RT.drumNavHint(1)} <small>${navRowName()}</small>`;
   if (song.audio) RT.audio.prefetch(song.audio).catch(() => {});
   try { localStorage.setItem(SONG_KEY, song.id); } catch (_) { /* 저장소 없음 */ }
 }
@@ -192,6 +193,8 @@ async function startGame() {
       onHome: () => {
         RT.currentGame = null;
         showSetupScreen();
+        navRow = -1; // 돌아오면 시작 버튼부터
+        showNav();
         document.getElementById('start').focus({ preventScroll: true });
       },
     });
@@ -248,7 +251,76 @@ document.getElementById('pause-button').addEventListener('click', () => {
   if (RT.currentGame) RT.currentGame.pause();
 });
 
+/* ----- 북(레인) 4개로 시작 화면 고르기: D 위 · F 아래 · J 다음 · K 선택 ----- */
+// 줄: 곡 → 인원 → 난이도 → 북 4개 → 시작 버튼. 처음에는 시작 버튼에 있어 K 한 번이면 바로 시작한다.
+function navRows() {
+  const rows = [
+    { el: document.getElementById('song-options').closest('fieldset'), name: '곡', radio: 'song' },
+    { el: document.querySelector('.options.players').closest('fieldset'), name: '인원', radio: 'players' },
+    { el: document.querySelector('.options.levels').closest('fieldset'), name: '난이도', radio: 'difficulty' },
+  ];
+  document.querySelectorAll('#drum-pick .dp-row').forEach((el, lane) => rows.push({ el, name: `${LANE_NAMES[lane]} 북`, lane }));
+  rows.push({ el: document.getElementById('start'), name: '시작', start: true });
+  return rows;
+}
+let navRow = -1; // -1 = 시작 버튼(마지막 줄)
+
+function navRowName() {
+  const rows = navRows();
+  const row = rows[navRow < 0 ? rows.length - 1 : navRow];
+  return row ? `지금: ${row.name}` : '';
+}
+
+function showNav() {
+  const rows = navRows();
+  if (navRow < 0 || navRow >= rows.length) navRow = rows.length - 1;
+  rows.forEach((r, i) => r.el.classList.toggle('nav-focus', i === navRow));
+  rows[navRow].el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const hint = document.getElementById('drum-nav-hint').querySelector('small');
+  if (hint) hint.textContent = navRowName();
+}
+
+function navInput(lane) {
+  if (setupScreen.hidden || document.body.classList.contains('in-lab') || starting) return;
+  const rows = navRows();
+  if (navRow < 0 || navRow >= rows.length) navRow = rows.length - 1;
+  const row = rows[navRow];
+  if (lane === 0) navRow = (navRow - 1 + rows.length) % rows.length;
+  else if (lane === 1) navRow = (navRow + 1) % rows.length;
+  else if (lane === 2) {
+    if (row.radio) { // 다음 보기를 고른다
+      const inputs = [...document.querySelectorAll(`input[name="${row.radio}"]`)];
+      const i = inputs.findIndex((x) => x.checked);
+      const next = inputs[(i + 1) % inputs.length];
+      next.checked = true;
+      next.dispatchEvent(new Event('change', { bubbles: true }));
+    } else if (row.lane != null) { // 다음 소리로 바꾸고 들려준다
+      const sel = row.el.querySelector('select');
+      sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    } else navRow = 0; // 시작 버튼에서 '다음'은 맨 위(곡)로
+  } else if (lane === 3) {
+    if (row.start) { startGame(); return; }
+    navRow = (navRow + 1) % rows.length; // 고른 것을 정하고 다음 줄로
+  }
+  showNav();
+}
+
+// 키보드 D F J K 도 같은 동작 (게임 중에는 게임이 키를 받는다)
+document.addEventListener('keydown', (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const lane = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'].indexOf(e.code);
+  if (lane < 0 || setupScreen.hidden || document.body.classList.contains('in-lab')) return;
+  e.preventDefault();
+  navInput(lane);
+});
+// 아두이노 패드: 레인 1~4(2P 우노 5~8 도 같은 자리)
+if (RT.arduino) RT.arduino.on((ev) => { if (ev.type === 'hit' && ev.lane >= 1 && ev.lane <= 8) navInput((ev.lane - 1) % 4); });
+// 타격음 시험실에서 돌아오면 북 줄을 다시 그리므로 표시를 다시 붙인다
+soundLab.close = ((close) => () => { close(); showNav(); })(soundLab.close);
+
 // 브라우저가 이전 라디오 선택을 복원한 경우에도 표시를 맞춘다.
 window.addEventListener('pageshow', updateSelection);
 updateSelection();
+showNav();
 sweepCloudsOnLaunch();

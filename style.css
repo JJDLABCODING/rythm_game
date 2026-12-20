@@ -703,3 +703,13 @@ body:not(.playing) .footnote { color: #fff4df; text-shadow: 0 1px 5px #17264b; }
 .dp-layer { grid-column: 2 / -1; font-size: 11px; color: #8a6c43; margin-top: -2px; }
 .drum-pick-note { font-size: 12px; color: #69728a; margin: 8px 0 0; }
 .ard-guide { color: #2f6b4f; font-weight: 700; }
+
+/* ---------- 북으로 메뉴 고르기 ---------- */
+.drum-nav-hint { margin: 0 0 10px; padding: 7px 10px; font-size: 12px; color: #4d5c77; background: #fff4e3; border: 1px dashed #c9b77e; border-radius: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.drum-nav-hint kbd { margin-left: 4px; }
+.drum-nav-hint small { margin-left: auto; color: #a57b3d; font-weight: 700; }
+.nav-focus { outline: 3px solid #c8923a !important; outline-offset: 4px; border-radius: 4px; }
+fieldset.nav-focus { background: #fff1d455; }
+.sheet .drum-hint { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; font-size: 12px; }
+.sheet .drum-hint kbd { margin-left: 4px; }
+.menu-buttons button.nav-focus { outline: 3px solid #e8b53f !important; outline-offset: 4px; }
