@@ -13,6 +13,13 @@ RT.recordScore = (record) => {
     records.sort((a, b) => b.score - a.score);
     localStorage.setItem(RECORD_KEY, JSON.stringify(records.slice(0, 10)));
   } catch (_) { /* 저장소가 없어도 플레이는 계속한다 */ }
+  // 로그인했으면 서버에도 남긴다(최근 5판). 2인 플레이는 1P 점수만.
+  if (RT.account && record.player !== '2P') {
+    RT.account.submitScore({
+      song: record.song, difficulty: record.difficulty, players: record.players || 1,
+      score: record.score, accuracy: record.accuracy,
+    });
+  }
 };
 
 function fmtTime(sec) {
@@ -213,7 +220,7 @@ function showNav() {
 }
 
 function navInput(lane) {
-  if (setupScreen.hidden || document.body.classList.contains('in-lab') || starting) return;
+  if (setupScreen.hidden || document.body.classList.contains('in-lab') || document.body.classList.contains('in-account') || starting) return;
   const rows = navRows();
   if (navRow < 0 || navRow >= rows.length) navRow = rows.length - 1;
   const row = rows[navRow];
@@ -238,7 +245,7 @@ function navInput(lane) {
 document.addEventListener('keydown', (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const lane = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'].indexOf(e.code);
-  if (lane < 0 || setupScreen.hidden || document.body.classList.contains('in-lab')) return;
+  if (lane < 0 || setupScreen.hidden || document.body.classList.contains('in-lab') || document.body.classList.contains('in-account')) return;
   e.preventDefault();
   navInput(lane);
 });

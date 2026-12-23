@@ -480,7 +480,9 @@
           song: this.song.title,
           difficulty: this.difficulty,
           player: this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER',
+          players: this.playerCount,
           score: pl.score,
+          accuracy: pl.accuracy,
         }));
       }
       const cards = this.players.map((pl) => {
