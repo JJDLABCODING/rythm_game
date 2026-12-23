@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1140" viewBox="0 0 1400 1140" font-family="Noto Sans CJK KR, Noto Sans CJK TC, sans-serif">
+  <rect width="1400" height="1140" fill="#ffffff"/>
+  <text x="30" y="46" font-size="30" font-weight="700" fill="#222">코인형 피에조 센서 → 아두이노 우노 R3 연결도 <tspan font-size="20" fill="#c0392b">(제안 · 실물 시험 전)</tspan></text>
+
+  <!-- ① 한 채널 -->
+  <rect x="20" y="70" width="1360" height="410" rx="14" fill="#f7f9fc" stroke="#c9d3e0"/>
+  <text x="40" y="104" font-size="22" font-weight="700" fill="#1b4f8a">① 한 채널 회로 (레인 1개)</text>
+
+  <!-- 피에조 -->
+  <circle cx="150" cy="270" r="60" fill="#d9a640" stroke="#9a7020" stroke-width="2"/>
+  <circle cx="150" cy="270" r="38" fill="#f1efe6" stroke="#b9b39c" stroke-width="2"/>
+  <circle cx="150" cy="252" r="5" fill="#d62728"/>
+  <circle cx="150" cy="320" r="5" fill="#222"/>
+  <text x="150" y="414" font-size="17" text-anchor="middle" fill="#333">코인형 피에조</text>
+  <text x="150" y="436" font-size="14" text-anchor="middle" fill="#666">(패드 틀: 35mm)</text>
+  <text x="150" y="276" font-size="13" text-anchor="middle" fill="#666">세라믹</text>
+  <text x="150" y="458" font-size="13" text-anchor="middle" fill="#666">빨강=가운데(+), 검정=놋쇠(−)</text>
+
+  <!-- 선 -->
+  <path d="M150,252 C150,190 190,160 240,160 L640,160" fill="none" stroke="#d62728" stroke-width="4"/>
+  <path d="M720,160 L860,160" fill="none" stroke="#d62728" stroke-width="4"/>
+  <path d="M150,320 C150,345 165,380 240,380 L860,380" fill="none" stroke="#222" stroke-width="4"/>
+
+  <!-- R1 -->
+  <line x1="360" y1="160" x2="360" y2="230" stroke="#555" stroke-width="3"/>
+  <rect x="348" y="230" width="24" height="80" fill="#fff" stroke="#333" stroke-width="2.5"/>
+  <line x1="360" y1="310" x2="360" y2="380" stroke="#555" stroke-width="3"/>
+  <circle cx="360" cy="160" r="6" fill="#222"/><circle cx="360" cy="380" r="6" fill="#222"/>
+  <text x="384" y="262" font-size="18" font-weight="700" fill="#222">R1 1MΩ</text>
+  <text x="384" y="284" font-size="14" fill="#555">남은 전기를 빼 줌</text>
+  <text x="384" y="302" font-size="14" fill="#555">(갈·검·초)</text>
+
+  <!-- D1 제너 -->
+  <line x1="530" y1="160" x2="530" y2="250" stroke="#555" stroke-width="3"/>
+  <path d="M510,250 L550,250 M510,250 L504,258 M550,250 L556,242" fill="none" stroke="#222" stroke-width="3"/>
+  <path d="M510,288 L550,288 L530,252 Z" fill="#333"/>
+  <line x1="530" y1="288" x2="530" y2="380" stroke="#555" stroke-width="3"/>
+  <circle cx="530" cy="160" r="6" fill="#222"/><circle cx="530" cy="380" r="6" fill="#222"/>
+  <text x="562" y="250" font-size="18" font-weight="700" fill="#222">D1 5.1V 제너</text>
+  <text x="562" y="272" font-size="14" fill="#555">센 전압·(−)전압 막기</text>
+  <text x="562" y="292" font-size="14" fill="#c0392b">띠 있는 쪽이 빨간 선(+)</text>
+  <text x="562" y="312" font-size="14" fill="#555">(예: 1N4733A)</text>
+
+  <!-- R2 -->
+  <rect x="640" y="148" width="80" height="24" fill="#fff" stroke="#333" stroke-width="2.5"/>
+  <text x="680" y="134" font-size="18" font-weight="700" text-anchor="middle" fill="#222">R2 1kΩ</text>
+  <text x="680" y="200" font-size="14" text-anchor="middle" fill="#555">핀 전류 제한 (갈·검·빨)</text>
+
+  <!-- 우노 핀 -->
+  <rect x="850" y="116" width="130" height="304" rx="10" fill="none" stroke="#1b6ca8" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="915" y="138" font-size="15" text-anchor="middle" fill="#1b6ca8" font-weight="700">우노 R3</text>
+  <rect x="860" y="145" width="100" height="32" rx="6" fill="#1b6ca8"/>
+  <text x="910" y="168" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">A0</text>
+  <rect x="860" y="364" width="100" height="32" rx="6" fill="#1b6ca8"/>
+  <text x="910" y="387" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">GND</text>
+  <text x="680" y="420" font-size="14" text-anchor="middle" fill="#555">GND 선 (R1·D1·피에조 검정이 모두 여기로)</text>
+
+  <!-- 부품표 -->
+  <rect x="1010" y="116" width="350" height="344" rx="10" fill="#fff" stroke="#c9d3e0"/>
+  <text x="1030" y="148" font-size="19" font-weight="700" fill="#222">한 채널 부품</text>
+  <g font-size="16" fill="#333">
+    <text x="1030" y="182">• 코인형 피에조 원판 1</text>
+    <text x="1030" y="210">• 1MΩ 저항 1  (R1)</text>
+    <text x="1030" y="238">• 5.1V 제너 다이오드 1  (D1)</text>
+    <text x="1030" y="266">• 1kΩ 저항 1  (R2)</text>
+  </g>
+  <text x="1030" y="304" font-size="16" font-weight="700" fill="#1b4f8a">1인 4레인 → 위 세트 ×4</text>
+  <text x="1030" y="332" font-size="16" font-weight="700" fill="#1b4f8a">2인 8레인 → ×8, 우노 2대</text>
+  <text x="1030" y="370" font-size="14" fill="#555">우노는 0~5V만 읽을 수 있는데</text>
+  <text x="1030" y="390" font-size="14" fill="#555">피에조는 세게 치면 수십 V,</text>
+  <text x="1030" y="410" font-size="14" fill="#555">(−)전압도 나온다. 그래서</text>
+  <text x="1030" y="430" font-size="14" fill="#c0392b" font-weight="700">절대 A핀에 바로 꽂지 않는다.</text>
+
+  <!-- ② 전체 -->
+  <rect x="20" y="500" width="1360" height="480" rx="14" fill="#f7f9fc" stroke="#c9d3e0"/>
+  <text x="40" y="534" font-size="22" font-weight="700" fill="#1b4f8a">② 1인 4레인 전체 연결 (우노 1대)</text>
+  <text x="40" y="560" font-size="15" fill="#555">레인 키는 지금 게임 1인 모드 기준(D·F·J·K). 연결 방식(시리얼/키보드)은 아직 미정.</text>
+
+  <!-- GND 버스 -->
+  <path d="M820,628 L820,920 L924,920" fill="none" stroke="#222" stroke-width="4"/>
+
+
+  <!-- 레인 1 y=620 -->
+  <g>
+    <text x="40" y="616" font-size="17" font-weight="700" fill="#222">레인 1</text><text x="40" y="638" font-size="14" fill="#666">키 D</text>
+    <circle cx="150" cy="620" r="26" fill="#d9a640" stroke="#9a7020" stroke-width="2"/><circle cx="150" cy="620" r="16" fill="#f1efe6"/>
+    <line x1="176" y1="612" x2="300" y2="612" stroke="#d62728" stroke-width="4"/><line x1="176" y1="628" x2="300" y2="628" stroke="#222" stroke-width="4"/>
+    <rect x="300" y="592" width="260" height="56" rx="8" fill="#fff7e0" stroke="#c99a2e" stroke-width="2"/>
+    <text x="430" y="615" font-size="15" text-anchor="middle" font-weight="700" fill="#222">보호회로 (①과 같음)</text>
+    <text x="430" y="637" font-size="13" text-anchor="middle" fill="#555">R1 1MΩ · D1 5.1V · R2 1kΩ</text>
+    <path d="M560,612 L930,612" fill="none" stroke="#d62728" stroke-width="4"/>
+    <line x1="560" y1="628" x2="820" y2="628" stroke="#222" stroke-width="4"/>
+  </g>
+  <!-- 레인 2 y=700 -->
+  <g>
+    <text x="40" y="696" font-size="17" font-weight="700" fill="#222">레인 2</text><text x="40" y="718" font-size="14" fill="#666">키 F</text>
+    <circle cx="150" cy="700" r="26" fill="#d9a640" stroke="#9a7020" stroke-width="2"/><circle cx="150" cy="700" r="16" fill="#f1efe6"/>
+    <line x1="176" y1="692" x2="300" y2="692" stroke="#d62728" stroke-width="4"/><line x1="176" y1="708" x2="300" y2="708" stroke="#222" stroke-width="4"/>
+    <rect x="300" y="672" width="260" height="56" rx="8" fill="#fff7e0" stroke="#c99a2e" stroke-width="2"/>
+    <text x="430" y="695" font-size="15" text-anchor="middle" font-weight="700" fill="#222">보호회로</text>
+    <text x="430" y="717" font-size="13" text-anchor="middle" fill="#555">R1 1MΩ · D1 5.1V · R2 1kΩ</text>
+    <path d="M560,692 L810,692 A10,10 0 0 1 830,692 L930,692" fill="none" stroke="#d62728" stroke-width="4"/>
+    <line x1="560" y1="708" x2="820" y2="708" stroke="#222" stroke-width="4"/>
+  </g>
+  <!-- 레인 3 y=780 -->
+  <g>
+    <text x="40" y="776" font-size="17" font-weight="700" fill="#222">레인 3</text><text x="40" y="798" font-size="14" fill="#666">키 J</text>
+    <circle cx="150" cy="780" r="26" fill="#d9a640" stroke="#9a7020" stroke-width="2"/><circle cx="150" cy="780" r="16" fill="#f1efe6"/>
+    <line x1="176" y1="772" x2="300" y2="772" stroke="#d62728" stroke-width="4"/><line x1="176" y1="788" x2="300" y2="788" stroke="#222" stroke-width="4"/>
+    <rect x="300" y="752" width="260" height="56" rx="8" fill="#fff7e0" stroke="#c99a2e" stroke-width="2"/>
+    <text x="430" y="775" font-size="15" text-anchor="middle" font-weight="700" fill="#222">보호회로</text>
+    <text x="430" y="797" font-size="13" text-anchor="middle" fill="#555">R1 1MΩ · D1 5.1V · R2 1kΩ</text>
+    <path d="M560,772 L810,772 A10,10 0 0 1 830,772 L930,772" fill="none" stroke="#d62728" stroke-width="4"/>
+    <line x1="560" y1="788" x2="820" y2="788" stroke="#222" stroke-width="4"/>
+  </g>
+  <!-- 레인 4 y=860 -->
+  <g>
+    <text x="40" y="856" font-size="17" font-weight="700" fill="#222">레인 4</text><text x="40" y="878" font-size="14" fill="#666">키 K</text>
+    <circle cx="150" cy="860" r="26" fill="#d9a640" stroke="#9a7020" stroke-width="2"/><circle cx="150" cy="860" r="16" fill="#f1efe6"/>
+    <line x1="176" y1="852" x2="300" y2="852" stroke="#d62728" stroke-width="4"/><line x1="176" y1="868" x2="300" y2="868" stroke="#222" stroke-width="4"/>
+    <rect x="300" y="832" width="260" height="56" rx="8" fill="#fff7e0" stroke="#c99a2e" stroke-width="2"/>
+    <text x="430" y="855" font-size="15" text-anchor="middle" font-weight="700" fill="#222">보호회로</text>
+    <text x="430" y="877" font-size="13" text-anchor="middle" fill="#555">R1 1MΩ · D1 5.1V · R2 1kΩ</text>
+    <path d="M560,852 L810,852 A10,10 0 0 1 830,852 L930,852" fill="none" stroke="#d62728" stroke-width="4"/>
+    <line x1="560" y1="868" x2="820" y2="868" stroke="#222" stroke-width="4"/>
+  </g>
+  <g fill="#222"><circle cx="820" cy="708" r="6"/><circle cx="820" cy="788" r="6"/><circle cx="820" cy="868" r="6"/></g>
+  <text x="808" y="950" font-size="14" text-anchor="end" fill="#555">GND는 한 줄로 모아 우노 GND 한 곳에</text>
+  <text x="690" y="596" font-size="14" text-anchor="middle" fill="#555">신호선 (점프 표시 = 안 이어짐)</text>
+
+  <!-- 우노 보드 -->
+  <rect x="930" y="580" width="320" height="370" rx="14" fill="#1b6ca8" stroke="#0f4a78" stroke-width="3"/>
+  <g fill="#e8eef5"><rect x="924" y="606" width="14" height="12"/><rect x="924" y="686" width="14" height="12"/><rect x="924" y="766" width="14" height="12"/><rect x="924" y="846" width="14" height="12"/><rect x="924" y="914" width="14" height="12"/></g>
+  <g font-size="18" font-weight="700" fill="#fff">
+    <text x="948" y="618">A0</text><text x="948" y="698">A1</text><text x="948" y="778">A2</text><text x="948" y="858">A3</text><text x="948" y="926">GND</text>
+  </g>
+  <text x="1110" y="740" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">Arduino</text>
+  <text x="1110" y="770" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">UNO R3</text>
+  <text x="1110" y="804" font-size="14" text-anchor="middle" fill="#cfe2f3">A4·A5는 비워 둠</text>
+  <text x="1110" y="824" font-size="14" text-anchor="middle" fill="#cfe2f3">5V 핀은 쓰지 않음</text>
+  <rect x="1250" y="630" width="52" height="56" rx="4" fill="#c7cdd4" stroke="#7a828b" stroke-width="2"/>
+  <path d="M1302,658 C1330,658 1335,700 1360,700" fill="none" stroke="#555" stroke-width="6"/>
+  <text x="1312" y="730" font-size="15" text-anchor="middle" fill="#333">USB 선</text>
+  <text x="1312" y="750" font-size="15" text-anchor="middle" fill="#333">→ PC</text>
+
+  <!-- ③ 주의 -->
+  <rect x="20" y="1000" width="1360" height="124" rx="14" fill="#fff4f2" stroke="#e8b4ab"/>
+  <text x="40" y="1032" font-size="20" font-weight="700" fill="#a93226">③ 꼭 지킬 것</text>
+  <g font-size="15" fill="#333">
+    <text x="40" y="1060">• 처음엔 레인 1개(피에조 1개 + 보호회로 1세트)만 브레드보드에 꽂아 시리얼 모니터로 값을 본 뒤 4개로 늘린다.</text>
+    <text x="40" y="1084">• 피에조 선은 1m 안쪽, 빨강·검정을 서로 꼬아서(잡음 감소) 패드 틀의 케이블 홈으로 뺀다. 피에조 납땜 선은 잘 끊어지니 테이프로 고정.</text>
+    <text x="40" y="1108">• 부품값은 시작값이다. 감도가 낮으면 R1을 2.2MΩ로 키우고, 너무 예민하거나 옆 패드가 같이 잡히면 470kΩ로 줄인다.</text>
+  </g>
+</svg>
