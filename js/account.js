@@ -1,5 +1,6 @@
 /**
- * 리듬타운 회원: 대문 오른쪽 위 회원가입·로그인 버튼, 가입·로그인 창, 내 기록(최근 5회).
+ * 리듬타운 회원: 대문 오른쪽 위 회원가입·로그인 버튼, 가입·로그인 창, 내 기록(최근 5회),
+ * 명예의 전당(최고 플레이어 5명 — 게임이 끝나면 결과 위에 띄워 5위 안에 들었는지 알려 준다).
  * 서버(주원 사이트 /rhythm/api/)가 있을 때만 동작한다. file:// 로 열거나 서버가 없으면
  * 버튼을 누를 때 안내만 하고 게임은 그대로 할 수 있다(점수는 이 브라우저에만 남는다).
  */
@@ -8,6 +9,9 @@
   const API = 'api/';
   const DIFF_ORDER = { 상: 0, 중: 1, 하: 2 };
   let user = null;
+  let myRank = null;
+  const NUMERALS = ['壹', '貳', '參', '肆', '伍'];
+  const fmt = (n) => Number(n).toLocaleString('ko-KR');
   let online = location.protocol === 'http:' || location.protocol === 'https:';
 
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,12 +40,13 @@
   document.getElementById('site-topbar').appendChild(bar);
 
   function renderBar() {
+    const hof = '<button type="button" class="account-btn hof" data-act="board" aria-label="명예의 전당">🏆<span class="hof-word"> 명예의 전당</span></button>';
     if (user) {
-      bar.innerHTML = `<span class="account-name"><b>${esc(user.id)}</b> 님</span>
+      bar.innerHTML = `${hof}<span class="account-name"><b>${esc(user.id)}</b> 님</span>
         <button type="button" class="account-btn" data-act="records">📜 내 기록</button>
         <button type="button" class="account-btn" data-act="logout">로그아웃</button>`;
     } else {
-      bar.innerHTML = `<button type="button" class="account-btn" data-act="signup">회원가입</button>
+      bar.innerHTML = `${hof}<button type="button" class="account-btn" data-act="signup">회원가입</button>
         <button type="button" class="account-btn primary" data-act="login">로그인</button>`;
     }
   }
@@ -50,6 +55,7 @@
     if (!act) return;
     const name = act.dataset.act;
     if (name === 'logout') logout();
+    else if (name === 'board') openBoard();
     else openDialog(name);
   });
 
@@ -58,7 +64,12 @@
   dialog.className = 'account-dialog';
   document.body.appendChild(dialog);
   // 창 안에서 누른 키가 시작 화면 북 조작(D F J K)으로 가지 않게 한다
-  dialog.addEventListener('keydown', (e) => e.stopPropagation());
+  dialog.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    // 명예의 전당은 키보드 K(북 선택과 같은 키)로도 닫는다
+    if (dialog.dataset.view === 'board' && !e.repeat && e.code === 'KeyK') { e.preventDefault(); closeBoard(); }
+  });
+  let boardOpenedAt = 0;
   dialog.addEventListener('close', () => document.body.classList.remove('in-account'));
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
@@ -85,6 +96,7 @@
   };
 
   function openDialog(kind) {
+    dialog.dataset.view = kind;
     if (kind === 'records') dialog.innerHTML = recordsHtml();
     else {
       const f = FORMS[kind];
@@ -124,6 +136,7 @@
         : { id: v.id, password: v.password };
       const data = await call(kind, body);
       user = data.user;
+      if (kind === 'login') call('me').then((d) => { myRank = d.my_rank; }).catch(() => {});
       renderBar();
       dialog.close();
     } catch (e) {
@@ -144,35 +157,142 @@
       <span class="eyebrow">MY RECORDS</span><h2>${esc(user ? user.id : '')} 님의 최근 기록</h2>
       <table class="account-table"><thead><tr><th>#</th><th>곡</th><th>난이도</th><th>점수</th><th>정확도</th><th>날짜</th></tr></thead>
       <tbody>${rows}</tbody></table>
-      <p class="account-foot">최근 5판까지 남습니다. 2인 플레이는 1P 점수가 저장됩니다.</p>
+      <p class="account-foot">최근 5판까지 남습니다. 2인 플레이는 1P 점수가 저장됩니다.${user && user.best ? `<br>내 최고 기록 ${fmt(user.best.score)}점${myRank ? ` · 명예의 전당 ${myRank}위` : ''}` : ''}</p>
     </div>`;
   }
 
   async function logout() {
     try { await call('logout', {}); } catch (_) { /* 쿠키만 지워지면 된다 */ }
-    user = null;
+    user = null; myRank = null;
     renderBar();
   }
 
-  /* ---------- 게임이 끝나면 점수 보내기 ---------- */
+  /* ---------- 명예의 전당: 최고 플레이어 5명 ---------- */
+  // after: 게임이 끝난 뒤 열 때 [{label, score, mine, status, text}] — 5위 안에 들었는지 알려 주는 줄
+  function boardHtml(top, after, count) {
+    const meId = user ? user.id : null;
+    const rows = NUMERALS.map((num, i) => {
+      const r = top[i];
+      if (!r) return `<li class="hof-row empty"><span class="hof-num">${num}</span><span class="hof-empty">비어 있는 자리 — 누구든 올라올 수 있어요</span></li>`;
+      const me = r.id === meId;
+      return `<li class="hof-row rank-${i + 1}${me ? ' me' : ''}">
+        <span class="hof-num" aria-label="${i + 1}위">${num}</span>
+        <span class="hof-who"><span class="hof-name"><b>${esc(r.id)}</b>${me ? '<em>나</em>' : ''}</span><small>${esc(r.song)} · <span class="lv lv-${DIFF_ORDER[r.difficulty] ?? 2}">${esc(r.difficulty)}</span>${r.players === 2 ? ' · 2인' : ''}</small></span>
+        <span class="hof-score">${fmt(r.score)}<small>정확도 ${esc(r.accuracy)}%</small></span>
+      </li>`;
+    }).join('');
+    const banners = (after || []).map((a) => `<p class="hof-banner ${a.status}"><span class="hof-label">${esc(a.label)}</span><span class="hof-text">${a.text}</span></p>`).join('');
+    let foot = '';
+    if (!user) foot = '로그인하면 내 최고 점수로 이름을 올릴 수 있어요. <button type="button" class="link" data-go="login">로그인</button> · <button type="button" class="link" data-go="signup">회원가입</button>';
+    else if (myRank && myRank > 5) foot = `내 순위 ${myRank}위 · 최고 ${fmt(user.best.score)}점`;
+    else if (!user.best) foot = '아직 기록이 없어요. 한 판 놀고 오면 순위에 올라요!';
+    return `<div class="account-sheet hof-sheet">
+      <button type="button" class="account-x" aria-label="닫기" data-close>✕</button>
+      <span class="eyebrow">HALL OF FAME</span>
+      <h2>명예의 전당</h2>
+      <p class="hof-sub">한 사람의 최고 점수로 겨루는 다섯 자리 · 곡·난이도 상관없이${count ? ` · 기록한 사람 ${count}명` : ''}</p>
+      ${banners}
+      <ol class="hof-list">${rows}</ol>
+      ${after ? `<button type="button" class="start account-submit hof-close" data-close>결과 보기 <span aria-hidden="true">▶</span></button>
+        <p class="account-foot hof-hint">북 K · 키보드 K 로 닫기</p>` : ''}
+      ${foot ? `<p class="account-foot">${foot}</p>` : ''}
+    </div>`;
+  }
+
+  function showBoard(top, after, count) {
+    dialog.dataset.view = 'board';
+    dialog.innerHTML = boardHtml(top, after, count);
+    dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeBoard));
+    dialog.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => openDialog(b.dataset.go)));
+    document.body.classList.add('in-account');
+    boardOpenedAt = performance.now();
+    if (!dialog.open) dialog.showModal();
+    const btn = dialog.querySelector('.hof-close') || dialog.querySelector('.account-x');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function closeBoard() {
+    if (dialog.open) dialog.close();
+  }
+
+  async function openBoard() {
+    try {
+      const data = await call('leaderboard');
+      showBoard(data.top, null, data.players);
+    } catch (e) {
+      dialog.dataset.view = 'msg';
+      dialog.innerHTML = `<div class="account-sheet"><button type="button" class="account-x" aria-label="닫기" data-close>✕</button>
+        <span class="eyebrow">HALL OF FAME</span><h2>명예의 전당</h2><p class="account-error">${esc(e.message)}</p></div>`;
+      dialog.querySelector('[data-close]').addEventListener('click', closeBoard);
+      document.body.classList.add('in-account');
+      if (!dialog.open) dialog.showModal();
+    }
+  }
+
+  // 로그인하지 않았거나 저장하지 않는 점수: 지금 명단에 넣으면 몇 위인지
+  function wouldRank(top, score) {
+    const ahead = top.filter((r) => r.score >= score).length;
+    return ahead < 5 ? ahead + 1 : null;
+  }
+
+  function gapText(top, score) {
+    if (top.length < 5) return '';
+    const need = top[4].score - score + 1;
+    return need > 0 ? ` 5위까지 <b>${fmt(need)}점</b> 더!` : '';
+  }
+
+  // 게임이 끝나면 js/game.js 가 부른다. 1P(혼자면 PLAYER) 점수는 로그인했을 때 서버에 저장.
+  RT.onGameFinished = async (records) => {
+    if (!online || !records.length) return;
+    const after = [];
+    let top; let count;
+    try {
+      if (user) {
+        const mine = records[0];
+        const data = await call('scores', { song: mine.song, difficulty: mine.difficulty, players: mine.players, score: mine.score, accuracy: mine.accuracy });
+        user = data.user; myRank = data.my_rank; top = data.top; count = data.players;
+        const inTop = myRank && myRank <= 5;
+        let text;
+        if (inTop && data.best_updated) text = `🎉 <b>${myRank}위</b>로 명예의 전당에 올랐어요! 새 최고 기록 <b>${fmt(mine.score)}점</b>`;
+        else if (inTop) text = `명예의 전당 <b>${myRank}위</b> 자리를 지키고 있어요. 이번 판 ${fmt(mine.score)}점 · 내 최고 ${fmt(user.best.score)}점`;
+        else if (data.best_updated) text = `새 최고 기록 ${fmt(mine.score)}점! 하지만 아직 5위 안에는 못 들었어요.${gapText(top, mine.score)}`;
+        else text = `아쉽게 5위 안에 못 들었어요. 이번 판 ${fmt(mine.score)}점 · 내 최고 ${fmt(user.best.score)}점.${gapText(top, user.best.score)}`;
+        after.push({ label: records.length > 1 ? `1P ${user.id}` : user.id, status: inTop ? 'in' : 'out', text });
+        records.slice(1).forEach((r) => after.push(guestLine(top, r, '저장 안 됨(1P만 저장)')));
+      } else {
+        const data = await call('leaderboard');
+        top = data.top; count = data.players;
+        records.forEach((r) => after.push(guestLine(top, r, '로그인하면 이름이 올라가요')));
+      }
+    } catch (e) {
+      console.warn('명예의 전당을 불러오지 못했어요:', e.message);
+      return;
+    }
+    renderBar();
+    // 결과 화면이 아직 떠 있을 때만 (그새 다시 하기를 누르지 않았으면)
+    const result = document.getElementById('result');
+    if (result && !result.hidden) showBoard(top, after, count);
+  };
+
+  function guestLine(top, r, note) {
+    const rank = wouldRank(top, r.score);
+    return rank
+      ? { label: r.label, status: 'in', text: `🎉 ${fmt(r.score)}점 — <b>${rank}위</b>에 들 수 있는 점수예요! <small>(${note})</small>` }
+      : { label: r.label, status: 'out', text: `${fmt(r.score)}점 — 아쉽게 5위 안에 못 들었어요.${gapText(top, r.score)}` };
+  }
+
   RT.account = {
     get user() { return user; },
-    async submitScore(record) {
-      if (!user) return null;
-      try {
-        const data = await call('scores', record);
-        user = data.user;
-        return user;
-      } catch (e) {
-        console.warn('점수 저장 실패:', e.message);
-        if (/로그인/.test(e.message)) { user = null; renderBar(); }
-        return null;
-      }
+    // 창이 떠 있을 때 북 입력: K(선택) = 명예의 전당 닫기
+    navInput(lane) {
+      if (dialog.dataset.view !== 'board' || performance.now() - boardOpenedAt < 1000) return;
+      if (lane === 3) closeBoard();
     },
+    close: closeBoard,
   };
 
   renderBar();
   if (online) {
-    call('me').then((data) => { user = data.user; renderBar(); }).catch(() => { /* 서버 없음: 버튼만 둔다 */ });
+    call('me').then((data) => { user = data.user; myRank = data.my_rank; renderBar(); }).catch(() => { /* 서버 없음: 버튼만 둔다 */ });
   }
 })();

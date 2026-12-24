@@ -768,3 +768,62 @@ fieldset.nav-focus { background: #fff1d455; }
   .account-name { display: none; }
   .account-table th:nth-child(6), .account-table td:nth-child(6) { display: none; }
 }
+
+/* ---------- 명예의 전당: 최고 플레이어 5명 (2026-12-24, js/account.js) — 대문 '무대 준비' 판과 같은 한지·금박·송명체 ---------- */
+.account-btn.hof { border-color: #c9a45a; color: #7a5528; background: #fff3d6e6; }
+.account-btn.hof:hover { color: #20345b; background: #e6cf91; border-color: #b28c4f; }
+.account-dialog:has(.hof-sheet) { max-width: min(680px, calc(100vw - 24px)); }
+.hof-sheet { padding-bottom: 22px; }
+.hof-sheet h2 { margin-bottom: 4px; font-size: 40px; }
+.hof-sub { margin: 0 0 16px; font-size: 13px; color: #6f7588; }
+.hof-banner {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 10px; padding: 12px 14px; border-radius: 3px;
+  font: 400 17px/1.5 var(--serif); color: #24375c; background: #fffaf0; border: 1px solid #d3bd86; border-left: 5px solid #8698ae;
+}
+.hof-banner.in { background: #fbefd2; border-color: #c9a45a; border-left-color: var(--vermilion); animation: hof-glow 1.6s ease-in-out 2; }
+.hof-banner.out { color: #4a5671; }
+.hof-banner b { color: var(--vermilion); font-weight: 400; }
+.hof-banner.out b { color: #24375c; }
+.hof-banner small { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #6f7588; }
+.hof-label { padding: 1px 8px; border-radius: 3px; font: 600 12px 'Noto Sans KR', sans-serif; letter-spacing: .06em; color: #fff5dc; background: #243960; }
+@keyframes hof-glow { 50% { box-shadow: 0 0 0 4px #e3cc8c88, 0 6px 18px #b8352b33; } }
+.hof-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.hof-row {
+  display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 3px;
+  background: #fffaf0c9; border: 1px solid color-mix(in srgb, var(--c, #b79155) 55%, #fff); --c: #b79155;
+}
+.hof-row.rank-1 { --c: #c9a45a; background: linear-gradient(90deg, #f8e7bd, #fffaf0 70%); }
+.hof-row.rank-2 { --c: #8a9bb3; } .hof-row.rank-3 { --c: #bd8075; }
+.hof-num {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 2px; font: 400 22px var(--serif);
+  color: #806039; border: 1px solid #c1a05a; background: #fff8e9;
+}
+.hof-row.rank-1 .hof-num { color: #fff5dc; background: #243960; border: 2px solid #d8bf78; }
+.hof-row.rank-2 .hof-num { color: #fff9ed; background: #718ba6; border-color: #fff9ed; }
+.hof-row.rank-3 .hof-num { color: #fff9ed; background: #b96f68; border-color: #fff9ed; }
+.hof-who { display: grid; gap: 2px; min-width: 0; }
+.hof-who b { font: 400 20px var(--serif); color: #1c315a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hof-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hof-text { flex: 1 1 260px; }
+.hof-who em { flex: none; font-style: normal; padding: 0 7px; border-radius: 3px; font-size: 11px; font-weight: 700; color: #fff; background: var(--vermilion); }
+.hof-who small { font-size: 12.5px; color: #69728a; }
+.hof-score { display: grid; justify-items: end; font: 700 22px 'Noto Sans KR', sans-serif; font-variant-numeric: tabular-nums; color: #1d3159; }
+.hof-score small { font-size: 12px; font-weight: 500; color: #6f7588; }
+.hof-row.me { box-shadow: 0 0 0 2px var(--vermilion), 0 6px 16px #b8352b26; }
+.hof-row.empty { grid-template-columns: 48px 1fr; opacity: .7; border-style: dashed; }
+.hof-empty { font: 400 14px var(--serif); color: #8a8f9e; }
+.hof-sheet .lv { display: inline-block; padding: 0 5px; border-radius: 3px; color: #fff9ed; font-family: var(--serif); background: #738f7a; }
+.hof-sheet .lv-0 { background: #b96f68; } .hof-sheet .lv-1 { background: #bb9359; }
+.hof-sheet .hof-close { margin-top: 16px; }
+.hof-hint { margin-top: 8px; }
+@media (max-width: 640px) {
+  .hof-sheet h2 { font-size: 28px; }
+  .hof-row { grid-template-columns: 40px 1fr auto; gap: 8px; padding: 8px 10px 8px 8px; }
+  .hof-num { width: 34px; height: 34px; font-size: 19px; }
+  .hof-who b { font-size: 17px; } .hof-score { font-size: 18px; }
+  .hof-banner { font-size: 15px; }
+  .account-btn.hof { order: -1; }
+}
+@media (max-width: 480px) {
+  .account-btn.hof .hof-word { display: none; }
+}

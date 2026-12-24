@@ -527,6 +527,14 @@
       this.resultEl.querySelector('[data-act="home"]').addEventListener('click', () => this.home());
       this.resultEl.hidden = false;
       this.openNav(this.resultEl);
+      // 결과 위에 명예의 전당(최고 플레이어 5명)을 띄운다 — js/account.js
+      if (RT.onGameFinished) {
+        RT.onGameFinished(this.players.map((pl) => ({
+          label: this.playerCount === 2 ? `${pl.index + 1}P` : 'PLAYER',
+          song: this.song.title, difficulty: this.difficulty, players: this.playerCount,
+          score: pl.score, accuracy: pl.accuracy,
+        })));
+      }
     }
 
     /* ----- 북(레인)으로 메뉴 고르기 (일시정지·결과 화면) ----- */
@@ -551,6 +559,8 @@
 
     // lane 0 위 · 1 아래 · 2 다음 · 3 선택
     navInput(lane) {
+      // 명예의 전당 창이 떠 있으면 북 입력은 그 창이 받는다(K = 닫기)
+      if (document.body.classList.contains('in-account')) { if (RT.account) RT.account.navInput(lane); return; }
       if (performance.now() - this.navOpenedAt < 800) return;
       const list = this.navButtons();
       if (!list.length) return;
