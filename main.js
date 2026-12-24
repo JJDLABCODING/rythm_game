@@ -122,8 +122,17 @@ function sweepCloudsOnLaunch() {
   }, 1600);
 }
 
+function startLabel() {
+  return RT.account && RT.account.mustLogin() ? '🔒 로그인하고 플레이' : '이 설정으로 플레이';
+}
+
 async function startGame() {
   if (starting) return;
+  // 로그인한 사람만 플레이 (js/account.js). 로그인·가입에 성공하면 바로 시작한다.
+  if (RT.account) {
+    await RT.account.ready;
+    if (RT.account.mustLogin()) { RT.account.requireLogin(startGame); return; }
+  }
   const { songId, players, difficulty } = getSelection();
   const song = RT.getSong(songId);
   const button = document.getElementById('start');
@@ -164,7 +173,7 @@ async function startGame() {
   } finally {
     starting = false;
     button.classList.remove('loading');
-    label.textContent = '이 설정으로 플레이';
+    label.textContent = startLabel();
   }
 }
 
@@ -174,6 +183,8 @@ document.querySelectorAll('input[name="players"], input[name="difficulty"]').for
   input.addEventListener('change', updateSelection);
 });
 document.getElementById('start').addEventListener('click', startGame);
+if (RT.account) RT.account.onChange(() => { if (!starting) document.querySelector('#start .start-text').textContent = startLabel(); });
+document.querySelector('#start .start-text').textContent = startLabel();
 const soundLab = new RT.SoundLab();
 document.getElementById('open-lab').addEventListener('click', () => soundLab.open());
 // 아두이노를 연결·해제하면 조작 안내를 바꾼다

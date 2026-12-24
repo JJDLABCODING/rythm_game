@@ -1,6 +1,8 @@
 /**
  * 리듬타운 회원: 대문 오른쪽 위 회원가입·로그인 버튼, 가입·로그인 창, 내 기록(최근 5회),
  * 명예의 전당(최고 플레이어 5명 — 게임이 끝나면 결과 위에 띄워 5위 안에 들었는지 알려 준다).
+ * 게임은 로그인한 사람만 시작할 수 있다(2026-12-24). 주원 사이트(axcoding.co.kr)이거나 회원 서버가
+ * 응답할 때만 막고, file:// · 서버 없는 로컬 시험에서는 그대로 플레이된다.
  * 서버(주원 사이트 /rhythm/api/)가 있을 때만 동작한다. file:// 로 열거나 서버가 없으면
  * 버튼을 누를 때 안내만 하고 게임은 그대로 할 수 있다(점수는 이 브라우저에만 남는다).
  */
@@ -10,6 +12,9 @@
   const DIFF_ORDER = { 상: 0, 중: 1, 하: 2 };
   let user = null;
   let myRank = null;
+  let serverOk = false;     // 회원 서버가 응답했는지
+  let pendingStart = null;  // 로그인하면 이어서 할 일(게임 시작)
+  const listeners = [];
   const NUMERALS = ['壹', '貳', '參', '肆', '伍'];
   const fmt = (n) => Number(n).toLocaleString('ko-KR');
   let online = location.protocol === 'http:' || location.protocol === 'https:';
@@ -39,7 +44,12 @@
   bar.setAttribute('aria-label', '회원');
   document.getElementById('site-topbar').appendChild(bar);
 
+  function mustLogin() {
+    return !user && (serverOk || /(^|\.)axcoding\.co\.kr$/.test(location.hostname));
+  }
+
   function renderBar() {
+    listeners.forEach((fn) => { try { fn(); } catch (_) { /* 표시만 */ } });
     const hof = '<button type="button" class="account-btn hof" data-act="board" aria-label="명예의 전당">🏆<span class="hof-word"> 명예의 전당</span></button>';
     if (user) {
       bar.innerHTML = `${hof}<span class="account-name"><b>${esc(user.id)}</b> 님</span>
@@ -70,7 +80,7 @@
     if (dialog.dataset.view === 'board' && !e.repeat && e.code === 'KeyK') { e.preventDefault(); closeBoard(); }
   });
   let boardOpenedAt = 0;
-  dialog.addEventListener('close', () => document.body.classList.remove('in-account'));
+  dialog.addEventListener('close', () => { document.body.classList.remove('in-account'); pendingStart = null; });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
   const FORMS = {
@@ -103,6 +113,7 @@
       dialog.innerHTML = `<form class="account-sheet" method="dialog" novalidate>
         <button type="button" class="account-x" aria-label="닫기" data-close>✕</button>
         <span class="eyebrow">${f.eyebrow}</span><h2>${f.title}</h2>
+        ${pendingStart ? '<p class="account-notice">🔒 로그인한 사람만 게임을 할 수 있어요. 계정이 없으면 회원가입부터!</p>' : ''}
         ${f.fields.map(([name, label, type, ac, ph]) => `<label class="account-field"><span>${label}</span>
           <input name="${name}" type="${type}" autocomplete="${ac}" placeholder="${ph}" required
           ${name === 'id' ? 'autocapitalize="off" spellcheck="false" maxlength="20"' : ''}
@@ -138,7 +149,9 @@
       user = data.user;
       if (kind === 'login') call('me').then((d) => { myRank = d.my_rank; }).catch(() => {});
       renderBar();
+      const next = pendingStart;
       dialog.close();
+      if (next) next();
     } catch (e) {
       err.textContent = e.message;
     } finally {
@@ -289,10 +302,19 @@
       if (lane === 3) closeBoard();
     },
     close: closeBoard,
+    mustLogin,
+    // 게임 시작 전에 부른다: 로그인 창을 열고, 로그인·가입에 성공하면 next() 로 이어서 시작
+    requireLogin(next) {
+      pendingStart = next;
+      openDialog('login');
+      pendingStart = next; // openDialog 가 창을 새로 그려도 유지
+    },
+    onChange(fn) { listeners.push(fn); },
+    ready: null,
   };
 
   renderBar();
-  if (online) {
-    call('me').then((data) => { user = data.user; myRank = data.my_rank; renderBar(); }).catch(() => { /* 서버 없음: 버튼만 둔다 */ });
-  }
+  RT.account.ready = online
+    ? call('me').then((data) => { serverOk = true; user = data.user; myRank = data.my_rank; renderBar(); }).catch(() => { /* 서버 없음 */ })
+    : Promise.resolve();
 })();

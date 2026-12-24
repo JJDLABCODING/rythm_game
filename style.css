@@ -827,3 +827,5 @@ fieldset.nav-focus { background: #fff1d455; }
 @media (max-width: 480px) {
   .account-btn.hof .hof-word { display: none; }
 }
+/* 로그인해야 플레이 (2026-12-24) */
+.account-notice { margin: -6px 0 14px; padding: 10px 12px; border-radius: 3px; font: 400 15px/1.5 var(--serif); color: #7a2b23; background: #fbe9dc; border: 1px solid #e2b9a4; border-left: 4px solid var(--vermilion); }
